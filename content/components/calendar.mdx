@@ -1,8 +1,54 @@
 ---
 title: "Calendar"
-description: "A date grid built on react-day-picker. On its own it is a display surface; combine it with a Popover and a Button to get a date picker."
+description: "A month of days to pick from, built on react-day-picker. Put it in a popover with a button to make a date picker."
 ---
 
 <Install item="calendar" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+`variant="outline"` gives a calendar on its own an edge. Today is underlined in vermilion; the chosen day is ink.
+
+```tsx example
+<CalendarSingle />
+```
+
+In a Popover it drops its edge and background, and takes the popover's.
+
+```tsx example
+<CalendarDatePicker />
+```
+
+`mode="range"` picks a first and last day; the days between take the well. Two months sit side by side from 768px, and stack below.
+
+```tsx example
+<CalendarRange />
+```
+
+`captionLayout="dropdown"` swaps the month heading for month and year selects, for dates far from today.
+
+```tsx example
+<Calendar mode="single" variant="outline" captionLayout="dropdown" startMonth={new Date(1990, 0)} endMonth={new Date(2030, 11)} />
+```
+
+## Accessibility
+
+- The month is a grid. Arrow keys move by day and week, Page Up and Page Down by month, Home and End to the week's ends; Enter picks.
+- Every day button is named with its full date, and the chosen one is marked `aria-selected`.
+- Days are 32px squares, above the 24px target in WCAG 2.5.8.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'variant', options: ['default', 'outline'], default: 'default', description: 'No edge, for a calendar in a popover or card; or a hairline edge, for one on its own.' },
+    { name: 'mode', options: ['single', 'multiple', 'range'], description: 'How many days can be picked.' },
+    { name: 'selected', options: ['Date', 'Date[]', 'DateRange'], description: 'The controlled choice, shaped by mode.' },
+    { name: 'onSelect', options: ['(selected) => void'], description: 'Called with the new choice.' },
+    { name: 'captionLayout', options: ['label', 'dropdown', 'dropdown-months', 'dropdown-years'], default: 'label', description: 'A heading, or selects for month and year.' },
+    { name: 'buttonVariant', options: ['ghost', 'outline', '…'], default: 'ghost', description: 'The Button variant of the previous and next month buttons.' },
+    { name: 'showOutsideDays', options: ['boolean'], default: 'true', description: "Fills the grid with the neighbouring months' days, in graphite." },
+  ]}
+/>
+
+react-day-picker's `DayPicker` props pass through. `CalendarDayButton` is exported for a custom `DayButton`.

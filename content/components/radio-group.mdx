@@ -1,8 +1,66 @@
 ---
-title: "Radio Group"
-description: "Exactly one choice from a small, visible set. Beyond about six options a Select keeps the form shorter."
+title: "Radio group"
+description: "Exactly one choice from a small set you can see. Past about six options, a select keeps the form shorter."
 ---
 
 <Install item="radio-group" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Each item in an `inline` Label. Corners are square, so a radio is told from a checkbox by what fills it: an 8px square at the centre, not a tick.
+
+```tsx example
+<RadioGroup defaultValue="pro" aria-label="Plan" className="w-auto">
+  <Label variant="inline"><RadioGroupItem value="hobby" />Hobby</Label>
+  <Label variant="inline"><RadioGroupItem value="pro" />Pro</Label>
+  <Label variant="inline"><RadioGroupItem value="team" />Team</Label>
+</RadioGroup>
+```
+
+Lay a short set out in a row with `orientation` and a flex class.
+
+```tsx example
+<RadioGroup defaultValue="week" orientation="horizontal" aria-label="Digest" className="flex w-auto flex-wrap gap-6">
+  <Label variant="inline"><RadioGroupItem value="day" />Daily</Label>
+  <Label variant="inline"><RadioGroupItem value="week" />Weekly</Label>
+  <Label variant="inline"><RadioGroupItem value="never" disabled />Never</Label>
+</RadioGroup>
+```
+
+As cards: each item in a `choice` Label, so the whole card is the target. A plan is a thing you pick, so the cards carry the notch.
+
+```tsx example
+<RadioGroup defaultValue="pro" aria-label="Plan" className="max-w-mark">
+  <Label variant="choice">
+    <span className="flex items-center gap-2"><RadioGroupItem value="hobby" />Hobby</span>
+    <span className="text-muted-foreground">Free</span>
+  </Label>
+  <Label variant="choice">
+    <span className="flex items-center gap-2"><RadioGroupItem value="pro" />Pro</span>
+    <span className="text-muted-foreground">$20 a month</span>
+  </Label>
+  <Label variant="choice">
+    <span className="flex items-center gap-2"><RadioGroupItem value="team" />Team</span>
+    <span className="text-muted-foreground">$80 a month</span>
+  </Label>
+</RadioGroup>
+```
+
+## Accessibility
+
+- The group is one tab stop. Arrow keys move the choice; Space checks the focused item.
+- Name the group with `aria-label`, or put it in a `FieldSet` with a `FieldLegend`.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'value', options: ['string'], description: 'On RadioGroup, the controlled choice. On RadioGroupItem, what choosing it sets.' },
+    { name: 'defaultValue', options: ['string'], description: 'On RadioGroup. The starting choice, uncontrolled.' },
+    { name: 'onValueChange', options: ['(value) => void'], description: 'On RadioGroup. Called with the new choice.' },
+    { name: 'orientation', options: ['vertical', 'horizontal'], description: 'On RadioGroup. Which arrow keys move the choice. Layout is up to its class.' },
+    { name: 'disabled', options: ['boolean'], description: 'On either. Well fill, rule edge, no input.' },
+  ]}
+/>
+
+Radix `RadioGroup.Root` and `RadioGroup.Item` props pass through.

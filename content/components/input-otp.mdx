@@ -1,8 +1,60 @@
 ---
 title: "Input OTP"
-description: "A one-time-code field with per-character slots. It behaves as a single input underneath, so paste, autofill and the mobile SMS suggestion all work."
+description: "A one-time code field with a slot per character. It is one input underneath, so paste, autofill and the SMS suggestion all work."
 ---
 
 <Install item="input-otp" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+One group of slots, one per character in `maxLength`.
+
+```tsx example
+<InputOTP maxLength={6} aria-label="Verification code">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+    <InputOTPSlot index={3} />
+    <InputOTPSlot index={4} />
+    <InputOTPSlot index={5} />
+  </InputOTPGroup>
+</InputOTP>
+```
+
+Split a long code into groups with a separator, the way it is printed.
+
+```tsx example
+<InputOTPVerification />
+```
+
+Disabled takes the well fill.
+
+```tsx example
+<InputOTP maxLength={4} disabled aria-label="Code">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+    <InputOTPSlot index={3} />
+  </InputOTPGroup>
+</InputOTP>
+```
+
+## Accessibility
+
+- It is one real `<input>`, with `autocomplete="one-time-code"` support, so it is read and filled as one field. The slots are drawn over it.
+- Name it with an `aria-label` or a `Label`.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'maxLength', options: ['number'], description: 'On InputOTP. How many characters; render one slot for each.' },
+    { name: 'pattern', options: ['string'], description: 'On InputOTP. Which characters are allowed, such as REGEXP_ONLY_DIGITS from input-otp.' },
+    { name: 'containerClassName', options: ['string'], description: 'On InputOTP. Classes for the row of slots; className goes to the hidden input.' },
+    { name: 'index', options: ['number'], description: 'On InputOTPSlot. Which character it shows.' },
+  ]}
+/>
+
+`InputOTP` passes the rest through to input-otp's `OTPInput`: `value`, `onChange`, `onComplete`, `disabled` and the input's own props.

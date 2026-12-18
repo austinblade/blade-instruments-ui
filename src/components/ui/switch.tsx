@@ -4,6 +4,9 @@ import * as React from 'react'
 import { cn } from '@/lib/utils'
 import { Switch as SwitchPrimitive } from 'radix-ui'
 
+// A square track with a square thumb. Off is a graphite outline with the thumb
+// at the start; on fills the track with ink and moves the thumb to the end.
+// Docs: ui.bladeinstruments.com/components/switch
 function Switch({
   className,
   size = 'default',
@@ -16,14 +19,22 @@ function Switch({
       data-slot="switch"
       data-size={size}
       className={cn(
-        'peer group/switch relative inline-flex shrink-0 items-center rounded-full border border-transparent transition-all outline-none group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[size=default]:h-[18.4px] data-[size=default]:w-[32px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px] dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input/80 data-disabled:cursor-not-allowed data-disabled:opacity-50',
+        'peer group/switch relative inline-flex shrink-0 items-center border border-graphite bg-background p-px outline-offset-2 transition-colors',
+        'after:absolute after:-inset-1 hover:border-ink focus-visible:outline focus-visible:outline-ring',
+        'data-[size=default]:h-5 data-[size=default]:w-9 data-[size=sm]:h-4 data-[size=sm]:w-7',
+        'data-[state=checked]:border-primary data-[state=checked]:bg-primary aria-invalid:border-destructive',
+        'disabled:cursor-not-allowed disabled:border-rule disabled:bg-paper-well disabled:data-[state=checked]:border-rule disabled:data-[state=checked]:bg-paper-well',
         className,
       )}
       {...props}
     >
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
-        className="pointer-events-none block rounded-full bg-background ring-0 transition-transform group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3 group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] dark:data-checked:bg-primary-foreground group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground"
+        className={cn(
+          'pointer-events-none block bg-graphite transition-transform group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3',
+          'data-[state=checked]:bg-primary-foreground group-data-[size=default]/switch:data-[state=checked]:translate-x-4 group-data-[size=sm]/switch:data-[state=checked]:translate-x-3',
+          'group-disabled/switch:bg-graphite group-disabled/switch:data-[state=checked]:bg-graphite',
+        )}
       />
     </SwitchPrimitive.Root>
   )

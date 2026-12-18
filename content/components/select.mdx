@@ -1,8 +1,102 @@
 ---
 title: "Select"
-description: "A styled dropdown for choosing one option from a longer list. It renders a custom popup, so it can show groups, icons and descriptions - at the cost of the native mobile picker. When you want that picker, use Native Select."
+description: "Picks one option from a list in a popup of its own, which can hold groups and icons. It gives up the phone's own picker; for that, use native select."
 ---
 
 <Install item="select" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The list opens over the trigger with the chosen option in place.
+
+```tsx example
+<Select>
+  <SelectTrigger className="w-full max-w-mark" aria-label="Time zone">
+    <SelectValue placeholder="Pick a time zone" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="utc">UTC</SelectItem>
+    <SelectItem value="cet">Central European Time</SelectItem>
+    <SelectItem value="pst">Pacific Standard Time</SelectItem>
+  </SelectContent>
+</Select>
+```
+
+Groups with labels and a separator. An option can be disabled.
+
+```tsx example
+<Select defaultValue="apple">
+  <SelectTrigger className="w-full max-w-mark" aria-label="Produce">
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectGroup>
+      <SelectLabel>Fruit</SelectLabel>
+      <SelectItem value="apple">Apple</SelectItem>
+      <SelectItem value="banana">Banana</SelectItem>
+    </SelectGroup>
+    <SelectSeparator />
+    <SelectGroup>
+      <SelectLabel>Vegetable</SelectLabel>
+      <SelectItem value="carrot">Carrot</SelectItem>
+      <SelectItem value="pea" disabled>Pea (out of stock)</SelectItem>
+    </SelectGroup>
+  </SelectContent>
+</Select>
+```
+
+`position="popper"` hangs the list below the trigger instead, at least as wide as it.
+
+```tsx example
+<Select defaultValue="weekly">
+  <SelectTrigger className="w-full max-w-mark" aria-label="Digest">
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent position="popper">
+    <SelectItem value="daily">Daily</SelectItem>
+    <SelectItem value="weekly">Weekly</SelectItem>
+    <SelectItem value="monthly">Monthly</SelectItem>
+  </SelectContent>
+</Select>
+```
+
+Two trigger sizes, matching Button's `sm` and `default`.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-3">
+  <Select defaultValue="one">
+    <SelectTrigger size="sm" className="w-full" aria-label="Small"><SelectValue /></SelectTrigger>
+    <SelectContent>
+      <SelectItem value="one">Small, 32px</SelectItem>
+      <SelectItem value="two">Option two</SelectItem>
+    </SelectContent>
+  </Select>
+  <Select defaultValue="one">
+    <SelectTrigger className="w-full" aria-label="Default"><SelectValue /></SelectTrigger>
+    <SelectContent>
+      <SelectItem value="one">Default, 40px</SelectItem>
+      <SelectItem value="two">Option two</SelectItem>
+    </SelectContent>
+  </Select>
+</div>
+```
+
+## Accessibility
+
+- The trigger is a `combobox` and the list a `listbox`. Arrow keys move through options, typing jumps to a match, Enter chooses and Escape closes.
+- Name the trigger with a `Label` (`htmlFor` to the trigger's `id`) or `aria-label`.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'value', options: ['string'], description: 'On Select. The controlled choice.' },
+    { name: 'defaultValue', options: ['string'], description: 'On Select. The starting choice, uncontrolled.' },
+    { name: 'onValueChange', options: ['(value) => void'], description: 'On Select. Called with the new choice.' },
+    { name: 'size', options: ['sm', 'default'], default: 'default', description: 'On SelectTrigger. 32 or 40px tall.' },
+    { name: 'position', options: ['item-aligned', 'popper'], default: 'item-aligned', description: 'On SelectContent. Over the trigger, or hanging below it, at most 288px tall.' },
+    { name: 'placeholder', options: ['ReactNode'], description: 'On SelectValue. Shown in graphite until something is chosen.' },
+  ]}
+/>
+
+Each part passes its Radix `Select` part's props through.

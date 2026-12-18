@@ -358,9 +358,43 @@ ButtonGroup and ButtonGroupText pass `div` props through. ButtonGroupSeparator t
 
 ## Calendar
 
-A date grid built on react-day-picker. On its own it is a display surface; combine it with a Popover and a Button to get a date picker.
+A month of days to pick from, built on react-day-picker. Put it in a popover with a button to make a date picker.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+`variant="outline"` gives a calendar on its own an edge. Today is underlined in vermilion; the chosen day is ink.
+
+```tsx example
+
+```
+
+In a Popover it drops its edge and background, and takes the popover's.
+
+```tsx example
+
+```
+
+`mode="range"` picks a first and last day; the days between take the well. Two months sit side by side from 768px, and stack below.
+
+```tsx example
+
+```
+
+`captionLayout="dropdown"` swaps the month heading for month and year selects, for dates far from today.
+
+```tsx example
+
+```
+
+## Accessibility
+
+- The month is a grid. Arrow keys move by day and week, Page Up and Page Down by month, Home and End to the week's ends; Enter picks.
+- Every day button is named with its full date, and the chosen one is marked `aria-selected`.
+- Days are 32px squares, above the 24px target in WCAG 2.5.8.
+
+## API
+
+react-day-picker's `DayPicker` props pass through. `CalendarDayButton` is exported for a custom `DayButton`.
 
 ## Card
 
@@ -417,9 +451,43 @@ Porting from driver-ds. Examples coming.
 
 ## Checkbox
 
-An independent on/off choice. Use a group of checkboxes when any number of options may be picked, and a Radio Group when exactly one must be.
+An on or off choice that stands alone. Use checkboxes when any number of options may be picked, and a radio group when exactly one must be.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Put the checkbox inside an `inline` Label, so the whole line toggles it. Checked fills the box with ink; indeterminate draws a dash.
+
+```tsx example
+<div className="flex flex-wrap items-center gap-6">
+  Unchecked</Label>
+  Checked</Label>
+  Indeterminate</Label>
+  Disabled</Label>
+  Disabled and checked</Label>
+</div>
+```
+
+Several checkboxes writing into one array of values.
+
+```tsx example
+
+```
+
+A select-all over a partial selection is `indeterminate`. Checking it picks everything; unchecking clears.
+
+```tsx example
+
+```
+
+## Accessibility
+
+- It is a `role="checkbox"` button with `aria-checked`, which is `mixed` when indeterminate. Space toggles it.
+- The box is 16px; its hit area reaches 4px past each edge, and a wrapping Label makes the whole line clickable.
+- In a form it submits like a native checkbox: give it a `name` and `value`.
+
+## API
+
+Radix `Checkbox.Root` props pass through.
 
 ## Collapsible
 
@@ -442,9 +510,18 @@ Each part passes its props to the Radix Collapsible part it wraps. `CollapsibleT
 
 ## Combobox
 
-A Select you can type into. Filtering is handled for you when you pass `items` to the root - reach for it once a list is long enough that scanning beats scrolling.
+A select you can type into. Pass the items to the root and it filters them for you. Reach for it once a list is long enough that typing beats scrolling.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Pass `items` to `Combobox` and a function to `ComboboxList`; typing filters the list. `ComboboxEmpty` shows when nothing matches.
+
+```tsx example
+
+  
+  
+
+Each part passes its Base UI `Combobox` part's props through. For several values, `ComboboxChips`, `ComboboxChip` and `ComboboxChipsInput` replace `ComboboxInput`, with `useComboboxAnchor` to hang the list from the chips.
 
 ## Command
 
@@ -507,9 +584,67 @@ Porting from driver-ds. Examples coming.
 
 ## Field
 
-The layout primitive that binds a label, control, description and error into one accessible unit. This replaced the old Form component - Field is library-agnostic, so it composes with React Hook Form, TanStack Form or plain HTML validation.
+Binds a label, control, description and error into one unit. It works with any form library, or none.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A form is a `FieldGroup` of `Field`s. Each one stacks its label, control, description and error.
+
+```tsx example
+
+  </Field>
+  
+    
+    
+    
+  
+  </Field>
+</FieldGroup>
+```
+
+A `FieldSet` with a `FieldLegend` groups related fields. `responsive` lays its fields side by side once the group is 560px wide, and stacks them below that.
+
+```tsx example
+
+    </Field>
+    
+      </Field>
+      
+      </Field>
+    </Field>
+  </FieldGroup>
+</FieldSet>
+```
+
+A `FieldLabel` wrapped round a whole `Field` is a choice card: it carries the notch and is marked when its control is checked.
+
+```tsx example
+
+    </Field>
+  </FieldLabel>
+  
+    </Field>
+  </FieldLabel>
+</RadioGroup>
+```
+
+`FieldError` takes an `errors` array, which is what validation libraries hand back. Repeats are dropped; more than one becomes a list.
+
+```tsx example
+
+  
+</Field>
+```
+
+## Accessibility
+
+- `Field` is a `role="group"`; `FieldSet` is a real `<fieldset>`, so its legend names the fields inside.
+- `FieldError` is a `role="alert"`, so it is read out when it appears. Tie it to the control with `aria-describedby`, and set `aria-invalid` on the control.
+- Disabled fields turn their label graphite; nothing is dimmed with opacity.
+
+## API
+
+The parts are `FieldSet`, `FieldLegend`, `FieldGroup`, `Field`, `FieldContent`, `FieldLabel`, `FieldTitle`, `FieldDescription`, `FieldSeparator` and `FieldError`. Each passes its element's native props through.
 
 ## Hover Card
 
@@ -525,21 +660,147 @@ Porting from driver-ds. Examples coming.
 
 ## Input
 
-A single-line text field. Pair it with `Label` and `Field` rather than relying on a placeholder to name the input.
+A single-line text field. Name it with a Label, not a placeholder.
 
-Porting from driver-ds. Examples coming.
+## Examples
 
-## Input Group
+Wire the label's `htmlFor` to the input's `id`, so clicking the label focuses the field and a screen reader announces it.
 
-Attaches icons, text and buttons to an input so they read as one control. Addons can sit on any of the four edges via `align`.
+```tsx example
+<div className="grid w-full max-w-mark gap-2">
+  
+</div>
+```
 
-Porting from driver-ds. Examples coming.
+Disabled takes the well fill and graphite text. Read-only keeps its text and quiets its edge. Invalid turns the edge vermilion; say why in a `FieldError` beside it.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-3">
+  
+  
+  
+  
+</div>
+```
+
+The browser's own control is kept for each type, date pickers and number steppers included.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-3">
+  
+  
+  
+  
+  
+</div>
+```
+
+## Accessibility
+
+- Every input needs a name: a `Label` wired with `htmlFor`, or an `aria-label`. A placeholder disappears as soon as someone types.
+- Set `aria-invalid` when the value is refused, and put the reason in a `FieldError` so it is read out.
+- It is 40px tall, the height of a default Button, above the 24px target in WCAG 2.5.8.
+
+## API
+
+Native `<input>` props pass through.
+
+## Input group
+
+Attaches icons, text and buttons to an input so they read as one control. Addons sit on any of the four edges.
+
+## Examples
+
+An addon before or after the input holds an icon, a shortcut, some text or a small button. Clicking an addon focuses the input.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-3">
+  
+    </InputGroupAddon>
+    
+  </InputGroup>
+  </InputGroupAddon>
+    
+    
+  </InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>
+```
+
+`block-end` puts the addon on its own row under a textarea, the shape of most chat composers.
+
+```tsx example
+
+  </InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>
+```
+
+Disabled and invalid are drawn on the group, from the control inside.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-3">
+  </InputGroupAddon>
+    
+  </InputGroup>
+  
+  </InputGroup>
+</div>
+```
+
+## Accessibility
+
+- The group draws the focus ring when the input inside has focus, so the ring goes round everything that belongs to the field.
+- Addons are decoration to a screen reader. Name the input itself, and give an icon-only button an `aria-label`.
+
+## API
+
+The parts are `InputGroup`, `InputGroupAddon`, `InputGroupInput`, `InputGroupTextarea`, `InputGroupText` and `InputGroupButton`. The input and textarea take Input's and Textarea's props; the button takes Button's.
 
 ## Input OTP
 
-A one-time-code field with per-character slots. It behaves as a single input underneath, so paste, autofill and the mobile SMS suggestion all work.
+A one-time code field with a slot per character. It is one input underneath, so paste, autofill and the SMS suggestion all work.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+One group of slots, one per character in `maxLength`.
+
+```tsx example
+
+    
+    
+    
+    
+    
+  </InputOTPGroup>
+</InputOTP>
+```
+
+Split a long code into groups with a separator, the way it is printed.
+
+```tsx example
+
+```
+
+Disabled takes the well fill.
+
+```tsx example
+
+    
+    
+    
+  </InputOTPGroup>
+</InputOTP>
+```
+
+## Accessibility
+
+- It is one real `<input>`, with `autocomplete="one-time-code"` support, so it is read and filled as one field. The slots are drawn over it.
+- Name it with an `aria-label` or a `Label`.
+
+## API
+
+`InputOTP` passes the rest through to input-otp's `OTPInput`: `value`, `onChange`, `onComplete`, `disabled` and the input's own props.
 
 ## Item
 
@@ -555,9 +816,61 @@ Porting from driver-ds. Examples coming.
 
 ## Label
 
-Names a control. Always wire `htmlFor` to the control's `id` (or nest the control inside) so clicking the text focuses the field and screen readers announce it.
+Names a control. Wire htmlFor to the control's id, or put the control inside, so clicking the text reaches the control.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The default label names a field, in medium weight to set it apart from the value.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-2">
+  
+</div>
+```
+
+`inline` sits beside a checkbox, radio or switch. Put the control inside the label and you need no ids; the whole line is the hit target.
+
+```tsx example
+
+  Email me about product updates
+</Label>
+```
+
+`card` frames a row so the whole box is the hit target. Use it for settings, where an on switch isn't a choice.
+
+```tsx example
+
+</Label>
+```
+
+`choice` is a card that is itself the thing you pick, so it carries the notch, and it is marked when its control is checked.
+
+```tsx example
+Hobby</span>
+    <span className="text-muted-foreground">Free</span>
+  </Label>
+  Pro</span>
+    <span className="text-muted-foreground">$20 a month</span>
+  </Label>
+</RadioGroup>
+```
+
+A label turns graphite when the control after it is disabled, or inside a group marked `data-disabled`.
+
+```tsx example
+<div className="group grid w-full max-w-mark gap-2" data-disabled="true">
+  
+</div>
+```
+
+## Accessibility
+
+- A label is the control's accessible name. Wire `htmlFor` to the control's `id`, or nest the control inside.
+- Clicking the label focuses or toggles its control, which makes a small checkbox a large target.
+
+## API
+
+Radix `Label.Root` props pass through.
 
 ## Marker
 
@@ -583,11 +896,19 @@ The scroll container a chat log needs: it sticks to the newest message while you
 
 Porting from driver-ds. Examples coming.
 
-## Native Select
+## Native select
 
-The platform `<select>`, styled to match the system. It gets the OS picker on mobile and works without JavaScript - prefer it for long, plain lists.
+The platform select, drawn to match the system. It gets the OS picker on phones and works without JavaScript, so prefer it for long, plain lists.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The chevron is drawn over the native control; the list is the browser's own.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-2">
+  
+
+Native `<select>` props pass through; `NativeSelectOption` and `NativeSelectOptGroup` take `<option>`'s and `<optgroup>`'s.
 
 ## Navigation Menu
 
@@ -651,11 +972,53 @@ A one-question-at-a-time form: the root owns the items, the validation and the n
 
 Porting from driver-ds. Examples coming.
 
-## Radio Group
+## Radio group
 
-Exactly one choice from a small, visible set. Beyond about six options a Select keeps the form shorter.
+Exactly one choice from a small set you can see. Past about six options, a select keeps the form shorter.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Each item in an `inline` Label. Corners are square, so a radio is told from a checkbox by what fills it: an 8px square at the centre, not a tick.
+
+```tsx example
+Hobby</Label>
+  Pro</Label>
+  Team</Label>
+</RadioGroup>
+```
+
+Lay a short set out in a row with `orientation` and a flex class.
+
+```tsx example
+Daily</Label>
+  Weekly</Label>
+  Never</Label>
+</RadioGroup>
+```
+
+As cards: each item in a `choice` Label, so the whole card is the target. A plan is a thing you pick, so the cards carry the notch.
+
+```tsx example
+Hobby</span>
+    <span className="text-muted-foreground">Free</span>
+  </Label>
+  Pro</span>
+    <span className="text-muted-foreground">$20 a month</span>
+  </Label>
+  Team</span>
+    <span className="text-muted-foreground">$80 a month</span>
+  </Label>
+</RadioGroup>
+```
+
+## Accessibility
+
+- The group is one tab stop. Arrow keys move the choice; Space checks the focused item.
+- Name the group with `aria-label`, or put it in a `FieldSet` with a `FieldLegend`.
+
+## API
+
+Radix `RadioGroup.Root` and `RadioGroup.Item` props pass through.
 
 ## Resizable
 
@@ -698,9 +1061,25 @@ ScrollArea passes its props to the Radix Scroll Area root.
 
 ## Select
 
-A styled dropdown for choosing one option from a longer list. It renders a custom popup, so it can show groups, icons and descriptions - at the cost of the native mobile picker. When you want that picker, use Native Select.
+Picks one option from a list in a popup of its own, which can hold groups and icons. It gives up the phone's own picker; for that, use native select.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The list opens over the trigger with the chosen option in place.
+
+```tsx example
+
+  </SelectTrigger>
+  
+  </SelectTrigger>
+  
+    
+  </SelectTrigger>
+  </SelectTrigger>
+    </SelectTrigger>
+    
+
+Each part passes its Radix `Select` part's props through.
 
 ## Separator
 
@@ -710,9 +1089,51 @@ Porting from driver-ds. Examples coming.
 
 ## Setting row
 
-One setting, drawn the one way every setting is: label, an info icon holding its definition, the control, and a one-line summary of what it does now - replaced by the refusal when a save is refused. `beside` is for a switch, `below` for a field. Children are dependents, indented under it. There is no Save button: a switch saves at once, `SettingText` on blur or Enter.
+One setting, drawn one way: its label, an info icon with its definition, the control, and a line on what it does now. A refused save puts the reason in that line.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+`beside` puts the control before the label, as a switch sits. There is no Save button: a switch saves as soon as it moves.
+
+```tsx example
+}
+/>
+```
+
+`below` puts the control under the label, as a field sits. `SettingText` keeps a draft while you type and saves on blur, or on Enter.
+
+```tsx example
+}
+/>
+```
+
+When a save is refused, the reason replaces the summary, under the value that caused it.
+
+```tsx example
+}
+/>
+```
+
+Settings that depend on this one go inside it, indented under a rule. `alsoChanged` says which of them a save just moved.
+
+```tsx example
+}
+>
+  }
+  />
+</SettingRow>
+```
+
+## Accessibility
+
+- The label names the control by `id`; pass the same `id` to the control.
+- The summary has the id `<id>-summary`; point the control's `aria-describedby` at it to have it read out.
+- A refusal is a `FieldError`, `role="alert"`, so it is read out when it appears. `alsoChanged` is a `role="status"`.
+- The definition is behind an InfoTip button named after the label.
+
+## API
+
+`SettingRow` passes `<div>` props through. `SettingText` takes Input's props, or Textarea's when `multiline`.
 
 ## Sheet
 
@@ -740,9 +1161,48 @@ Porting from driver-ds. Examples coming.
 
 ## Slider
 
-Picks a value from a continuous range where the exact number matters less than the relative position. Pass an array of two values to get a range with two thumbs.
+Picks a value from a range, where the position matters more than the exact number. Pass two values for a range with two thumbs.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+One value, one thumb.
+
+```tsx example
+
+```
+
+Two values make a range. Show the numbers beside it when they matter.
+
+```tsx example
+
+```
+
+`step` snaps the thumb. Disabled turns the range graphite and the thumb to the well.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-6">
+  
+  
+</div>
+```
+
+Vertical fills the height of its container, so give the container one.
+
+```tsx example
+<div className="h-40">
+  
+</div>
+```
+
+## Accessibility
+
+- Each thumb is a `role="slider"`. Arrow keys step it, Page Up and Page Down jump by ten steps, Home and End go to the ends.
+- Name it with `aria-label` or `aria-labelledby`. A range's two thumbs share that name.
+- The thumbs are 16px; their hit area reaches 4px past each edge.
+
+## API
+
+Radix `Slider.Root` props pass through.
 
 ## Toast
 
@@ -764,9 +1224,47 @@ Porting from driver-ds. Examples coming.
 
 ## Switch
 
-Toggles a setting that takes effect immediately. If the change only applies after a Save button, use a Checkbox instead.
+Turns a setting on or off, taking effect at once. If the change waits for a Save button, use a checkbox.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Off is an outline with the thumb at the start; on fills with ink and moves the thumb to the end.
+
+```tsx example
+<div className="flex flex-wrap items-center gap-6">
+  Off</Label>
+  On</Label>
+  Disabled</Label>
+  Disabled and on</Label>
+</div>
+```
+
+`sm` is 16px tall, for dense rows.
+
+```tsx example
+Compact rows</Label>
+```
+
+A list of settings, each in a `card` Label so the whole row toggles.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-3">
+  
+  </Label>
+  
+  </Label>
+</div>
+```
+
+## Accessibility
+
+- It is a `role="switch"` button with `aria-checked`. Space and Enter toggle it.
+- Its hit area reaches 4px past each edge; a wrapping Label makes the whole row clickable.
+- The thumb's position carries the state as well as the fill, so it reads without colour.
+
+## API
+
+Radix `Switch.Root` props pass through.
 
 ## Table
 
@@ -788,9 +1286,44 @@ Each part passes its props to the Radix Tabs part it wraps. `tabsListVariants` i
 
 ## Textarea
 
-Multi-line free text. Size it to the answer you expect - a three-row box invites a sentence, a ten-row box invites a paragraph.
+Multi-line free text. Size it to the answer you expect: three rows invite a sentence, ten invite a paragraph.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A label above and a hint below. It is three rows unless you say otherwise.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-2">
+  
+  <p id="textarea-bio-hint" className="text-small text-muted-foreground">Shown on your public profile.</p>
+</div>
+```
+
+`rows` sets the height. Ask for more when you want more.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-2">
+  
+</div>
+```
+
+Disabled takes the well fill; invalid turns the edge vermilion.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-3">
+  
+  
+</div>
+```
+
+## Accessibility
+
+- Name it with a `Label` or `aria-label`, and tie a hint to it with `aria-describedby`.
+- Set `aria-invalid` when the value is refused, with the reason in a `FieldError`.
+
+## API
+
+Native `<textarea>` props pass through.
 
 ## Toggle
 

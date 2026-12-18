@@ -1,8 +1,59 @@
 ---
 title: "Input"
-description: "A single-line text field. Pair it with `Label` and `Field` rather than relying on a placeholder to name the input."
+description: "A single-line text field. Name it with a Label, not a placeholder."
 ---
 
 <Install item="input" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Wire the label's `htmlFor` to the input's `id`, so clicking the label focuses the field and a screen reader announces it.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-2">
+  <Label htmlFor="input-email">Email</Label>
+  <Input id="input-email" type="email" placeholder="jane@example.com" />
+</div>
+```
+
+Disabled takes the well fill and graphite text. Read-only keeps its text and quiets its edge. Invalid turns the edge vermilion; say why in a `FieldError` beside it.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-3">
+  <Input placeholder="Default" aria-label="Default" />
+  <Input placeholder="Disabled" aria-label="Disabled" disabled />
+  <Input defaultValue="Read only" aria-label="Read only" readOnly />
+  <Input defaultValue="Invalid" aria-label="Invalid" aria-invalid />
+</div>
+```
+
+The browser's own control is kept for each type, date pickers and number steppers included.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-3">
+  <Input type="search" placeholder="Search" aria-label="Search" />
+  <Input type="password" defaultValue="hunter2" aria-label="Password" />
+  <Input type="number" defaultValue={42} aria-label="Quantity" />
+  <Input type="date" aria-label="Date" />
+  <Input type="file" aria-label="File" />
+</div>
+```
+
+## Accessibility
+
+- Every input needs a name: a `Label` wired with `htmlFor`, or an `aria-label`. A placeholder disappears as soon as someone types.
+- Set `aria-invalid` when the value is refused, and put the reason in a `FieldError` so it is read out.
+- It is 40px tall, the height of a default Button, above the 24px target in WCAG 2.5.8.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'type', options: ['text', 'email', 'password', 'number', 'search', 'date', 'file', '…'], default: 'text', description: 'The native input type.' },
+    { name: 'aria-invalid', options: ['boolean'], description: 'Draws the vermilion edge.' },
+    { name: 'disabled', options: ['boolean'], description: 'Well fill, graphite text, no input.' },
+    { name: 'readOnly', options: ['boolean'], description: 'A quieter edge; the value can still be selected and copied.' },
+  ]}
+/>
+
+Native `<input>` props pass through.

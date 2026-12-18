@@ -1,8 +1,66 @@
 ---
 title: "Switch"
-description: "Toggles a setting that takes effect immediately. If the change only applies after a Save button, use a Checkbox instead."
+description: "Turns a setting on or off, taking effect at once. If the change waits for a Save button, use a checkbox."
 ---
 
 <Install item="switch" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Off is an outline with the thumb at the start; on fills with ink and moves the thumb to the end.
+
+```tsx example
+<div className="flex flex-wrap items-center gap-6">
+  <Label variant="inline"><Switch />Off</Label>
+  <Label variant="inline"><Switch defaultChecked />On</Label>
+  <Label variant="inline"><Switch disabled />Disabled</Label>
+  <Label variant="inline"><Switch disabled defaultChecked />Disabled and on</Label>
+</div>
+```
+
+`sm` is 16px tall, for dense rows.
+
+```tsx example
+<Label variant="inline"><Switch size="sm" defaultChecked />Compact rows</Label>
+```
+
+A list of settings, each in a `card` Label so the whole row toggles.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-3">
+  <Label variant="card" className="items-start">
+    <span className="grid gap-1">
+      <span className="font-medium">Marketing emails</span>
+      <span className="text-muted-foreground">News, offers and product announcements.</span>
+    </span>
+    <Switch />
+  </Label>
+  <Label variant="card" className="items-start">
+    <span className="grid gap-1">
+      <span className="font-medium">Security alerts</span>
+      <span className="text-muted-foreground">Always on: we email you about every sign-in.</span>
+    </span>
+    <Switch defaultChecked disabled />
+  </Label>
+</div>
+```
+
+## Accessibility
+
+- It is a `role="switch"` button with `aria-checked`. Space and Enter toggle it.
+- Its hit area reaches 4px past each edge; a wrapping Label makes the whole row clickable.
+- The thumb's position carries the state as well as the fill, so it reads without colour.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'size', options: ['sm', 'default'], default: 'default', description: '16 or 20px tall.' },
+    { name: 'checked', options: ['boolean'], description: 'The controlled state.' },
+    { name: 'defaultChecked', options: ['boolean'], description: 'The starting state, uncontrolled.' },
+    { name: 'onCheckedChange', options: ['(checked) => void'], description: 'Called with the new state.' },
+    { name: 'disabled', options: ['boolean'], description: 'Well fill, rule edge, no input.' },
+  ]}
+/>
+
+Radix `Switch.Root` props pass through.

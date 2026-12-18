@@ -1,8 +1,56 @@
 ---
 title: "Combobox"
-description: "A Select you can type into. Filtering is handled for you when you pass `items` to the root - reach for it once a list is long enough that scanning beats scrolling."
+description: "A select you can type into. Pass the items to the root and it filters them for you. Reach for it once a list is long enough that typing beats scrolling."
 ---
 
 <Install item="combobox" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Pass `items` to `Combobox` and a function to `ComboboxList`; typing filters the list. `ComboboxEmpty` shows when nothing matches.
+
+```tsx example
+<Combobox items={['Astro', 'Next.js', 'Nuxt', 'React Router', 'Remix', 'SolidStart', 'SvelteKit']} defaultValue="Astro">
+  <ComboboxInput placeholder="Search frameworks" aria-label="Framework" className="w-full max-w-mark" />
+  <ComboboxContent>
+    <ComboboxEmpty>No framework found.</ComboboxEmpty>
+    <ComboboxList>
+      {(item) => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>}
+    </ComboboxList>
+  </ComboboxContent>
+</Combobox>
+```
+
+`showClear` adds a button that empties the field.
+
+```tsx example
+<Combobox items={['Amsterdam', 'Berlin', 'Lisbon', 'London', 'Paris', 'Rome']} defaultValue="Lisbon">
+  <ComboboxInput placeholder="Search cities" aria-label="City" showClear className="w-full max-w-mark" />
+  <ComboboxContent>
+    <ComboboxEmpty>No city found.</ComboboxEmpty>
+    <ComboboxList>
+      {(item) => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>}
+    </ComboboxList>
+  </ComboboxContent>
+</Combobox>
+```
+
+## Accessibility
+
+- The input is a `combobox` and the list a `listbox`. Arrow keys move through options, Enter chooses, Escape closes.
+- Name the input with a `Label` or `aria-label`. The trigger and clear buttons are labelled "Show options" and "Clear".
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'items', options: ['T[]'], description: 'On Combobox. The options; the list filters them as you type.' },
+    { name: 'value', options: ['T'], description: 'On Combobox. The controlled choice.' },
+    { name: 'defaultValue', options: ['T'], description: 'On Combobox. The starting choice, uncontrolled.' },
+    { name: 'multiple', options: ['boolean'], default: 'false', description: 'On Combobox. Pick several; show them with ComboboxChips.' },
+    { name: 'showTrigger', options: ['boolean'], default: 'true', description: 'On ComboboxInput. The chevron that opens the list.' },
+    { name: 'showClear', options: ['boolean'], default: 'false', description: 'On ComboboxInput. A button that empties the field.' },
+  ]}
+/>
+
+Each part passes its Base UI `Combobox` part's props through. For several values, `ComboboxChips`, `ComboboxChip` and `ComboboxChipsInput` replace `ComboboxInput`, with `useComboboxAnchor` to hang the list from the chips.

@@ -1,8 +1,53 @@
 ---
 title: "Textarea"
-description: "Multi-line free text. Size it to the answer you expect - a three-row box invites a sentence, a ten-row box invites a paragraph."
+description: "Multi-line free text. Size it to the answer you expect: three rows invite a sentence, ten invite a paragraph."
 ---
 
 <Install item="textarea" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A label above and a hint below. It is three rows unless you say otherwise.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-2">
+  <Label htmlFor="textarea-bio">Bio</Label>
+  <Textarea id="textarea-bio" placeholder="A sentence or two about you." aria-describedby="textarea-bio-hint" />
+  <p id="textarea-bio-hint" className="text-small text-muted-foreground">Shown on your public profile.</p>
+</div>
+```
+
+`rows` sets the height. Ask for more when you want more.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-2">
+  <Label htmlFor="textarea-notes">Release notes</Label>
+  <Textarea id="textarea-notes" rows={8} />
+</div>
+```
+
+Disabled takes the well fill; invalid turns the edge vermilion.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-3">
+  <Textarea placeholder="Disabled" aria-label="Disabled" disabled />
+  <Textarea defaultValue="Invalid" aria-label="Invalid" aria-invalid />
+</div>
+```
+
+## Accessibility
+
+- Name it with a `Label` or `aria-label`, and tie a hint to it with `aria-describedby`.
+- Set `aria-invalid` when the value is refused, with the reason in a `FieldError`.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'rows', options: ['number'], default: '3', description: 'How many lines tall. Size it to the answer you expect.' },
+    { name: 'aria-invalid', options: ['boolean'], description: 'Draws the vermilion edge.' },
+    { name: 'disabled', options: ['boolean'], description: 'Well fill, graphite text, no input.' },
+  ]}
+/>
+
+Native `<textarea>` props pass through.

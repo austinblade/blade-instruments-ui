@@ -1,8 +1,59 @@
 ---
 title: "Slider"
-description: "Picks a value from a continuous range where the exact number matters less than the relative position. Pass an array of two values to get a range with two thumbs."
+description: "Picks a value from a range, where the position matters more than the exact number. Pass two values for a range with two thumbs."
 ---
 
 <Install item="slider" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+One value, one thumb.
+
+```tsx example
+<Slider defaultValue={[50]} max={100} aria-label="Volume" className="max-w-mark" />
+```
+
+Two values make a range. Show the numbers beside it when they matter.
+
+```tsx example
+<SliderPriceRange />
+```
+
+`step` snaps the thumb. Disabled turns the range graphite and the thumb to the well.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-6">
+  <Slider defaultValue={[40]} max={100} step={20} aria-label="Quality" />
+  <Slider defaultValue={[30]} max={100} disabled aria-label="Locked" />
+</div>
+```
+
+Vertical fills the height of its container, so give the container one.
+
+```tsx example
+<div className="h-40">
+  <Slider defaultValue={[60]} max={100} orientation="vertical" aria-label="Level" />
+</div>
+```
+
+## Accessibility
+
+- Each thumb is a `role="slider"`. Arrow keys step it, Page Up and Page Down jump by ten steps, Home and End go to the ends.
+- Name it with `aria-label` or `aria-labelledby`. A range's two thumbs share that name.
+- The thumbs are 16px; their hit area reaches 4px past each edge.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'value', options: ['number[]'], description: 'The controlled values, one per thumb.' },
+    { name: 'defaultValue', options: ['number[]'], description: 'The starting values, uncontrolled. Without either, it draws two thumbs at min and max.' },
+    { name: 'onValueChange', options: ['(value) => void'], description: 'Called as the thumbs move.' },
+    { name: 'min', options: ['number'], default: '0', description: 'The low end.' },
+    { name: 'max', options: ['number'], default: '100', description: 'The high end.' },
+    { name: 'step', options: ['number'], default: '1', description: 'What the value snaps to.' },
+    { name: 'orientation', options: ['horizontal', 'vertical'], default: 'horizontal', description: 'Vertical fills its container’s height.' },
+  ]}
+/>
+
+Radix `Slider.Root` props pass through.

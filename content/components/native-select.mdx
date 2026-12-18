@@ -1,8 +1,68 @@
 ---
-title: "Native Select"
-description: "The platform `<select>`, styled to match the system. It gets the OS picker on mobile and works without JavaScript - prefer it for long, plain lists."
+title: "Native select"
+description: "The platform select, drawn to match the system. It gets the OS picker on phones and works without JavaScript, so prefer it for long, plain lists."
 ---
 
 <Install item="native-select" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The chevron is drawn over the native control; the list is the browser's own.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-2">
+  <Label htmlFor="native-select-zone">Time zone</Label>
+  <NativeSelect id="native-select-zone" className="w-full">
+    <NativeSelectOption value="utc">UTC</NativeSelectOption>
+    <NativeSelectOption value="cet">Central European Time</NativeSelectOption>
+    <NativeSelectOption value="pst">Pacific Standard Time</NativeSelectOption>
+  </NativeSelect>
+</div>
+```
+
+Option groups label sections of a long list.
+
+```tsx example
+<NativeSelect defaultValue="apple" aria-label="Produce" className="w-full max-w-mark">
+  <NativeSelectOptGroup label="Fruit">
+    <NativeSelectOption value="apple">Apple</NativeSelectOption>
+    <NativeSelectOption value="banana">Banana</NativeSelectOption>
+  </NativeSelectOptGroup>
+  <NativeSelectOptGroup label="Vegetable">
+    <NativeSelectOption value="carrot">Carrot</NativeSelectOption>
+  </NativeSelectOptGroup>
+</NativeSelect>
+```
+
+Two sizes, matching Button's `sm` and `default`. Disabled takes the well fill.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-3">
+  <NativeSelect size="sm" aria-label="Small" className="w-full">
+    <NativeSelectOption>Small, 32px</NativeSelectOption>
+  </NativeSelect>
+  <NativeSelect aria-label="Default" className="w-full">
+    <NativeSelectOption>Default, 40px</NativeSelectOption>
+  </NativeSelect>
+  <NativeSelect disabled aria-label="Disabled" className="w-full">
+    <NativeSelectOption>Disabled</NativeSelectOption>
+  </NativeSelect>
+</div>
+```
+
+## Accessibility
+
+- It is a real `<select>`, so keyboard, screen reader and the phone's picker all behave as they do everywhere else.
+- Name it with a `Label` or `aria-label`.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'size', options: ['sm', 'default'], default: 'default', description: '32 or 40px tall.' },
+    { name: 'className', options: ['string'], description: 'Goes on the wrapper, so w-full widens the whole control.' },
+    { name: 'aria-invalid', options: ['boolean'], description: 'Draws the vermilion edge.' },
+  ]}
+/>
+
+Native `<select>` props pass through; `NativeSelectOption` and `NativeSelectOptGroup` take `<option>`'s and `<optgroup>`'s.

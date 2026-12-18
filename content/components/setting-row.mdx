@@ -1,8 +1,99 @@
 ---
 title: "Setting row"
-description: "One setting, drawn the one way every setting is: label, an info icon holding its definition, the control, and a one-line summary of what it does now - replaced by the refusal when a save is refused. `beside` is for a switch, `below` for a field. Children are dependents, indented under it. There is no Save button: a switch saves at once, `SettingText` on blur or Enter."
+description: "One setting, drawn one way: its label, an info icon with its definition, the control, and a line on what it does now. A refused save puts the reason in that line."
 ---
 
 <Install item="setting-row" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+`beside` puts the control before the label, as a switch sits. There is no Save button: a switch saves as soon as it moves.
+
+```tsx example
+<SettingRow
+  id="setting-row-switch"
+  layout="beside"
+  className="w-full max-w-mark"
+  label="Name branches after the first message"
+  summary="A new branch is named for what you asked, like fix-auth-refresh."
+  definition="Once a chat starts, a small model call reads the first message and renames the made-up branch. Branches named for their work are ones you can tidy without opening each."
+  control={<Switch id="setting-row-switch" defaultChecked />}
+/>
+```
+
+`below` puts the control under the label, as a field sits. `SettingText` keeps a draft while you type and saves on blur, or on Enter.
+
+```tsx example
+<SettingRow
+  id="setting-row-text"
+  className="w-full max-w-mark"
+  label="Branch prefix"
+  summary="A branch you don't name is called work/brisk-otter."
+  definition="The start of every branch name made up for you. Change it to match a team convention, or empty it for bare names."
+  control={<SettingText id="setting-row-text" value="work/" onCommit={() => {}} />}
+/>
+```
+
+When a save is refused, the reason replaces the summary, under the value that caused it.
+
+```tsx example
+<SettingRow
+  id="setting-row-refused"
+  className="w-full max-w-mark"
+  label="Branch prefix"
+  summary="A branch you don't name is called work/brisk-otter."
+  refusal="A branch name can't contain two dots in a row."
+  definition="The start of every branch name made up for you. It has to make a valid git branch name, or the save is refused."
+  control={<SettingText id="setting-row-refused" value="a..b" aria-invalid onCommit={() => {}} />}
+/>
+```
+
+Settings that depend on this one go inside it, indented under a rule. `alsoChanged` says which of them a save just moved.
+
+```tsx example
+<SettingRow
+  id="setting-row-parent"
+  layout="beside"
+  className="w-full max-w-mark"
+  label="Ask to compact at a ceiling"
+  summary="Offers to compact before the context window fills."
+  definition="Asks to compact once the conversation passes the ceiling below."
+  alsoChanged={['Ceiling']}
+  control={<Switch id="setting-row-parent" defaultChecked />}
+>
+  <SettingRow
+    id="setting-row-child"
+    label="Ceiling"
+    summary="Asks once the context passes 200,000 tokens."
+    definition="The token count at which it asks to compact."
+    control={<SettingText id="setting-row-child" value="200000" inputMode="numeric" onCommit={() => {}} />}
+  />
+</SettingRow>
+```
+
+## Accessibility
+
+- The label names the control by `id`; pass the same `id` to the control.
+- The summary has the id `<id>-summary`; point the control's `aria-describedby` at it to have it read out.
+- A refusal is a `FieldError`, `role="alert"`, so it is read out when it appears. `alsoChanged` is a `role="status"`.
+- The definition is behind an InfoTip button named after the label.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'id', options: ['string'], description: "The control's id, which the label names." },
+    { name: 'label', options: ['string'], description: 'What the setting is called.' },
+    { name: 'definition', options: ['ReactNode'], description: 'The full explanation, behind the info icon.' },
+    { name: 'summary', options: ['ReactNode'], description: 'One line, always shown: what the setting does now.' },
+    { name: 'refusal', options: ['string'], description: 'Why the last save was refused. Shown in place of the summary.' },
+    { name: 'control', options: ['ReactNode'], description: 'The switch, SettingText or select.' },
+    { name: 'layout', options: ['beside', 'below'], default: 'below', description: 'Control before the label, or under it.' },
+    { name: 'disabled', options: ['boolean'], description: 'Turns the label graphite. Disable the control too.' },
+    { name: 'alsoChanged', options: ['string[]'], description: 'Labels of other settings a save moved.' },
+    { name: 'onCommit', options: ['(text) => unknown'], description: 'On SettingText. Saves the text; reject to refuse it and keep the draft.' },
+    { name: 'multiline', options: ['boolean'], default: 'false', description: 'On SettingText. A textarea; Enter adds a line and only blur saves.' },
+  ]}
+/>
+
+`SettingRow` passes `<div>` props through. `SettingText` takes Input's props, or Textarea's when `multiline`.

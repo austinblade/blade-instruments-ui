@@ -1,8 +1,52 @@
 ---
 title: "Checkbox"
-description: "An independent on/off choice. Use a group of checkboxes when any number of options may be picked, and a Radio Group when exactly one must be."
+description: "An on or off choice that stands alone. Use checkboxes when any number of options may be picked, and a radio group when exactly one must be."
 ---
 
 <Install item="checkbox" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Put the checkbox inside an `inline` Label, so the whole line toggles it. Checked fills the box with ink; indeterminate draws a dash.
+
+```tsx example
+<div className="flex flex-wrap items-center gap-6">
+  <Label variant="inline"><Checkbox />Unchecked</Label>
+  <Label variant="inline"><Checkbox defaultChecked />Checked</Label>
+  <Label variant="inline"><Checkbox checked="indeterminate" />Indeterminate</Label>
+  <Label variant="inline"><Checkbox disabled />Disabled</Label>
+  <Label variant="inline"><Checkbox disabled defaultChecked />Disabled and checked</Label>
+</div>
+```
+
+Several checkboxes writing into one array of values.
+
+```tsx example
+<CheckboxTopics />
+```
+
+A select-all over a partial selection is `indeterminate`. Checking it picks everything; unchecking clears.
+
+```tsx example
+<CheckboxSelectAll />
+```
+
+## Accessibility
+
+- It is a `role="checkbox"` button with `aria-checked`, which is `mixed` when indeterminate. Space toggles it.
+- The box is 16px; its hit area reaches 4px past each edge, and a wrapping Label makes the whole line clickable.
+- In a form it submits like a native checkbox: give it a `name` and `value`.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'checked', options: ['boolean', "'indeterminate'"], description: 'The controlled state.' },
+    { name: 'defaultChecked', options: ['boolean', "'indeterminate'"], description: 'The starting state, uncontrolled.' },
+    { name: 'onCheckedChange', options: ['(checked) => void'], description: 'Called with the new state.' },
+    { name: 'disabled', options: ['boolean'], description: 'Well fill, rule edge, no input.' },
+    { name: 'aria-invalid', options: ['boolean'], description: 'Draws the vermilion edge.' },
+  ]}
+/>
+
+Radix `Checkbox.Root` props pass through.

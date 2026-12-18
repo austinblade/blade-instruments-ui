@@ -16,23 +16,6 @@ export default defineConfig([
   // Each group's files leave this list as they're ported; when it's empty,
   // delete this block. Nothing here ships until then.
   globalIgnores([
-    // forms
-    'src/components/ui/input.tsx',
-    'src/components/ui/textarea.tsx',
-    'src/components/ui/label.tsx',
-    'src/components/ui/field.tsx',
-    'src/components/ui/input-group.tsx',
-    'src/components/ui/input-otp.tsx',
-    'src/components/ui/checkbox.tsx',
-    'src/components/ui/radio-group.tsx',
-    'src/components/ui/switch.tsx',
-    'src/components/ui/slider.tsx',
-    'src/components/ui/native-select.tsx',
-    'src/components/ui/select.tsx',
-    'src/components/ui/combobox.tsx',
-    'src/components/ui/setting-row.tsx',
-    'src/components/ui/calendar.tsx',
-
     // overlays
     'src/components/ui/dialog.tsx',
     'src/components/ui/alert-dialog.tsx',

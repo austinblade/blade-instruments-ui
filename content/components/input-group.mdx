@@ -1,8 +1,84 @@
 ---
-title: "Input Group"
-description: "Attaches icons, text and buttons to an input so they read as one control. Addons can sit on any of the four edges via `align`."
+title: "Input group"
+description: "Attaches icons, text and buttons to an input so they read as one control. Addons sit on any of the four edges."
 ---
 
 <Install item="input-group" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+An addon before or after the input holds an icon, a shortcut, some text or a small button. Clicking an addon focuses the input.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-3">
+  <InputGroup>
+    <InputGroupInput placeholder="Search" aria-label="Search" />
+    <InputGroupAddon><SearchIcon /></InputGroupAddon>
+    <InputGroupAddon align="inline-end"><Kbd>⌘K</Kbd></InputGroupAddon>
+  </InputGroup>
+  <InputGroup>
+    <InputGroupAddon><InputGroupText>https://</InputGroupText></InputGroupAddon>
+    <InputGroupInput placeholder="example.com" aria-label="Website" />
+  </InputGroup>
+  <InputGroup>
+    <InputGroupAddon><CreditCardIcon /></InputGroupAddon>
+    <InputGroupInput placeholder="Gift card code" aria-label="Gift card code" />
+    <InputGroupAddon align="inline-end"><InputGroupButton>Apply</InputGroupButton></InputGroupAddon>
+  </InputGroup>
+</div>
+```
+
+An icon-only button needs an `aria-label`, here to clear the field.
+
+```tsx example
+<InputGroup className="max-w-mark">
+  <InputGroupInput defaultValue="release notes" aria-label="Search" />
+  <InputGroupAddon align="inline-end">
+    <InputGroupButton size="icon-xs" aria-label="Clear"><XIcon /></InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>
+```
+
+`block-end` puts the addon on its own row under a textarea, the shape of most chat composers.
+
+```tsx example
+<InputGroup className="max-w-mark">
+  <InputGroupTextarea placeholder="Ask a question" aria-label="Message" />
+  <InputGroupAddon align="block-end">
+    <InputGroupText>Shift Enter for a new line</InputGroupText>
+    <InputGroupButton className="ml-auto" size="icon-sm" variant="default" aria-label="Send"><ArrowUpIcon /></InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>
+```
+
+Disabled and invalid are drawn on the group, from the control inside.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-3">
+  <InputGroup>
+    <InputGroupAddon><SearchIcon /></InputGroupAddon>
+    <InputGroupInput placeholder="Disabled" aria-label="Disabled" disabled />
+  </InputGroup>
+  <InputGroup>
+    <InputGroupAddon><InputGroupText>@</InputGroupText></InputGroupAddon>
+    <InputGroupInput defaultValue="jane doe" aria-label="Username" aria-invalid />
+  </InputGroup>
+</div>
+```
+
+## Accessibility
+
+- The group draws the focus ring when the input inside has focus, so the ring goes round everything that belongs to the field.
+- Addons are decoration to a screen reader. Name the input itself, and give an icon-only button an `aria-label`.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'align', options: ['inline-start', 'inline-end', 'block-start', 'block-end'], default: 'inline-start', description: 'On InputGroupAddon. Which edge it sits on.' },
+    { name: 'size', options: ['xs', 'sm', 'icon-xs', 'icon-sm', 'icon-round'], default: 'xs', description: 'On InputGroupButton. 24 or 32px, sized to sit inside the 40px group. icon-round is icon-sm, kept so ported code compiles.' },
+    { name: 'variant', options: ['ghost', 'outline', 'default', '…'], default: 'ghost', description: "On InputGroupButton. Any Button variant." },
+  ]}
+/>
+
+The parts are `InputGroup`, `InputGroupAddon`, `InputGroupInput`, `InputGroupTextarea`, `InputGroupText` and `InputGroupButton`. The input and textarea take Input's and Textarea's props; the button takes Button's.

@@ -315,8 +315,21 @@
     "section": "components",
     "slug": "calendar",
     "title": "Calendar",
-    "description": "A date grid built on react-day-picker. On its own it is a display surface; combine it with a Popover and a Button to get a date picker.",
-    "headings": []
+    "description": "A month of days to pick from, built on react-day-picker. Put it in a popover with a button to make a date picker.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -356,8 +369,21 @@
     "section": "components",
     "slug": "checkbox",
     "title": "Checkbox",
-    "description": "An independent on/off choice. Use a group of checkboxes when any number of options may be picked, and a Radio Group when exactly one must be.",
-    "headings": []
+    "description": "An on or off choice that stands alone. Use checkboxes when any number of options may be picked, and a radio group when exactly one must be.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -383,8 +409,21 @@
     "section": "components",
     "slug": "combobox",
     "title": "Combobox",
-    "description": "A Select you can type into. Filtering is handled for you when you pass `items` to the root - reach for it once a list is long enough that scanning beats scrolling.",
-    "headings": []
+    "description": "A select you can type into. Pass the items to the root and it filters them for you. Reach for it once a list is long enough that typing beats scrolling.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -462,8 +501,21 @@
     "section": "components",
     "slug": "field",
     "title": "Field",
-    "description": "The layout primitive that binds a label, control, description and error into one accessible unit. This replaced the old Form component - Field is library-agnostic, so it composes with React Hook Form, TanStack Form or plain HTML validation.",
-    "headings": []
+    "description": "Binds a label, control, description and error into one unit. It works with any form library, or none.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -483,22 +535,61 @@
     "section": "components",
     "slug": "input",
     "title": "Input",
-    "description": "A single-line text field. Pair it with `Label` and `Field` rather than relying on a placeholder to name the input.",
-    "headings": []
+    "description": "A single-line text field. Name it with a Label, not a placeholder.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
     "slug": "input-group",
-    "title": "Input Group",
-    "description": "Attaches icons, text and buttons to an input so they read as one control. Addons can sit on any of the four edges via `align`.",
-    "headings": []
+    "title": "Input group",
+    "description": "Attaches icons, text and buttons to an input so they read as one control. Addons sit on any of the four edges.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
     "slug": "input-otp",
     "title": "Input OTP",
-    "description": "A one-time-code field with per-character slots. It behaves as a single input underneath, so paste, autofill and the mobile SMS suggestion all work.",
-    "headings": []
+    "description": "A one-time code field with a slot per character. It is one input underneath, so paste, autofill and the SMS suggestion all work.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -518,8 +609,21 @@
     "section": "components",
     "slug": "label",
     "title": "Label",
-    "description": "Names a control. Always wire `htmlFor` to the control's `id` (or nest the control inside) so clicking the text focuses the field and screen readers announce it.",
-    "headings": []
+    "description": "Names a control. Wire htmlFor to the control's id, or put the control inside, so clicking the text reaches the control.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -552,9 +656,22 @@
   {
     "section": "components",
     "slug": "native-select",
-    "title": "Native Select",
-    "description": "The platform `<select>`, styled to match the system. It gets the OS picker on mobile and works without JavaScript - prefer it for long, plain lists.",
-    "headings": []
+    "title": "Native select",
+    "description": "The platform select, drawn to match the system. It gets the OS picker on phones and works without JavaScript, so prefer it for long, plain lists.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -620,9 +737,22 @@
   {
     "section": "components",
     "slug": "radio-group",
-    "title": "Radio Group",
-    "description": "Exactly one choice from a small, visible set. Beyond about six options a Select keeps the form shorter.",
-    "headings": []
+    "title": "Radio group",
+    "description": "Exactly one choice from a small set you can see. Past about six options, a select keeps the form shorter.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -668,8 +798,21 @@
     "section": "components",
     "slug": "select",
     "title": "Select",
-    "description": "A styled dropdown for choosing one option from a longer list. It renders a custom popup, so it can show groups, icons and descriptions - at the cost of the native mobile picker. When you want that picker, use Native Select.",
-    "headings": []
+    "description": "Picks one option from a list in a popup of its own, which can hold groups and icons. It gives up the phone's own picker; for that, use native select.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -682,8 +825,21 @@
     "section": "components",
     "slug": "setting-row",
     "title": "Setting row",
-    "description": "One setting, drawn the one way every setting is: label, an info icon holding its definition, the control, and a one-line summary of what it does now - replaced by the refusal when a save is refused. `beside` is for a switch, `below` for a field. Children are dependents, indented under it. There is no Save button: a switch saves at once, `SettingText` on blur or Enter.",
-    "headings": []
+    "description": "One setting, drawn one way: its label, an info icon with its definition, the control, and a line on what it does now. A refused save puts the reason in that line.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -717,8 +873,21 @@
     "section": "components",
     "slug": "slider",
     "title": "Slider",
-    "description": "Picks a value from a continuous range where the exact number matters less than the relative position. Pass an array of two values to get a range with two thumbs.",
-    "headings": []
+    "description": "Picks a value from a range, where the position matters more than the exact number. Pass two values for a range with two thumbs.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -745,8 +914,21 @@
     "section": "components",
     "slug": "switch",
     "title": "Switch",
-    "description": "Toggles a setting that takes effect immediately. If the change only applies after a Save button, use a Checkbox instead.",
-    "headings": []
+    "description": "Turns a setting on or off, taking effect at once. If the change waits for a Save button, use a checkbox.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -779,8 +961,21 @@
     "section": "components",
     "slug": "textarea",
     "title": "Textarea",
-    "description": "Multi-line free text. Size it to the answer you expect - a three-row box invites a sentence, a ten-row box invites a paragraph.",
-    "headings": []
+    "description": "Multi-line free text. Size it to the answer you expect: three rows invite a sentence, ten invite a paragraph.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",

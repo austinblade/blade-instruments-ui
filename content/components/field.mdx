@@ -1,8 +1,133 @@
 ---
 title: "Field"
-description: "The layout primitive that binds a label, control, description and error into one accessible unit. This replaced the old Form component - Field is library-agnostic, so it composes with React Hook Form, TanStack Form or plain HTML validation."
+description: "Binds a label, control, description and error into one unit. It works with any form library, or none."
 ---
 
 <Install item="field" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A form is a `FieldGroup` of `Field`s. Each one stacks its label, control, description and error.
+
+```tsx example
+<FieldGroup className="max-w-mark">
+  <Field>
+    <FieldLabel htmlFor="field-name">Name</FieldLabel>
+    <Input id="field-name" placeholder="Jane Doe" />
+  </Field>
+  <Field data-invalid>
+    <FieldLabel htmlFor="field-email">Email</FieldLabel>
+    <Input id="field-email" type="email" defaultValue="jane@" aria-invalid aria-describedby="field-email-error" />
+    <FieldError id="field-email-error">Enter a whole email address, with the part after the @.</FieldError>
+  </Field>
+  <Field>
+    <FieldLabel htmlFor="field-about">About</FieldLabel>
+    <Textarea id="field-about" placeholder="A short bio" aria-describedby="field-about-hint" />
+    <FieldDescription id="field-about-hint">Markdown works here.</FieldDescription>
+  </Field>
+</FieldGroup>
+```
+
+`horizontal` puts the control beside its label: a checkbox first, a switch last.
+
+```tsx example
+<FieldGroup className="max-w-mark">
+  <Field orientation="horizontal">
+    <Checkbox id="field-terms" defaultChecked />
+    <FieldContent>
+      <FieldLabel htmlFor="field-terms">I agree to the terms</FieldLabel>
+      <FieldDescription>You can withdraw at any time.</FieldDescription>
+    </FieldContent>
+  </Field>
+  <FieldSeparator />
+  <Field orientation="horizontal">
+    <FieldContent>
+      <FieldLabel htmlFor="field-2fa">Two-factor authentication</FieldLabel>
+      <FieldDescription>Ask for a code from your authenticator app.</FieldDescription>
+    </FieldContent>
+    <Switch id="field-2fa" defaultChecked />
+  </Field>
+</FieldGroup>
+```
+
+A `FieldSet` with a `FieldLegend` groups related fields. `responsive` lays its fields side by side once the group is 560px wide, and stacks them below that.
+
+```tsx example
+<FieldSet className="w-full max-w-dialog">
+  <FieldLegend>Billing address</FieldLegend>
+  <FieldGroup>
+    <Field>
+      <FieldLabel htmlFor="field-street">Street</FieldLabel>
+      <Input id="field-street" />
+    </Field>
+    <Field orientation="responsive">
+      <Field>
+        <FieldLabel htmlFor="field-city">City</FieldLabel>
+        <Input id="field-city" />
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="field-zip">Postcode</FieldLabel>
+        <Input id="field-zip" />
+      </Field>
+    </Field>
+  </FieldGroup>
+</FieldSet>
+```
+
+A `FieldLabel` wrapped round a whole `Field` is a choice card: it carries the notch and is marked when its control is checked.
+
+```tsx example
+<RadioGroup defaultValue="monthly" className="max-w-mark">
+  <FieldLabel htmlFor="field-monthly">
+    <Field orientation="horizontal">
+      <FieldContent>
+        <FieldTitle>Monthly</FieldTitle>
+        <FieldDescription>$20, billed each month.</FieldDescription>
+      </FieldContent>
+      <RadioGroupItem value="monthly" id="field-monthly" />
+    </Field>
+  </FieldLabel>
+  <FieldLabel htmlFor="field-yearly">
+    <Field orientation="horizontal">
+      <FieldContent>
+        <FieldTitle>Yearly</FieldTitle>
+        <FieldDescription>$200, billed once a year.</FieldDescription>
+      </FieldContent>
+      <RadioGroupItem value="yearly" id="field-yearly" />
+    </Field>
+  </FieldLabel>
+</RadioGroup>
+```
+
+`FieldError` takes an `errors` array, which is what validation libraries hand back. Repeats are dropped; more than one becomes a list.
+
+```tsx example
+<Field data-invalid className="max-w-mark">
+  <FieldLabel htmlFor="field-password">Password</FieldLabel>
+  <Input id="field-password" type="password" aria-invalid aria-describedby="field-password-error" />
+  <FieldError
+    id="field-password-error"
+    errors={[{ message: 'Use at least 12 characters.' }, { message: 'Add a number.' }]}
+  />
+</Field>
+```
+
+## Accessibility
+
+- `Field` is a `role="group"`; `FieldSet` is a real `<fieldset>`, so its legend names the fields inside.
+- `FieldError` is a `role="alert"`, so it is read out when it appears. Tie it to the control with `aria-describedby`, and set `aria-invalid` on the control.
+- Disabled fields turn their label graphite; nothing is dimmed with opacity.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'orientation', options: ['vertical', 'horizontal', 'responsive'], default: 'vertical', description: 'On Field. Stacked, side by side, or side by side once the FieldGroup is 560px wide.' },
+    { name: 'data-invalid', options: ['boolean'], description: 'On Field. Turns the field vermilion.' },
+    { name: 'data-disabled', options: ['boolean'], description: 'On Field. Turns its label graphite.' },
+    { name: 'errors', options: ['{ message?: string }[]'], description: 'On FieldError. One message, or a list of several. Children win over it.' },
+    { name: 'variant', options: ['legend', 'label'], default: 'legend', description: 'On FieldLegend. Body size, or the small size of a label.' },
+  ]}
+/>
+
+The parts are `FieldSet`, `FieldLegend`, `FieldGroup`, `Field`, `FieldContent`, `FieldLabel`, `FieldTitle`, `FieldDescription`, `FieldSeparator` and `FieldError`. Each passes its element's native props through.

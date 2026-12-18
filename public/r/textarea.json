@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "textarea",
   "title": "Textarea",
-  "description": "Multi-line free text. Size it to the answer you expect - a three-row box invites a sentence, a ten-row box invites a paragraph.",
+  "description": "Multi-line free text. Size it to the answer you expect: three rows invite a sentence, ten invite a paragraph.",
   "dependencies": [],
   "registryDependencies": [
     "https://ui.bladeinstruments.com/r/standards.json"
@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/components/ui/textarea.tsx",
-      "content": "import * as React from 'react'\nimport { cn } from '@/lib/utils'\n\nfunction Textarea({ className, ...props }: React.ComponentProps<'textarea'>) {\n  return (\n    <textarea\n      data-slot=\"textarea\"\n      className={cn(\n        'flex field-sizing-content min-h-16 w-full rounded-lg border border-input bg-transparent px-2.5 py-2 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Textarea }\n",
+      "content": "import * as React from 'react'\nimport { cn } from '@/lib/utils'\n\n// Multi-line text, styled as Input. Its height is its rows: size it to the\n// answer you expect. Docs: ui.bladeinstruments.com/components/textarea\nfunction Textarea({ className, rows = 3, ...props }: React.ComponentProps<'textarea'>) {\n  return (\n    <textarea\n      data-slot=\"textarea\"\n      rows={rows}\n      className={cn(\n        'flex w-full border border-graphite bg-background px-3 py-2 text-body text-foreground outline-offset-2 transition-colors',\n        'placeholder:text-muted-foreground hover:border-ink focus-visible:outline focus-visible:outline-ring',\n        'disabled:cursor-not-allowed disabled:border-rule disabled:bg-paper-well disabled:text-graphite',\n        'aria-invalid:border-destructive [&[readonly]]:border-rule',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Textarea }\n",
       "type": "registry:ui"
     }
   ],

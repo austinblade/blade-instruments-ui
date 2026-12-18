@@ -1,8 +1,75 @@
 ---
 title: "Label"
-description: "Names a control. Always wire `htmlFor` to the control's `id` (or nest the control inside) so clicking the text focuses the field and screen readers announce it."
+description: "Names a control. Wire htmlFor to the control's id, or put the control inside, so clicking the text reaches the control."
 ---
 
 <Install item="label" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The default label names a field, in medium weight to set it apart from the value.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-2">
+  <Label htmlFor="label-email">Email address</Label>
+  <Input id="label-email" placeholder="jane@example.com" />
+</div>
+```
+
+`inline` sits beside a checkbox, radio or switch. Put the control inside the label and you need no ids; the whole line is the hit target.
+
+```tsx example
+<Label variant="inline">
+  <Checkbox defaultChecked />
+  Email me about product updates
+</Label>
+```
+
+`card` frames a row so the whole box is the hit target. Use it for settings, where an on switch isn't a choice.
+
+```tsx example
+<Label variant="card" className="w-full max-w-mark">
+  Security alerts
+  <Switch defaultChecked />
+</Label>
+```
+
+`choice` is a card that is itself the thing you pick, so it carries the notch, and it is marked when its control is checked.
+
+```tsx example
+<RadioGroup defaultValue="pro" className="w-full max-w-mark">
+  <Label variant="choice">
+    <span className="flex items-center gap-2"><RadioGroupItem value="hobby" />Hobby</span>
+    <span className="text-muted-foreground">Free</span>
+  </Label>
+  <Label variant="choice">
+    <span className="flex items-center gap-2"><RadioGroupItem value="pro" />Pro</span>
+    <span className="text-muted-foreground">$20 a month</span>
+  </Label>
+</RadioGroup>
+```
+
+A label turns graphite when the control after it is disabled, or inside a group marked `data-disabled`.
+
+```tsx example
+<div className="group grid w-full max-w-mark gap-2" data-disabled="true">
+  <Label htmlFor="label-key">API key</Label>
+  <Input id="label-key" defaultValue="sk-…" disabled />
+</div>
+```
+
+## Accessibility
+
+- A label is the control's accessible name. Wire `htmlFor` to the control's `id`, or nest the control inside.
+- Clicking the label focuses or toggles its control, which makes a small checkbox a large target.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'variant', options: ['default', 'inline', 'card', 'choice'], default: 'default', description: 'Names a field, sits beside a control, frames a row, or frames a choice.' },
+    { name: 'htmlFor', options: ['string'], description: "The id of the control it names." },
+  ]}
+/>
+
+Radix `Label.Root` props pass through.

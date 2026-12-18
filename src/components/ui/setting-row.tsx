@@ -55,7 +55,7 @@ function SettingRow({
   const note = refusal ? (
     <FieldError data-slot="setting-refusal">{refusal}</FieldError>
   ) : (
-    <p id={`${id}-summary`} data-slot="setting-summary" className="text-sm text-muted-foreground">
+    <p id={`${id}-summary`} data-slot="setting-summary" className="text-small text-muted-foreground">
       {summary}
     </p>
   )
@@ -89,12 +89,12 @@ function SettingRow({
         </Field>
       )}
       {alsoChanged?.length ? (
-        <p data-slot="setting-also-changed" role="status" className="text-sm text-muted-foreground">
+        <p data-slot="setting-also-changed" role="status" className="text-small text-muted-foreground">
           Also changed: {alsoChanged.join(', ')}
         </p>
       ) : null}
       {children ? (
-        <div data-slot="setting-dependents" className="flex flex-col gap-6 border-l border-border pl-4">
+        <div data-slot="setting-dependents" className="flex flex-col gap-6 border-l border-rule pl-4">
           {children}
         </div>
       ) : null}

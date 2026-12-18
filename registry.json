@@ -466,7 +466,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "A date grid built on react-day-picker. On its own it is a display surface; combine it with a Popover and a Button to get a date picker.",
+      "description": "A month of days to pick from, built on react-day-picker. Put it in a popover with a button to make a date picker.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/calendar",
       "dependencies": [
         "class-variance-authority@0.7.1",
@@ -547,7 +547,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "An independent on/off choice. Use a group of checkboxes when any number of options may be picked, and a Radio Group when exactly one must be.",
+      "description": "An on or off choice that stands alone. Use checkboxes when any number of options may be picked, and a radio group when exactly one must be.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/checkbox",
       "dependencies": [
         "lucide-react@1.54.0",
@@ -586,7 +586,7 @@
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
-      "description": "A Select you can type into. Filtering is handled for you when you pass `items` to the root - reach for it once a list is long enough that scanning beats scrolling.",
+      "description": "A select you can type into. Pass the items to the root and it filters them for you. Reach for it once a list is long enough that typing beats scrolling.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/combobox",
       "dependencies": [
         "@base-ui/react@1.9.0",
@@ -814,7 +814,7 @@
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
-      "description": "The layout primitive that binds a label, control, description and error into one accessible unit. This replaced the old Form component - Field is library-agnostic, so it composes with React Hook Form, TanStack Form or plain HTML validation.",
+      "description": "Binds a label, control, description and error into one unit. It works with any form library, or none.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/field",
       "dependencies": [
         "class-variance-authority@0.7.1"
@@ -875,7 +875,7 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "A single-line text field. Pair it with `Label` and `Field` rather than relying on a placeholder to name the input.",
+      "description": "A single-line text field. Name it with a Label, not a placeholder.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/input",
       "dependencies": [],
       "registryDependencies": [
@@ -891,8 +891,8 @@
     {
       "name": "input-group",
       "type": "registry:ui",
-      "title": "Input Group",
-      "description": "Attaches icons, text and buttons to an input so they read as one control. Addons can sit on any of the four edges via `align`.",
+      "title": "Input group",
+      "description": "Attaches icons, text and buttons to an input so they read as one control. Addons sit on any of the four edges.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/input-group",
       "dependencies": [
         "class-variance-authority@0.7.1"
@@ -914,7 +914,7 @@
       "name": "input-otp",
       "type": "registry:ui",
       "title": "Input OTP",
-      "description": "A one-time-code field with per-character slots. It behaves as a single input underneath, so paste, autofill and the mobile SMS suggestion all work.",
+      "description": "A one-time code field with a slot per character. It is one input underneath, so paste, autofill and the SMS suggestion all work.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/input-otp",
       "dependencies": [
         "input-otp@1.5.0",
@@ -972,7 +972,7 @@
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
-      "description": "Names a control. Always wire `htmlFor` to the control's `id` (or nest the control inside) so clicking the text focuses the field and screen readers announce it.",
+      "description": "Names a control. Wire htmlFor to the control's id, or put the control inside, so clicking the text reaches the control.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/label",
       "dependencies": [
         "class-variance-authority@0.7.1",
@@ -1070,8 +1070,8 @@
     {
       "name": "native-select",
       "type": "registry:ui",
-      "title": "Native Select",
-      "description": "The platform `<select>`, styled to match the system. It gets the OS picker on mobile and works without JavaScript - prefer it for long, plain lists.",
+      "title": "Native select",
+      "description": "The platform select, drawn to match the system. It gets the OS picker on phones and works without JavaScript, so prefer it for long, plain lists.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/native-select",
       "dependencies": [
         "lucide-react@1.54.0"
@@ -1189,8 +1189,8 @@
     {
       "name": "radio-group",
       "type": "registry:ui",
-      "title": "Radio Group",
-      "description": "Exactly one choice from a small, visible set. Beyond about six options a Select keeps the form shorter.",
+      "title": "Radio group",
+      "description": "Exactly one choice from a small set you can see. Past about six options, a select keeps the form shorter.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/radio-group",
       "dependencies": [
         "radix-ui@1.9.1"
@@ -1249,7 +1249,7 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "A styled dropdown for choosing one option from a longer list. It renders a custom popup, so it can show groups, icons and descriptions - at the cost of the native mobile picker. When you want that picker, use Native Select.",
+      "description": "Picks one option from a list in a popup of its own, which can hold groups and icons. It gives up the phone's own picker; for that, use native select.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/select",
       "dependencies": [
         "lucide-react@1.54.0",
@@ -1288,7 +1288,7 @@
       "name": "setting-row",
       "type": "registry:ui",
       "title": "Setting row",
-      "description": "One setting, drawn the one way every setting is: label, an info icon holding its definition, the control, and a one-line summary of what it does now - replaced by the refusal when a save is refused. `beside` is for a switch, `below` for a field. Children are dependents, indented under it. There is no Save button: a switch saves at once, `SettingText` on blur or Enter.",
+      "description": "One setting, drawn one way: its label, an info icon with its definition, the control, and a line on what it does now. A refused save puts the reason in that line.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/setting-row",
       "dependencies": [],
       "registryDependencies": [
@@ -1396,7 +1396,7 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "Picks a value from a continuous range where the exact number matters less than the relative position. Pass an array of two values to get a range with two thumbs.",
+      "description": "Picks a value from a range, where the position matters more than the exact number. Pass two values for a range with two thumbs.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/slider",
       "dependencies": [
         "radix-ui@1.9.1"
@@ -1475,7 +1475,7 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "Toggles a setting that takes effect immediately. If the change only applies after a Save button, use a Checkbox instead.",
+      "description": "Turns a setting on or off, taking effect at once. If the change waits for a Save button, use a checkbox.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/switch",
       "dependencies": [
         "radix-ui@1.9.1"
@@ -1534,7 +1534,7 @@
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
-      "description": "Multi-line free text. Size it to the answer you expect - a three-row box invites a sentence, a ten-row box invites a paragraph.",
+      "description": "Multi-line free text. Size it to the answer you expect: three rows invite a sentence, ten invite a paragraph.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/textarea",
       "dependencies": [],
       "registryDependencies": [
