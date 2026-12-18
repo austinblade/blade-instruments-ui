@@ -166,6 +166,10 @@
     padding: var(--space-2) var(--space-3) var(--space-2) 0;
     border-bottom: 1px solid var(--rule);
   }
+  /* Catalog numbers and tokens in a table never break at their hyphen. */
+  .doc td code {
+    white-space: nowrap;
+  }
   .doc td {
     padding: var(--space-2) var(--space-3) var(--space-2) 0;
     border-bottom: 1px solid var(--rule);

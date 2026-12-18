@@ -54,7 +54,7 @@ function RootDocument({ children }: { children: ReactNode }) {
 
 function NotFound() {
   return (
-    <main className="mx-auto flex max-w-column flex-col items-start gap-4 px-6 py-24">
+    <main className="mx-auto flex max-w-column flex-col items-start gap-4 px-4 py-24 md:px-6">
       <Sprite rows={cast[1].sprite} scale={6} label="Cat" />
       <span className="font-pixel text-pixel-label text-graphite">404</span>
       <h1 className="text-display">Nothing here</h1>

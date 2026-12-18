@@ -57,8 +57,8 @@ export function Search() {
                     onSelect={() => go(page.slug)}
                     className="flex cursor-pointer items-baseline justify-between gap-4 px-3 py-2 data-[selected=true]:bg-paper-well"
                   >
-                    <span>{page.title}</span>
-                    <span className="truncate text-small text-graphite">{page.description}</span>
+                    <span className="shrink-0">{page.title}</span>
+                    <span className="hidden truncate text-small text-graphite sm:block">{page.description}</span>
                   </Command.Item>
                   {page.headings.map((h) => (
                     <Command.Item

@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react'
+import { useEffect, useRef, type ComponentType } from 'react'
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { foundations } from '@/lib/site'
 import { Sidebar } from '@/components/site/sidebar'
@@ -29,6 +29,17 @@ function FoundationPage() {
   const headings = index.find((p) => p.slug === slug)?.headings ?? []
   const prev = foundations[i - 1]
   const next = foundations[i + 1]
+  const tabs = useRef<HTMLElement>(null)
+
+  // On phones the tab strip scrolls sideways; keep the current page's tab in view.
+  useEffect(() => {
+    const nav = tabs.current
+    const tab = nav?.querySelector<HTMLElement>('[aria-current="page"]')
+    if (!nav || !tab) return
+    const n = nav.getBoundingClientRect()
+    const t = tab.getBoundingClientRect()
+    nav.scrollLeft += t.left - n.left - (n.width - t.width) / 2
+  }, [slug])
 
   return (
     <div className="mx-auto grid max-w-page gap-12 px-4 md:grid-cols-[180px_minmax(0,1fr)] md:px-6 xl:grid-cols-[180px_minmax(0,1fr)_180px]">
@@ -39,7 +50,7 @@ function FoundationPage() {
       </aside>
 
       <main className="min-w-0 py-12 md:py-16">
-        <nav aria-label="Foundations" className="-mx-4 mb-8 flex gap-4 overflow-x-auto border-b border-rule px-4 pb-3 text-small md:hidden">
+        <nav ref={tabs} aria-label="Foundations" className="-mx-4 mb-8 flex gap-4 overflow-x-auto border-b border-rule px-4 pb-3 text-small md:hidden">
           {foundations.map((x) => (
             <Link
               key={x.slug}

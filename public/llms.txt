@@ -20,8 +20,8 @@ Everything Blade Instruments puts out gets a catalog number.
 
 | Kind | Format | Example | What it is |
 |---|---|---|---|
-| Instrument | `BI-NN` | `BI-03 tally` | A tool. Open source, does one job. |
-| Note | `N-NNN` | `N-007 I was wrong about SQLite` | Research, opinions, learnings. |
+| Instrument | `BI-NN` | `BI-03` tally | A tool. Open source, does one job. |
+| Note | `N-NNN` | `N-007` I was wrong about SQLite | Research, opinions, learnings. |
 
 - Numbers are assigned in order and never reused, including for retired work.
 - The number always comes before the name, set in the pixel face at 11px in graphite. On a catalog card it can take vermilion.
