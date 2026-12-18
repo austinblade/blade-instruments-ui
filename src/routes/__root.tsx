@@ -2,11 +2,14 @@
 import type { ReactNode } from 'react'
 import { HeadContent, Link, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
 import appCss from '@/styles/app.css?url'
+import sansFont from '@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2?url'
+import pixelFont from '@fontsource/departure-mono/files/departure-mono-latin-400-normal.woff2?url'
 import { Header } from '@/components/site/header'
 import { themeScript } from '@/components/site/theme-toggle'
 import { Sprite } from '@/components/site/sprite'
 import { cast } from '@/lib/cast'
 import { colorByName } from '@/lib/tokens'
+import { REPO_URL, searchEntries } from '@/lib/site'
 
 const paper = colorByName['paper'].value
 
@@ -23,15 +26,15 @@ export const Route = createRootRoute({
     links: [
       { rel: 'stylesheet', href: appCss },
       { rel: 'icon', href: '/brand/bi-plate-ink.svg', type: 'image/svg+xml' },
-      { rel: 'preload', href: '/fonts/instrument-sans-latin-400-normal.woff2', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
-      { rel: 'preload', href: '/fonts/departure-mono-latin-400-normal.woff2', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
+      { rel: 'preload', href: sansFont, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
+      { rel: 'preload', href: pixelFont, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
     ],
     scripts: [{ children: themeScript }],
   }),
   shellComponent: RootDocument,
   component: () => (
     <>
-      <Header />
+      <Header label="UI" repoUrl={REPO_URL} search={searchEntries} searchPlaceholder="Color, notch, voice…" />
       <Outlet />
     </>
   ),

@@ -113,6 +113,113 @@
           "sidebar-ring": "#9AAAD0"
         }
       }
+    },
+    {
+      "name": "standards",
+      "type": "registry:item",
+      "title": "Blade Instruments standards",
+      "description": "The locked Tailwind theme (only the tokens exist), the fonts, the base and document styles, and the lint rules that fail on anything off-standard.",
+      "docs": "In your main CSS, after `@import 'tailwindcss';`, add `@import './blade-instruments/index.css';`. In eslint.config.js, spread `bladeInstruments` from './eslint.blade-instruments.js' into the config. Reinstall this item to update; never edit the files it writes.",
+      "dependencies": [
+        "@fontsource/instrument-sans@5.3.1",
+        "@fontsource/newsreader@5.3.1",
+        "@fontsource/jetbrains-mono@5.3.1",
+        "@fontsource/departure-mono@5.2.2"
+      ],
+      "devDependencies": [
+        "eslint@^10.17.0",
+        "@shadcn/lint@^0.2.5",
+        "@typescript-eslint/parser@^8.76.0"
+      ],
+      "files": [
+        {
+          "path": "src/styles/blade-instruments/index.css",
+          "type": "registry:file",
+          "target": "~/src/styles/blade-instruments/index.css"
+        },
+        {
+          "path": "src/styles/blade-instruments/tokens.css",
+          "type": "registry:file",
+          "target": "~/src/styles/blade-instruments/tokens.css"
+        },
+        {
+          "path": "eslint.blade-instruments.js",
+          "type": "registry:file",
+          "target": "~/eslint.blade-instruments.js"
+        }
+      ]
+    },
+    {
+      "name": "site",
+      "type": "registry:item",
+      "title": "Blade Instruments site chrome",
+      "description": "Header, ⌘K search, docs sidebar and page layout, table of contents, the plate and wordmark, and copy helpers, for a TanStack Router site.",
+      "docs": "Install the standards item first. Render <Header label=\"…\" search={entries} /> in the root route, inline `themeScript` (from components/site/theme-toggle) in <head>, and wrap documentation pages in <DocsPage>. Reinstall to update.",
+      "dependencies": [
+        "@tanstack/react-router@1.171.0",
+        "cmdk@1.1.1",
+        "radix-ui@1.9.1",
+        "clsx@2.1.1",
+        "tailwind-merge@3.7.3",
+        "tw-animate-css@1.5.0"
+      ],
+      "files": [
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/utils.ts"
+        },
+        {
+          "path": "src/components/site/brand.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/site/brand.tsx"
+        },
+        {
+          "path": "src/components/site/copy.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/site/copy.tsx"
+        },
+        {
+          "path": "src/components/site/docs-page.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/site/docs-page.tsx"
+        },
+        {
+          "path": "src/components/site/header.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/site/header.tsx"
+        },
+        {
+          "path": "src/components/site/search.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/site/search.tsx"
+        },
+        {
+          "path": "src/components/site/sidebar.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/site/sidebar.tsx"
+        },
+        {
+          "path": "src/components/site/theme-toggle.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/site/theme-toggle.tsx"
+        },
+        {
+          "path": "src/components/site/toc.tsx",
+          "type": "registry:file",
+          "target": "~/src/components/site/toc.tsx"
+        },
+        {
+          "path": "public/brand/bi-plate-ink.svg",
+          "type": "registry:file",
+          "target": "~/public/brand/bi-plate-ink.svg"
+        },
+        {
+          "path": "public/brand/bi-plate-paper.svg",
+          "type": "registry:file",
+          "target": "~/public/brand/bi-plate-paper.svg"
+        }
+      ]
     }
   ]
 }

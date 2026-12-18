@@ -1,9 +1,9 @@
 // tokens/tokens.json is the single source of truth. This script writes:
-//   src/styles/tokens.css   brand variables, light + dark, fonts, Tailwind theme
-//   registry.json           the "theme" item, so any project can install the brand
+//   src/styles/blade-instruments/tokens.css   brand variables, light + dark, fonts, Tailwind theme
+//   registry.json   the "theme" item (colours and fonts for any shadcn project) and
+//                   the "standards" item (the whole locked theme, base styles and lint)
 // Run with: node scripts/build-tokens.ts
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
-import { basename } from 'node:path'
 
 type ColorToken = { name: string; value: { light: string; dark: string }; usage: string }
 type Token = { name: string; value: string; usage: string }
@@ -18,7 +18,7 @@ type Tokens = {
   name: string
   color: { tokens: ColorToken[] }
   type: {
-    fonts: { family: string; file: string; weight: string; style?: string }[]
+    fonts: { family: string; package: string; weight: string; style?: string }[]
     families: Record<string, string>
     groups: { name: string; family: string; styles: Style[] }[]
   }
@@ -77,11 +77,10 @@ for (const g of tokens.type.groups) fontFamilyKey[g.name] = g.family
 // ---------- tokens.css ----------
 const header = `/* ${tokens.name} — generated from tokens/tokens.json by scripts/build-tokens.ts. Do not edit. */\n`
 
-const fontFaces = tokens.type.fonts
-  .map(
-    (f) =>
-      `@font-face {\n  font-family: "${f.family}";\n  src: url("/fonts/${basename(f.file)}") format("woff2");\n  font-weight: ${f.weight};\n  font-style: ${f.style ?? 'normal'};\n  font-display: swap;\n}`,
-  )
+// Fonts come from Fontsource packages, so any project that installs the
+// standards item gets them as npm dependencies rather than copied binaries.
+const fontImports = tokens.type.fonts
+  .map((f) => `@import '${f.package}/latin-${f.weight}${f.style === 'italic' ? '-italic' : ''}.css';`)
   .join('\n')
 
 // The theme is the standard. Tailwind's default scales are reset, so a class
@@ -159,7 +158,7 @@ const shapeVars = [
 ].join('\n')
 
 const css = `${header}
-${fontFaces}
+${fontImports}
 
 @theme inline {
 ${themeLines.join('\n')}
@@ -176,7 +175,7 @@ ${shapeVars}
 ${varsFor('dark')}
 }
 `
-writeFileSync('src/styles/tokens.css', css)
+writeFileSync('src/styles/blade-instruments/tokens.css', css)
 
 // ---------- registry theme item ----------
 const hexVars = (mode: 'light' | 'dark') => {
@@ -207,7 +206,66 @@ const registryPath = 'registry.json'
 const registry = existsSync(registryPath)
   ? JSON.parse(readFileSync(registryPath, 'utf8'))
   : { $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'blade-instruments', homepage: '', items: [] }
-registry.items = [themeItem, ...registry.items.filter((i: { name: string }) => i.name !== 'theme')]
+// ---------- registry standards item ----------
+// The whole system for a Tailwind 4 project: the locked theme (tokens.css), the
+// base and document styles (index.css) and the lint rules that enforce them.
+const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+const version = (name: string) => {
+  const v = pkg.dependencies?.[name] ?? pkg.devDependencies?.[name]
+  if (!v) throw new Error(`${name} is not in package.json`)
+  return `${name}@${v}`
+}
+const standardsItem = {
+  name: 'standards',
+  type: 'registry:item',
+  title: 'Blade Instruments standards',
+  description:
+    'The locked Tailwind theme (only the tokens exist), the fonts, the base and document styles, and the lint rules that fail on anything off-standard.',
+  docs:
+    "In your main CSS, after `@import 'tailwindcss';`, add `@import './blade-instruments/index.css';`. " +
+    "In eslint.config.js, spread `bladeInstruments` from './eslint.blade-instruments.js' into the config. " +
+    'Reinstall this item to update; never edit the files it writes.',
+  dependencies: [...new Set(tokens.type.fonts.map((f) => f.package))].map(version),
+  devDependencies: ['eslint', '@shadcn/lint', '@typescript-eslint/parser'].map(version),
+  files: [
+    'src/styles/blade-instruments/index.css',
+    'src/styles/blade-instruments/tokens.css',
+    'eslint.blade-instruments.js',
+  ].map((path) => ({ path, type: 'registry:file', target: `~/${path}` })),
+}
+
+// ---------- registry site item ----------
+// The site chrome every Blade Instruments site shares: header, search, docs
+// sidebar and page layout, table of contents, brand, copy helpers. TanStack
+// Router projects with src/ and the @/ alias; needs the standards item.
+const siteFiles = [
+  'src/lib/utils.ts',
+  'src/components/site/brand.tsx',
+  'src/components/site/copy.tsx',
+  'src/components/site/docs-page.tsx',
+  'src/components/site/header.tsx',
+  'src/components/site/search.tsx',
+  'src/components/site/sidebar.tsx',
+  'src/components/site/theme-toggle.tsx',
+  'src/components/site/toc.tsx',
+  'public/brand/bi-plate-ink.svg',
+  'public/brand/bi-plate-paper.svg',
+]
+const siteItem = {
+  name: 'site',
+  type: 'registry:item',
+  title: 'Blade Instruments site chrome',
+  description:
+    'Header, ⌘K search, docs sidebar and page layout, table of contents, the plate and wordmark, and copy helpers, for a TanStack Router site.',
+  docs:
+    'Install the standards item first. Render <Header label="…" search={entries} /> in the root route, inline `themeScript` ' +
+    '(from components/site/theme-toggle) in <head>, and wrap documentation pages in <DocsPage>. Reinstall to update.',
+  dependencies: ['@tanstack/react-router', 'cmdk', 'radix-ui', 'clsx', 'tailwind-merge', 'tw-animate-css'].map(version),
+  files: siteFiles.map((path) => ({ path, type: 'registry:file', target: `~/${path}` })),
+}
+
+const generated = new Set(['theme', 'standards', 'site'])
+registry.items = [themeItem, standardsItem, siteItem, ...registry.items.filter((i: { name: string }) => !generated.has(i.name))]
 writeFileSync(registryPath, JSON.stringify(registry, null, 2) + '\n')
 
-console.log(`tokens: ${tokens.color.tokens.length} colors, ${tokens.type.fonts.length} fonts -> src/styles/tokens.css, registry.json`)
+console.log(`tokens: ${tokens.color.tokens.length} colors, ${tokens.type.fonts.length} fonts -> src/styles/blade-instruments/tokens.css, registry.json`)

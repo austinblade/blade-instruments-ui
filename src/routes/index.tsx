@@ -85,7 +85,8 @@ function Home() {
           <p>Install the theme to give every shadcn component the Blade Instruments palette, type stacks and square corners, in light and dark.</p>
           <Command className="mt-4">{`npx shadcn@latest add ${SITE_URL}/r/theme.json`}</Command>
           <p className="mt-4 text-small text-graphite">
-            Components will be installable the same way as they’re added. For AI tools, the whole system is at{' '}
+            For the whole system, with the locked theme and the lint rules that enforce it, add{' '}
+            <code className="font-mono text-code">standards</code> instead. For AI tools, the whole system is at{' '}
             <a href="/llms.txt" className="text-indigo underline underline-offset-2">
               /llms.txt
             </a>

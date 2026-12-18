@@ -2,7 +2,7 @@
 
 ## Standards are enforced, not suggested
 
-`tokens/tokens.json` is the single source of truth. `pnpm tokens` generates `src/styles/tokens.css`, which resets Tailwind's default scales and declares only our tokens. So a class outside the standards generates no CSS, and `eslint.config.js` fails on it.
+`tokens/tokens.json` is the single source of truth. `pnpm tokens` generates `src/styles/blade-instruments/tokens.css`, which resets Tailwind's default scales and declares only our tokens. So a class outside the standards generates no CSS, and the lint rules in `eslint.blade-instruments.js` fail on it.
 
 - **Spacing** (padding, margin, gap, inset) is the scale only: steps `0 px 1 2 3 4 6 8 12 16 24` (4 to 96px). `p-5` and `gap-10` don't exist.
 - **Sizes** (`w-`, `h-`, `size-`) are any whole 4px step from 1 to 96. Frames are named: `max-w-page`, `max-w-measure` and so on.
@@ -13,3 +13,13 @@
 - **No arbitrary values** except `grid-cols-[...]` templates. No inline styles, except in `src/components/foundations/specimens.tsx`, which draws the tokens themselves.
 
 If the design needs a value the system doesn't have, add it to `tokens/tokens.json` with a usage line, then run `pnpm tokens`. Don't disable a rule to get round it.
+
+## Other sites install this one
+
+`pnpm tokens` also writes the shadcn registry (`registry.json`, served from `public/r/`). Its items are what other Blade Instruments sites, such as blade-instruments-ai, install with `shadcn add`:
+
+- `theme`: colours, fonts and radius for any shadcn project.
+- `standards`: `src/styles/blade-instruments/`, `eslint.blade-instruments.js` and the Fontsource packages.
+- `site`: `src/components/site/`, `src/lib/utils.ts` and the plate SVGs.
+
+So those files must stay generic: no imports from `src/lib/site.ts` or anything else this site owns. They take their data as props. Site-specific styles go in `src/styles/app.css`, site-specific lint exceptions in `eslint.config.js`.

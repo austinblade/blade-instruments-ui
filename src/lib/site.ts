@@ -1,3 +1,7 @@
+import type { NavSection } from '@/components/site/sidebar'
+import type { SearchEntry } from '@/components/site/search'
+import index from '@/generated/search-index.json'
+
 // The one place the public URL lives. Set SITE_URL when the domain is decided.
 export const SITE_URL = 'https://ui.bladeinstruments.com'
 export const REPO_URL = 'https://github.com/austinblade/blade-instruments-ui'
@@ -13,3 +17,12 @@ export const foundations: NavItem[] = [
   { slug: 'mark', title: 'Mark', description: 'The wordmark and the BI plate.' },
   { slug: 'cast', title: 'Cast', description: 'Pixel animals who work in the workshop.' },
 ]
+
+const href = (slug: string) => `/foundations/${slug}`
+
+export const sections: NavSection[] = [
+  { label: 'FOUNDATIONS', items: foundations.map((f) => ({ href: href(f.slug), title: f.title })) },
+  { label: 'COMPONENTS', items: [] },
+]
+
+export const searchEntries: SearchEntry[] = index.map((p) => ({ ...p, href: href(p.slug) }))
