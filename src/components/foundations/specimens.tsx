@@ -332,18 +332,23 @@ const markFiles = {
     ['wordmark-ink.svg', 'For light grounds', 'light'],
     ['wordmark-paper.svg', 'For dark grounds', 'dark'],
   ],
+  plate: [
+    ['bi-plate-ink.svg', 'Default avatar and favicon', 'light'],
+    ['bi-plate-paper.svg', 'For dark grounds', 'dark'],
+    ['bi-plate-vermilion.svg', 'Rare, loud moments', 'light'],
+  ],
 } as const
 
 export function MarkGallery({ kind }: { kind: keyof typeof markFiles }) {
   return (
-    <div className="!mt-6 grid gap-4 md:grid-cols-2">
+    <div className={cn('!mt-6 grid gap-4', kind === 'plate' ? 'sm:grid-cols-3' : 'md:grid-cols-2')}>
       {markFiles[kind].map(([file, note, ground]) => (
         <div key={file}>
           <div
             className="flex h-40 items-center justify-center border border-rule"
             style={{ background: ground === 'light' ? paper.light : paper.dark }}
           >
-            <img src={`/brand/${file}`} alt="Blade Instruments" className="w-3/4 max-w-mark" />
+            <img src={`/brand/${file}`} alt="Blade Instruments" className={kind === 'plate' ? 'pixelated size-24' : 'w-3/4 max-w-mark'} />
           </div>
           <div className="mt-2 flex items-baseline justify-between gap-2">
             <span className="font-mono text-code">{file}</span>

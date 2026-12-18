@@ -10,6 +10,6 @@ export const foundations: NavItem[] = [
   { slug: 'color', title: 'Color', description: 'Paper, ink, and a few calm accents.' },
   { slug: 'type', title: 'Type', description: 'Four faces, one job each.' },
   { slug: 'space-and-shape', title: 'Space and shape', description: 'The 4px grid, hairlines, and the notch.' },
-  { slug: 'mark', title: 'Mark', description: 'The wordmark.' },
+  { slug: 'mark', title: 'Mark', description: 'The wordmark and the BI plate.' },
   { slug: 'cast', title: 'Cast', description: 'Pixel animals who work in the workshop.' },
 ]

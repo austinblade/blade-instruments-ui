@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { REPO_URL } from '@/lib/site'
-import { Wordmark } from './brand'
+import { Plate, Wordmark } from './brand'
 import { Search } from './search'
 import { ThemeToggle } from './theme-toggle'
 
@@ -9,7 +9,8 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-rule bg-paper">
       <div className="mx-auto flex h-header max-w-page items-center gap-4 px-4 md:px-6">
         <Link to="/" className="flex items-center gap-3" aria-label="Blade Instruments UI, home">
-          <Wordmark className="whitespace-nowrap" />
+          <Plate size={24} className="sm:hidden" />
+          <Wordmark className="hidden whitespace-nowrap sm:inline-flex" />
           <span className="font-pixel text-pixel-label text-graphite">UI</span>
         </Link>
         <div className="ml-auto flex items-center gap-2">
