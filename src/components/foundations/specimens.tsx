@@ -220,6 +220,8 @@ const families = [
   ['pixel', 'Departure Mono', 'Catalog numbers and tiny labels.', 'BI-03 · N-007'],
 ] as const
 
+const familyClass = { sans: 'font-sans', serif: 'font-serif', mono: 'font-mono', pixel: 'font-pixel' } as const
+
 export function FontFamilies() {
   return (
     <div className="!mt-6 border-t border-rule">
@@ -231,8 +233,7 @@ export function FontFamilies() {
             <p className="mt-1 text-small text-graphite">{job}</p>
           </div>
           <div
-            className={cn('self-center', key === 'pixel' ? 'text-pixel-large' : 'text-note-title')}
-            style={{ fontFamily: `var(--font-${key})` }}
+            className={cn('self-center', familyClass[key], key === 'pixel' ? 'text-pixel-large' : 'text-note-title')}
           >
             {sample}
           </div>
@@ -258,7 +259,7 @@ export function TypeScale() {
             <div
               className="min-w-0 truncate"
               style={{
-                fontFamily: `var(--font-${g.family})`,
+                fontFamily: tokens.type.families[g.family],
                 fontSize: s.fontSize,
                 lineHeight: s.lineHeight,
                 fontWeight: s.fontWeight,
