@@ -1,0 +1,4 @@
+{
+  "foundations": ["principles", "voice", "color", "type", "space-and-shape", "mark", "cast"],
+  "components": ["button"]
+}

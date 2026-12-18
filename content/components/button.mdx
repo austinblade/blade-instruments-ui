@@ -1,0 +1,66 @@
+---
+title: Button
+description: Starts an action. One filled button per view.
+---
+
+<Install item="button" />
+
+<ButtonAnatomy />
+
+## Examples
+
+```tsx example
+<Button variant="outline">Cancel</Button>
+<Button>Save changes</Button>
+```
+
+An icon goes before the label, at `size-4`. An icon-only button is square and needs an `aria-label`.
+
+```tsx example
+<Button><DownloadIcon />Download</Button>
+<Button variant="outline" size="icon" aria-label="Add"><PlusIcon /></Button>
+```
+
+Pending holds the width. The ticker takes a leading icon's place, or covers the label when there's no icon; the label is still read out.
+
+```tsx example
+<Button pending><DownloadIcon />Download</Button>
+<Button variant="outline" pending>Save draft</Button>
+```
+
+Something that goes to a page renders as a link, styled as a button with `asChild`.
+
+```tsx example
+<Button variant="outline" asChild><a href="/components/button">View all</a></Button>
+<Button variant="link" asChild><a href="/components/button">View details</a></Button>
+```
+
+## Every state
+
+Filled means primary: `default` and `destructive` are the only filled variants, both carry the notch, and a view has one. Everything else steps down to `outline`, then `ghost`.
+
+<ButtonStates />
+
+Pending isn't disabled. It keeps its colour and width so the view doesn't flicker, sets `aria-busy`, and ignores clicks until the action settles. Disabled uses the well fill and graphite text, never opacity.
+
+## Sizes
+
+<ButtonSizes />
+
+## Rules
+
+<ButtonRules />
+
+## Accessibility
+
+- Every size is at least 32px tall, above the 24px target in WCAG 2.5.8.
+- Focus is the 1px ring, 2px out. On a filled button it opens at the notch.
+- An icon-only button needs an `aria-label`. Lint fails without one.
+- Prefer `aria-disabled`, with the reason nearby. The button stays in the tab order and ignores clicks. `disabled` takes it out, so nobody can find out why.
+- `type` defaults to `button`, so a button inside a form submits only when it says so.
+
+## API
+
+<ButtonApi />
+
+Native `<button>` props pass through.

@@ -10,6 +10,7 @@ import remarkFrontmatter from 'remark-frontmatter'
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter'
 import rehypeSlug from 'rehype-slug'
 import rehypeShiki from '@shikijs/rehype'
+import remarkExample from './scripts/remark-example'
 import { createCssVariablesTheme } from 'shiki'
 
 // Code colors come from the brand tokens (see src/styles/app.css).
@@ -31,8 +32,8 @@ export default defineConfig({
     {
       enforce: 'pre',
       ...mdx({
-        providerImportSource: '@/components/foundations/mdx-provider',
-        remarkPlugins: [remarkGfm, remarkFrontmatter, remarkMdxFrontmatter],
+        providerImportSource: '@/components/docs/mdx-provider',
+        remarkPlugins: [remarkGfm, remarkFrontmatter, remarkMdxFrontmatter, remarkExample],
         rehypePlugins: [rehypeSlug, [rehypeShiki, { theme: bladeTheme }]],
       }),
     },

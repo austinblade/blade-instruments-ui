@@ -42,6 +42,12 @@ const restricted = [
     '(^|[\\s:])(min|max)-\\[[^\\]]*\\]:',
     'Breakpoints are sm: md: lg: xl: only (tokens/tokens.json). If something does not fit at 320px, step it down below sm:.',
   ),
+  // An icon is not a name: icon-only buttons (size="icon*") must be labelled.
+  {
+    selector:
+      'JSXOpeningElement[name.name="Button"]:has(JSXAttribute[name.name="size"][value.value=/^icon/]):not(:has(JSXAttribute[name.name=/^aria-label/]))',
+    message: 'An icon-only Button needs an aria-label (or aria-labelledby) that says what it does.',
+  },
 ]
 
 export const bladeInstruments = [

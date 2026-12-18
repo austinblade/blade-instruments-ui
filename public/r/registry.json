@@ -118,13 +118,15 @@
       "name": "standards",
       "type": "registry:item",
       "title": "Blade Instruments standards",
-      "description": "The locked Tailwind theme (only the tokens exist), the fonts, the base and document styles, and the lint rules that fail on anything off-standard.",
+      "description": "The locked Tailwind theme (only the tokens exist), the fonts, the base and document styles, cn() that knows the type styles, and the lint rules that fail on anything off-standard.",
       "docs": "In your main CSS, after `@import 'tailwindcss';`, add `@import './blade-instruments/index.css';`. In eslint.config.js, spread `bladeInstruments` from './eslint.blade-instruments.js' into the config. Reinstall this item to update; never edit the files it writes.",
       "dependencies": [
         "@fontsource/instrument-sans@5.3.1",
         "@fontsource/newsreader@5.3.1",
         "@fontsource/jetbrains-mono@5.3.1",
-        "@fontsource/departure-mono@5.2.2"
+        "@fontsource/departure-mono@5.2.2",
+        "clsx@2.1.1",
+        "tailwind-merge@3.7.3"
       ],
       "devDependencies": [
         "eslint@^10.17.0",
@@ -132,6 +134,11 @@
         "@typescript-eslint/parser@^8.76.0"
       ],
       "files": [
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:file",
+          "target": "~/src/lib/utils.ts"
+        },
         {
           "path": "src/styles/blade-instruments/index.css",
           "type": "registry:file",
@@ -159,16 +166,9 @@
         "@tanstack/react-router@1.171.0",
         "cmdk@1.1.1",
         "radix-ui@1.9.1",
-        "clsx@2.1.1",
-        "tailwind-merge@3.7.3",
         "tw-animate-css@1.5.0"
       ],
       "files": [
-        {
-          "path": "src/lib/utils.ts",
-          "type": "registry:file",
-          "target": "~/src/lib/utils.ts"
-        },
         {
           "path": "src/components/site/brand.tsx",
           "type": "registry:file",
@@ -218,6 +218,26 @@
           "path": "public/brand/bi-plate-paper.svg",
           "type": "registry:file",
           "target": "~/public/brand/bi-plate-paper.svg"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Starts an action. Filled means primary: default and destructive are notched, one per view. Adds pending.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/button",
+      "dependencies": [
+        "radix-ui@1.9.1",
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui"
         }
       ]
     }

@@ -6,16 +6,69 @@
 @custom-variant dark (&:is(.dark *));
 
 /* The notch: a single 4px step cut from the top-right corner.
-   Only for objects you can pick up and the one primary action in a view. */
+   Only for objects you can pick up and filled buttons, one per view.
+   The clip runs one notch outside the box on the other sides, so a focus
+   outline (1px, 2px out) still draws; it only opens at the notch. */
 @utility notch {
   clip-path: polygon(
-    0 0,
-    calc(100% - var(--notch)) 0,
+    calc(-1 * var(--notch)) calc(-1 * var(--notch)),
+    calc(100% - var(--notch)) calc(-1 * var(--notch)),
     calc(100% - var(--notch)) var(--notch),
-    100% var(--notch),
-    100% 100%,
-    0 100%
+    calc(100% + var(--notch)) var(--notch),
+    calc(100% + var(--notch)) calc(100% + var(--notch)),
+    calc(-1 * var(--notch)) calc(100% + var(--notch))
   );
+}
+
+/* The ticker: three 4px squares lit in turn, for work in progress inside a
+   control (a pending button). Three span children; it stands still, all lit,
+   for reduced motion. */
+@utility ticker {
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  width: var(--space-4);
+  & > span {
+    width: var(--space-1);
+    height: var(--space-1);
+    background: currentColor;
+    opacity: 0.25;
+    animation: ticker 900ms steps(1) infinite;
+  }
+  & > span:nth-child(2) {
+    animation-delay: 300ms;
+  }
+  & > span:nth-child(3) {
+    animation-delay: 600ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & > span {
+      animation: none;
+      opacity: 1;
+    }
+  }
+}
+/* A pending button with no leading icon to stand in for: the ticker covers the
+   label, which keeps its place (and is still read out), so the width holds.
+   -webkit-text-fill-color hides the glyphs without touching currentColor, which
+   the ticker draws in. */
+[data-slot='button'][aria-busy='true']:not(:has(> svg)) {
+  -webkit-text-fill-color: transparent;
+  & > [data-ticker] {
+    position: absolute;
+    inset: 0;
+    height: var(--space-1);
+    margin: auto;
+  }
+}
+
+@keyframes ticker {
+  0% {
+    opacity: 1;
+  }
+  33.333% {
+    opacity: 0.25;
+  }
 }
 
 /* Keeps the plate's pixel art sharp when it is scaled up. */
@@ -133,7 +186,9 @@
   .doc strong {
     font-weight: 500;
   }
-  .doc a {
+  /* Prose links only. A component that renders an <a> (anything with a
+     data-slot: Button asChild, breadcrumb and pagination links) styles itself. */
+  .doc a:not([data-slot]) {
     color: var(--indigo);
     text-decoration: underline;
     text-decoration-thickness: 1px;

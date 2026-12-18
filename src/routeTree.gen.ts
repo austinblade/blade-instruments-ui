@@ -10,53 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as FoundationsIndexRouteImport } from './routes/foundations/index'
-import { Route as FoundationsSlugRouteImport } from './routes/foundations/$slug'
+import { Route as SectionIndexRouteImport } from './routes/$section/index'
+import { Route as SectionSlugRouteImport } from './routes/$section/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FoundationsIndexRoute = FoundationsIndexRouteImport.update({
-  id: '/foundations/',
-  path: '/foundations/',
+const SectionIndexRoute = SectionIndexRouteImport.update({
+  id: '/$section/',
+  path: '/$section/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FoundationsSlugRoute = FoundationsSlugRouteImport.update({
-  id: '/foundations/$slug',
-  path: '/foundations/$slug',
+const SectionSlugRoute = SectionSlugRouteImport.update({
+  id: '/$section/$slug',
+  path: '/$section/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/foundations/$slug': typeof FoundationsSlugRoute
-  '/foundations/': typeof FoundationsIndexRoute
+  '/$section/$slug': typeof SectionSlugRoute
+  '/$section/': typeof SectionIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/foundations/$slug': typeof FoundationsSlugRoute
-  '/foundations': typeof FoundationsIndexRoute
+  '/$section/$slug': typeof SectionSlugRoute
+  '/$section': typeof SectionIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/foundations/$slug': typeof FoundationsSlugRoute
-  '/foundations/': typeof FoundationsIndexRoute
+  '/$section/$slug': typeof SectionSlugRoute
+  '/$section/': typeof SectionIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/foundations/$slug' | '/foundations/'
+  fullPaths: '/' | '/$section/$slug' | '/$section/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/foundations/$slug' | '/foundations'
-  id: '__root__' | '/' | '/foundations/$slug' | '/foundations/'
+  to: '/' | '/$section/$slug' | '/$section'
+  id: '__root__' | '/' | '/$section/$slug' | '/$section/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  FoundationsSlugRoute: typeof FoundationsSlugRoute
-  FoundationsIndexRoute: typeof FoundationsIndexRoute
+  SectionSlugRoute: typeof SectionSlugRoute
+  SectionIndexRoute: typeof SectionIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -68,18 +68,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/foundations/': {
-      id: '/foundations/'
-      path: '/foundations'
-      fullPath: '/foundations/'
-      preLoaderRoute: typeof FoundationsIndexRouteImport
+    '/$section/': {
+      id: '/$section/'
+      path: '/$section'
+      fullPath: '/$section/'
+      preLoaderRoute: typeof SectionIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/foundations/$slug': {
-      id: '/foundations/$slug'
-      path: '/foundations/$slug'
-      fullPath: '/foundations/$slug'
-      preLoaderRoute: typeof FoundationsSlugRouteImport
+    '/$section/$slug': {
+      id: '/$section/$slug'
+      path: '/$section/$slug'
+      fullPath: '/$section/$slug'
+      preLoaderRoute: typeof SectionSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -87,8 +87,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  FoundationsSlugRoute: FoundationsSlugRoute,
-  FoundationsIndexRoute: FoundationsIndexRoute,
+  SectionSlugRoute: SectionSlugRoute,
+  SectionIndexRoute: SectionIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

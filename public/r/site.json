@@ -7,17 +7,9 @@
     "@tanstack/react-router@1.171.0",
     "cmdk@1.1.1",
     "radix-ui@1.9.1",
-    "clsx@2.1.1",
-    "tailwind-merge@3.7.3",
     "tw-animate-css@1.5.0"
   ],
   "files": [
-    {
-      "path": "src/lib/utils.ts",
-      "content": "import { clsx, type ClassValue } from 'clsx'\nimport { twMerge } from 'tailwind-merge'\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n",
-      "type": "registry:file",
-      "target": "~/src/lib/utils.ts"
-    },
     {
       "path": "src/components/site/brand.tsx",
       "content": "import { cn } from '@/lib/utils'\n\nconst plateSize = { 24: 'size-6', 48: 'size-12', 96: 'size-24' } as const\n\n/**\n * The BI plate, from the official files: ink plate on light, paper plate on dark.\n * The art is drawn on a 48px grid, so use 24, 48 or 96 to keep its pixels whole.\n */\nexport function Plate({ size = 24, className }: { size?: keyof typeof plateSize; className?: string }) {\n  return (\n    <span className={cn('inline-block shrink-0', plateSize[size], className)} aria-hidden=\"true\">\n      <img src=\"/brand/bi-plate-ink.svg\" alt=\"\" width={size} height={size} className=\"block size-full dark:hidden\" />\n      <img src=\"/brand/bi-plate-paper.svg\" alt=\"\" width={size} height={size} className=\"hidden size-full dark:block\" />\n    </span>\n  )\n}\n\n/** The wordmark: name plus the maker's pixel. Live type so it follows the theme. */\nexport function Wordmark({ className }: { className?: string }) {\n  return (\n    <span className={cn('inline-flex items-baseline font-medium tracking-tight', className)}>\n      Blade Instruments\n      <span className=\"maker-pixel\" aria-hidden=\"true\" />\n    </span>\n  )\n}\n",

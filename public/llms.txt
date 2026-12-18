@@ -1,6 +1,6 @@
 # Blade Instruments
 
-> Small, sharp tools and notes from the workbench. The Blade Instruments design system: principles, voice, color, type, space and shape, mark, and cast.
+> Small, sharp tools and notes from the workbench. The Blade Instruments design system: principles, voice, color, type, space and shape, mark, and cast, and the components built on them.
 
 ## Principles
 
@@ -214,6 +214,40 @@ The cast is open-ended: characters get created, some come back often, and some a
 3. Check it at 1× (48px) and 2×. If it doesn't read at 1×, simplify.
 4. Check it on dark paper.
 5. Add it to `src/lib/cast.ts` and this page.
+
+## Button
+
+Starts an action. One filled button per view.
+
+## Examples
+
+```tsx example
+Download</Button>
+</Button>
+```
+
+Pending holds the width. The ticker takes a leading icon's place, or covers the label when there's no icon; the label is still read out.
+
+```tsx example
+Download</Button>
+
+Pending isn't disabled. It keeps its colour and width so the view doesn't flicker, sets `aria-busy`, and ignores clicks until the action settles. Disabled uses the well fill and graphite text, never opacity.
+
+## Sizes
+
+## Rules
+
+## Accessibility
+
+- Every size is at least 32px tall, above the 24px target in WCAG 2.5.8.
+- Focus is the 1px ring, 2px out. On a filled button it opens at the notch.
+- An icon-only button needs an `aria-label`. Lint fails without one.
+- Prefer `aria-disabled`, with the reason nearby. The button stays in the tab order and ignores clicks. `disabled` takes it out, so nobody can find out why.
+- `type` defaults to `button`, so a button inside a form submits only when it says so.
+
+## API
+
+Native `<button>` props pass through.
 
 ## Tokens
 

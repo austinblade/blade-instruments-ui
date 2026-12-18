@@ -1,3 +1,45 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import './blade-instruments/index.css';
+
+/* This site only: component pages draw every state at once, so a specimen can
+   hold one with data-force="hover" | "focus" | "pressed". The shipped
+   components keep plain hover:, focus-visible: and active:. */
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &[data-force='hover'] {
+    @slot;
+  }
+}
+@custom-variant focus-visible {
+  &:focus-visible {
+    @slot;
+  }
+  &[data-force='focus'] {
+    @slot;
+  }
+}
+@custom-variant active {
+  &:active {
+    @slot;
+  }
+  &[data-force='pressed'] {
+    @slot;
+  }
+}
+
+/* The anatomy drawing renders a real component at 2x, layout included. */
+@utility drawn-2x {
+  zoom: 2;
+}
+
+/* The drawing board's 8px dot grid. */
+@utility grid-dots {
+  background-image: radial-gradient(var(--rule) 1px, transparent 1px);
+  background-size: var(--space-2) var(--space-2);
+  background-position: calc(-1 * var(--space-1)) calc(-1 * var(--space-1));
+}

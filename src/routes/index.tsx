@@ -63,8 +63,8 @@ function Home() {
           {foundations.map((f, i) => (
             <li key={f.slug}>
               <Link
-                to="/foundations/$slug"
-                params={{ slug: f.slug }}
+                to="/$section/$slug"
+                params={{ section: f.section, slug: f.slug }}
                 className="group grid grid-cols-[40px_1fr] items-baseline gap-4 border-b border-rule py-4 sm:grid-cols-[40px_200px_1fr]"
               >
                 <span className="font-pixel text-pixel-label text-graphite">{String(i + 1).padStart(2, '0')}</span>
