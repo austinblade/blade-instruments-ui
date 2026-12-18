@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "side-panel",
+  "title": "Side panel",
+  "description": "",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.bladeinstruments.com/r/standards.json",
+    "https://ui.bladeinstruments.com/r/scroll-area.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/side-panel.tsx",
+      "content": "import * as React from 'react'\nimport { cn } from '@/lib/utils'\n\nimport { ScrollArea } from '@/components/ui/scroll-area'\n\n/**\n * The wide half of a workbench side: the selected view under a title row. It\n * fills the `ResizablePanel` it sits in and draws only the edge facing its\n * rail — the resize handle draws the other. `WorkbenchPanel` renders one.\n */\nfunction SidePanel({\n  side = 'left',\n  className,\n  ...props\n}: React.ComponentProps<'aside'> & { side?: 'left' | 'right' }) {\n  return (\n    <aside\n      data-slot=\"side-panel\"\n      data-side={side}\n      className={cn(\n        'flex h-full min-w-0 flex-col bg-sidebar text-sidebar-foreground',\n        side === 'left' ? 'border-l' : 'border-r',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\n/**\n * The view's title row, with room for icon buttons after the title.\n * `subtitle` follows the title after a dot, in sentence case rather than the\n * title's capitals — a scope or a filter, often a menu trigger that changes it.\n */\nfunction SidePanelHeader({\n  title,\n  subtitle,\n  className,\n  children,\n  ...props\n}: Omit<React.ComponentProps<'header'>, 'title'> & {\n  title: string\n  subtitle?: React.ReactNode\n}) {\n  return (\n    <header\n      data-slot=\"side-panel-header\"\n      className={cn('flex h-10 shrink-0 items-center gap-1 pr-1.5 pl-4', className)}\n      {...props}\n    >\n      <div className=\"flex min-w-0 flex-1 items-center gap-1.5\">\n        <h2 className=\"truncate text-xs font-medium tracking-wide text-muted-foreground uppercase\">{title}</h2>\n        {subtitle && (\n          <>\n            <span aria-hidden className=\"text-xs text-muted-foreground\">\n              ·\n            </span>\n            <div data-slot=\"side-panel-subtitle\" className=\"flex min-w-0 items-center text-xs text-muted-foreground\">\n              {subtitle}\n            </div>\n          </>\n        )}\n      </div>\n      {children}\n    </header>\n  )\n}\n\n/** The view's body. Scrolls, and takes the height the header leaves. */\nfunction SidePanelContent({ className, children, ...props }: React.ComponentProps<typeof ScrollArea>) {\n  return (\n    <ScrollArea data-slot=\"side-panel-content\" className={cn('min-h-0 flex-1', className)} {...props}>\n      {children}\n    </ScrollArea>\n  )\n}\n\nexport { SidePanel, SidePanelContent, SidePanelHeader }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/side-panel",
+  "type": "registry:ui"
+}

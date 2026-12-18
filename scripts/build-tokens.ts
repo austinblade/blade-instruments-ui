@@ -3,7 +3,7 @@
 //   registry.json   the "theme" item (colours and fonts for any shadcn project) and
 //                   the "standards" item (the whole locked theme, base styles and lint)
 // Run with: node scripts/build-tokens.ts
-import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs'
 
 type ColorToken = { name: string; value: { light: string; dark: string }; usage: string }
 type Token = { name: string; value: string; usage: string }
@@ -286,35 +286,71 @@ const siteItem = {
 }
 
 // ---------- registry component items ----------
-// One per component in src/components/ui, documented at /components/<name>.
-// Each needs the standards item: tokens, the notch and ticker, and cn().
-const components = [
-  {
-    name: 'button',
-    title: 'Button',
-    description: 'Starts an action. Filled means primary: default and destructive are notched, one per view. Adds pending.',
-    dependencies: ['radix-ui', 'class-variance-authority'],
-  },
-]
-const componentItems = components.map((c) => ({
-  name: c.name,
-  type: 'registry:ui',
-  title: c.title,
-  description: c.description,
-  docs: `Usage, states and rules: ${registry.homepage}/components/${c.name}`,
-  dependencies: c.dependencies.map(version),
-  registryDependencies: [`${registry.homepage}/r/standards.json`],
-  files: [{ path: `src/components/ui/${c.name}.tsx`, type: 'registry:ui' }],
-}))
+// One per file in src/components/ui, documented at /components/<name>. The
+// title and description come from the page's frontmatter
+// (content/components/<name>.mdx); the dependencies from the file's imports:
+// packages become dependencies, other components registry dependencies, and
+// @/lib and @/hooks modules ride along as files. Each needs the standards item:
+// tokens, the notch and ticker, and cn().
+const frontmatter = (path: string) =>
+  Object.fromEntries(
+    [...(readFileSync(path, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1].matchAll(/^(\w+):\s*(.*)$/gm) ?? [])].map(
+      ([, key, value]) => [key, value.startsWith('"') ? JSON.parse(value) : value],
+    ),
+  )
+const importsOf = (path: string) => [...readFileSync(path, 'utf8').matchAll(/from '([^']+)'/g)].map((m) => m[1])
+const packageOf = (spec: string) => spec.split('/').slice(0, spec.startsWith('@') ? 2 : 1).join('/')
 
-const generated = new Set(['theme', 'standards', 'site', ...components.map((c) => c.name)])
-registry.items = [
-  themeItem,
-  standardsItem,
-  siteItem,
-  ...componentItems,
-  ...registry.items.filter((i: { name: string }) => !generated.has(i.name)),
-]
+// The @/lib and @/hooks files a component needs, following their own relative imports.
+const localFiles = (path: string, seen = new Set<string>()): string[] => {
+  for (const spec of importsOf(path)) {
+    const target = spec.startsWith('@/lib/') || spec.startsWith('@/hooks/')
+      ? `src/${spec.slice(2)}.ts`
+      : spec.startsWith('./') && path.match(/src\/(lib|hooks)\//)
+        ? `${path.slice(0, path.lastIndexOf('/'))}/${spec.slice(2)}.ts`
+        : null
+    if (!target || target === 'src/lib/utils.ts' || seen.has(target)) continue
+    seen.add(target)
+    localFiles(target, seen)
+  }
+  return [...seen]
+}
+
+const components = readdirSync('src/components/ui')
+  .filter((f) => f.endsWith('.tsx'))
+  .map((f) => f.slice(0, -4))
+  .sort()
+const componentItems = components.map((name) => {
+  const path = `src/components/ui/${name}.tsx`
+  const page = frontmatter(`content/components/${name}.mdx`)
+  const extra = localFiles(path)
+  const specs = [path, ...extra].flatMap(importsOf)
+  const packages = [...new Set(specs.filter((s) => !s.startsWith('.') && !s.startsWith('@/')).map(packageOf))]
+    .filter((p) => p !== 'react')
+    .sort()
+  const siblings = [...new Set(specs.filter((s) => s.startsWith('@/components/ui/')).map((s) => s.split('/').pop()!))]
+  return {
+    name,
+    type: 'registry:ui',
+    title: page.title ?? name,
+    description: page.description ?? '',
+    docs: `Usage, states and rules: ${registry.homepage}/components/${name}`,
+    dependencies: packages.map(version),
+    registryDependencies: [
+      `${registry.homepage}/r/standards.json`,
+      ...siblings.sort().map((s) => `${registry.homepage}/r/${s}.json`),
+    ],
+    files: [
+      { path, type: 'registry:ui' },
+      ...extra.map((p) => ({ path: p, type: p.startsWith('src/hooks/') ? 'registry:hook' : 'registry:lib' })),
+    ],
+  }
+})
+
+// Every item is generated, so a removed component leaves the registry; shadcn
+// build (next in pnpm tokens) rewrites public/r from scratch.
+registry.items = [themeItem, standardsItem, siteItem, ...componentItems]
+rmSync('public/r', { recursive: true, force: true })
 writeFileSync(registryPath, JSON.stringify(registry, null, 2) + '\n')
 
 console.log(`tokens: ${tokens.color.tokens.length} colors, ${tokens.type.fonts.length} fonts -> src/styles/blade-instruments/tokens.css, registry.json`)

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "A grey placeholder in the shape of the content that is loading. It earns its keep when the skeleton matches the final layout - otherwise the page still jumps and you have only delayed the jolt.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.bladeinstruments.com/r/standards.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/skeleton.tsx",
+      "content": "import { cn } from '@/lib/utils'\n\nfunction Skeleton({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"skeleton\" className={cn('animate-pulse rounded-md bg-muted', className)} {...props} />\n}\n\nexport { Skeleton }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/skeleton",
+  "type": "registry:ui"
+}

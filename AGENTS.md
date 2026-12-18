@@ -21,6 +21,6 @@ If the design needs a value the system doesn't have, add it to `tokens/tokens.js
 - `theme`: colours, fonts and radius for any shadcn project.
 - `standards`: `src/styles/blade-instruments/`, `src/lib/utils.ts` (`cn()`, generated so tailwind-merge knows the type styles), `eslint.blade-instruments.js` and the Fontsource packages.
 - `site`: `src/components/site/` and the plate SVGs.
-- One item per component in `src/components/ui/`, listed in `scripts/build-tokens.ts`.
+- One item per component in `src/components/ui/`, generated from the file's imports and its page's frontmatter.
 
 So those files must stay generic: no imports from `src/lib/site.ts` or anything else this site owns. They take their data as props. Site-specific styles go in `src/styles/app.css`, site-specific lint exceptions in `eslint.config.js`.

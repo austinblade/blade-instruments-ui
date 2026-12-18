@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Button, type ButtonProps } from '@/components/ui/button'
-import { Bench, Dim, PropsTable, Rules, SizeCards, StateMatrix } from './sheet'
+import { Bench, Dim, PropsTable, Rules, SizeCards, StateMatrix } from '../spec-sheet'
 
 // The specimens on content/components/button.mdx.
 

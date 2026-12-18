@@ -2,10 +2,10 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "button",
   "title": "Button",
-  "description": "Starts an action. Filled means primary: default and destructive are notched, one per view. Adds pending.",
+  "description": "Starts an action. One filled button per view.",
   "dependencies": [
-    "radix-ui@1.9.1",
-    "class-variance-authority@0.7.1"
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.9.1"
   ],
   "registryDependencies": [
     "https://ui.bladeinstruments.com/r/standards.json"

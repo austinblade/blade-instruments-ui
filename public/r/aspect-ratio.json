@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aspect-ratio",
+  "title": "Aspect Ratio",
+  "description": "Holds a box at a fixed ratio while it fills its container's width. Use it around images and embeds so the layout never jumps once media loads.",
+  "dependencies": [
+    "radix-ui@1.9.1"
+  ],
+  "registryDependencies": [
+    "https://ui.bladeinstruments.com/r/standards.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/aspect-ratio.tsx",
+      "content": "'use client'\n\nimport { AspectRatio as AspectRatioPrimitive } from 'radix-ui'\n\nfunction AspectRatio({ ...props }: React.ComponentProps<typeof AspectRatioPrimitive.Root>) {\n  return <AspectRatioPrimitive.Root data-slot=\"aspect-ratio\" {...props} />\n}\n\nexport { AspectRatio }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/aspect-ratio",
+  "type": "registry:ui"
+}

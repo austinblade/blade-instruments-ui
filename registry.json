@@ -222,13 +222,53 @@
       ]
     },
     {
-      "name": "button",
+      "name": "accordion",
       "type": "registry:ui",
-      "title": "Button",
-      "description": "Starts an action. Filled means primary: default and destructive are notched, one per view. Adds pending.",
-      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/button",
+      "title": "Accordion",
+      "description": "Collapsible sections that hide detail until it is asked for. Good for FAQs and long settings pages; bad for content people need to compare, since only one part is visible at a time.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/accordion",
       "dependencies": [
-        "radix-ui@1.9.1",
+        "lucide-react@1.54.0",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "activity-bar",
+      "type": "registry:ui",
+      "title": "Activity bar",
+      "description": "",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/activity-bar",
+      "dependencies": [
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/context-menu.json",
+        "https://ui.bladeinstruments.com/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/activity-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A persistent message attached to the page. Unlike a toast it does not disappear, so use it for conditions the user has to resolve rather than confirmations of something they just did.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/alert",
+      "dependencies": [
         "class-variance-authority@0.7.1"
       ],
       "registryDependencies": [
@@ -236,7 +276,1364 @@
       ],
       "files": [
         {
+          "path": "src/components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "A dialog that interrupts to confirm something destructive or irreversible. It has no close button and cannot be dismissed by clicking outside - the user must choose. Name the action in the button (“Delete project”), never “OK”.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/alert-dialog",
+      "dependencies": [
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "Holds a box at a fixed ratio while it fills its container's width. Use it around images and embeds so the layout never jumps once media loads.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/aspect-ratio",
+      "dependencies": [
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "A file chip with an upload lifecycle. `state` drives the whole appearance - `uploading` and `processing` shimmer the title, `error` turns the card destructive - so you track the state and the component handles the rest.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/attachment",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A person or org, as an image with a text fallback. The fallback only appears once the image has actually failed, so there is no flash of initials on a fast connection.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/avatar",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A static label for status, counts and categories. Badges are not interactive - reach for a Button or Toggle if it needs to be clicked.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/badge",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Shows where the current page sits in the hierarchy. The last crumb is the page itself and is not a link - `BreadcrumbPage` marks it `aria-current`.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/breadcrumb",
+      "dependencies": [
+        "lucide-react@1.54.0",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "title": "Bubble",
+      "description": "The speech bubble inside a Message. On its own it is just a styled block - the alignment comes from the Message around it, or from its own `align` prop when used standalone.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/bubble",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/bubble.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Starts an action. One filled button per view.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/button",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
           "path": "src/components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Joins buttons into one control, squaring off the inner corners. Use it for actions on the same object - a split button, a toolbar cluster, an input with an attached action.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/button-group",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A date grid built on react-day-picker. On its own it is a display surface; combine it with a Popover and a Button to get a date picker.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/calendar",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "lucide-react@1.54.0",
+        "react-day-picker@10.0.2"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A bordered surface that groups related content. Every part is optional - a card can be a header alone, or just content.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/card",
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "A horizontal or vertical slider built on Embla. Embla's own options go through `opts` - loop, alignment and drag-free scrolling are its settings, not ours.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/carousel",
+      "dependencies": [
+        "embla-carousel-react@8.6.0",
+        "lucide-react@1.54.0"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "A thin themed layer over Recharts. The config maps each series to a label and a token, and the container turns those into `--color-*` variables - so charts recolour with the theme instead of hard-coding hex values.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/chart",
+      "dependencies": [
+        "recharts@3.10.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "An independent on/off choice. Use a group of checkboxes when any number of options may be picked, and a Radio Group when exactly one must be.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/checkbox",
+      "dependencies": [
+        "lucide-react@1.54.0",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "One section that opens and closes. It is the unstyled half of Accordion - reach for it when you need the behaviour but your own chrome.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/collapsible",
+      "dependencies": [
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A Select you can type into. Filtering is handled for you when you pass `items` to the root - reach for it once a list is long enough that scanning beats scrolling.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/combobox",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react@1.54.0"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/button.json",
+        "https://ui.bladeinstruments.com/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A filterable command list built on cmdk. Inline it as a picker, or wrap it in `CommandDialog` to get the ⌘K palette - the pattern this explorer's own search uses.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/command",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "cmdk@1.1.1",
+        "lucide-react@1.54.0"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/dialog.json",
+        "https://ui.bladeinstruments.com/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "The right-click menu. It is a shortcut, never the only route to an action - every item here must also be reachable from a visible control.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/context-menu",
+      "dependencies": [
+        "lucide-react@1.54.0",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "The Table parts driven by TanStack Table v9: sorting, row selection, a filter, column visibility and paging. `useDataTable` builds the instance and `DataTable` renders it; the toolbar, filter, column menu and pagination are separate parts you place yourself.\\n\\nNeeds the optional peer `@tanstack/react-table`, so it is imported by subpath, not from the barrel. For a static table, or one you sort yourself, use Table and TableSortHead directly.\\n\\nColumns come from `createDataTableColumns<Row>()`. `meta: { numeric: true }` right-aligns a column, and `selectColumn()` adds the checkboxes. Click a header to sort; shift-click adds a second sort, and shift-click on a checkbox selects the range since the last one.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/data-table",
+      "dependencies": [
+        "@tanstack/react-table@9.2.8",
+        "lucide-react@1.54.0"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/button.json",
+        "https://ui.bladeinstruments.com/r/checkbox.json",
+        "https://ui.bladeinstruments.com/r/dropdown-menu.json",
+        "https://ui.bladeinstruments.com/r/input-group.json",
+        "https://ui.bladeinstruments.com/r/skeleton.json",
+        "https://ui.bladeinstruments.com/r/table.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A modal window for a focused task. It traps focus and blocks the page, so reserve it for work that genuinely cannot continue underneath - and always give it a title, even a visually hidden one.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/dialog",
+      "dependencies": [
+        "lucide-react@1.54.0",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "diff-view",
+      "type": "registry:ui",
+      "title": "Diff View",
+      "description": "Two versions of a file, side by side or unified: syntax highlighting, changes down to the word, moved blocks linked to where they went, folded context, and a ruler of every change. `J`/`K` step between changes.\\n\\n`DiffView` takes the two texts and owns the diff; `DiffViewHeader` and `DiffViewContent` are what it shows, and the header is built from parts - `DiffViewTitle`, `DiffViewStat`, `DiffViewNavigation`, the toggles, or `DiffViewControls` for all of them. `useDiffView` reads the same state for controls of your own.\\n\\nPass `onNewTextChange` to let a reader revert a change or edit it in place; the view keeps no history, so undo is the caller's. For review, `changeActions` renders above each change and `applyChange` returns both texts with the change accepted or rejected.\\n\\nHighlighting needs the optional peer `shiki`, so it is imported by subpath, not from the barrel.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/diff-view",
+      "dependencies": [
+        "@radix-ui/react-use-controllable-state@1.2.6",
+        "class-variance-authority@0.7.1",
+        "lucide-react@1.54.0",
+        "shiki@^4.6.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/button.json",
+        "https://ui.bladeinstruments.com/r/kbd.json",
+        "https://ui.bladeinstruments.com/r/toggle.json",
+        "https://ui.bladeinstruments.com/r/toggle-group.json",
+        "https://ui.bladeinstruments.com/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/diff-view.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/diff.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/highlight.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/syntax-theme.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "direction",
+      "type": "registry:ui",
+      "title": "Direction",
+      "description": "",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/direction",
+      "dependencies": [
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/direction.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A touch-first bottom sheet built on Vaul: it follows the drag, snaps and dismisses by flick. On desktop a Dialog or Sheet usually fits better - a common pattern is Drawer below `md`, Dialog above.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/drawer",
+      "dependencies": [
+        "vaul@1.1.2"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "A menu of commands opened by a button. Items are actions, not navigation - for links that move between pages, Navigation Menu is the semantically correct choice.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/dropdown-menu",
+      "dependencies": [
+        "lucide-react@1.54.0",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "The state a list shows before it has anything in it. A good empty state names what is missing and offers the one action that fixes it.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/empty",
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "The layout primitive that binds a label, control, description and error into one accessible unit. This replaced the old Form component - Field is library-agnostic, so it composes with React Hook Form, TanStack Form or plain HTML validation.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/field",
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/label.json",
+        "https://ui.bladeinstruments.com/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "A preview that opens on hover - profile cards, link previews. It is sighted-pointer only, so everything inside must also be reachable another way.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/hover-card",
+      "dependencies": [
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "info-tip",
+      "type": "registry:ui",
+      "title": "Info tip",
+      "description": "The explanation behind a label, meant to be read. Hover or focus peeks after a short rest and stays while the pointer is on the icon or the bubble; click or tap pins it until a second click, Escape or a click outside. Unlike a tooltip it works on touch, so it can carry what a user needs. `row` hangs the bubble across the nearest positioned ancestor; `inline` floats it beside an icon in prose.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/info-tip",
+      "dependencies": [
+        "lucide-react@1.54.0",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/info-tip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A single-line text field. Pair it with `Label` and `Field` rather than relying on a placeholder to name the input.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/input",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Attaches icons, text and buttons to an input so they read as one control. Addons can sit on any of the four edges via `align`.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/input-group",
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/button.json",
+        "https://ui.bladeinstruments.com/r/input.json",
+        "https://ui.bladeinstruments.com/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "A one-time-code field with per-character slots. It behaves as a single input underneath, so paste, autofill and the mobile SMS suggestion all work.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/input-otp",
+      "dependencies": [
+        "input-otp@1.5.0",
+        "lucide-react@1.54.0"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "A row: media on the left, a title and description in the middle, actions on the right. It is the shape behind most lists, settings panels and search results, so building those is composition rather than new CSS.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/item",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Renders a keyboard key. Group several with `KbdGroup` to show a chord - the group handles the spacing so the keys read as one shortcut.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/kbd",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Names a control. Always wire `htmlFor` to the control's `id` (or nest the control inside) so clicking the text focuses the field and screen readers announce it.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/label",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "description": "A quiet annotation between blocks of content - a date divider in a feed, a system note in a thread, a 'new since here' line.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/marker",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/marker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "The desktop-application menu bar: a persistent row of menus where moving sideways with the keyboard walks between them. Use it for editor-like apps, not for websites.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/menubar",
+      "dependencies": [
+        "lucide-react@1.54.0",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/message",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "title": "Message Scroller",
+      "description": "The scroll container a chat log needs: it sticks to the newest message while you are at the bottom, stops following the moment you scroll up, and offers a jump-to-latest button. Scroll up and then send a message to see it leave you alone.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/message-scroller",
+      "dependencies": [
+        "@shadcn/react@0.3.1",
+        "class-variance-authority@0.7.1",
+        "lucide-react@1.54.0"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/message-scroller.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "The platform `<select>`, styled to match the system. It gets the OS picker on mobile and works without JavaScript - prefer it for long, plain lists.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/native-select",
+      "dependencies": [
+        "lucide-react@1.54.0"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/native-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "A site-level menu bar whose items open panels of links. Everything inside is a link to somewhere else - for a menu of commands, use Dropdown Menu.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/navigation-menu",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "lucide-react@1.54.0",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Page-by-page navigation through a long list. These are real links, so give each page a URL - that is what makes a result shareable and the back button work.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/pagination",
+      "dependencies": [
+        "lucide-react@1.54.0"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small non-modal panel anchored to its trigger. It takes focus but leaves the page usable, which makes it right for quick edits and filters - and wrong for anything that must be acknowledged.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/popover",
+      "dependencies": [
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Shows how far along a known-length task is. If you cannot say how far along it is, a Spinner is the honest choice.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/progress",
+      "dependencies": [
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "title": "Questionnaire",
+      "description": "A one-question-at-a-time form: the root owns the items, the validation and the navigation, so each step is just markup. Keyboard shortcuts let you answer a choice question without reaching for the mouse.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/questionnaire",
+      "dependencies": [
+        "@shadcn/react@0.3.1",
+        "lucide-react@1.54.0"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/questionnaire.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Exactly one choice from a small, visible set. Beyond about six options a Select keeps the form shorter.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/radio-group",
+      "dependencies": [
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Draggable split panes. Sizes are percentages, the handles are keyboard operable with the arrow keys, and layouts can be persisted with `autoSaveId`.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/resizable",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "react-resizable-panels@4.14.3"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "A scroll container with a consistent, styled scrollbar across platforms. Native scrolling is kept underneath, so momentum, keyboard and trackpad behaviour are unchanged.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/scroll-area",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A styled dropdown for choosing one option from a longer list. It renders a custom popup, so it can show groups, icons and descriptions - at the cost of the native mobile picker. When you want that picker, use Native Select.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/select",
+      "dependencies": [
+        "lucide-react@1.54.0",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A dividing line. Leave it decorative (the default) unless it genuinely separates two groups of content, in which case pass `decorative={false}` so assistive tech announces the boundary.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/separator",
+      "dependencies": [
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "setting-row",
+      "type": "registry:ui",
+      "title": "Setting row",
+      "description": "One setting, drawn the one way every setting is: label, an info icon holding its definition, the control, and a one-line summary of what it does now - replaced by the refusal when a save is refused. `beside` is for a switch, `below` for a field. Children are dependents, indented under it. There is no Save button: a switch saves at once, `SettingText` on blur or Enter.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/setting-row",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/field.json",
+        "https://ui.bladeinstruments.com/r/info-tip.json",
+        "https://ui.bladeinstruments.com/r/input.json",
+        "https://ui.bladeinstruments.com/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/setting-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A panel that slides in from an edge. It is a Dialog with a different shape - use it when the task needs more room than a dialog but should still keep the page behind it visible.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/sheet",
+      "dependencies": [
+        "lucide-react@1.54.0",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "side-panel",
+      "type": "registry:ui",
+      "title": "Side panel",
+      "description": "",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/side-panel",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/scroll-area.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/side-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "A complete application shell: a collapsible sidebar, a rail, a trigger and an inset for the page. It remembers its open state in a cookie and turns into a Sheet below the mobile breakpoint - narrow the canvas with the viewport control to see that happen.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/sidebar",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "lucide-react@1.54.0",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/button.json",
+        "https://ui.bladeinstruments.com/r/input.json",
+        "https://ui.bladeinstruments.com/r/separator.json",
+        "https://ui.bladeinstruments.com/r/sheet.json",
+        "https://ui.bladeinstruments.com/r/skeleton.json",
+        "https://ui.bladeinstruments.com/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/hooks/use-mobile.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A grey placeholder in the shape of the content that is loading. It earns its keep when the skeleton matches the final layout - otherwise the page still jumps and you have only delayed the jolt.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/skeleton",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Picks a value from a continuous range where the exact number matters less than the relative position. Pass an array of two values to get a range with two thumbs.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/slider",
+      "dependencies": [
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Transient confirmation of something that already happened, via Sonner. Mount one `<Toaster />` near the root of the app - the explorer's canvas already does - then call `toast()` from anywhere. Anything the user must act on belongs in an Alert or Dialog instead.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/sonner",
+      "dependencies": [
+        "lucide-react@1.54.0",
+        "next-themes@0.4.6",
+        "sonner@2.0.8"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sonner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "A trend in a line of text: one bar per value, oldest first, scaled from zero so a fall reads as a fall. Pass `max` when the scale is fixed - a rate out of 1 - and leave it to the largest value for counts. A zero is a hairline on the baseline. `tone` colours the newest bar from the status family, for a trend whose latest value is an outcome. Give it a `label` to be read out; without one it is decoration beside a number that says the same.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/sparkline",
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sparkline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "An indeterminate loading indicator. It inherits `currentColor` and sizes with the `size-*` utilities, so it adapts to whatever it sits inside. Give it a `tone` from the status family when it stands for an outcome still in progress - a running check among passed and failed ones.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/spinner",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "lucide-react@1.54.0"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Toggles a setting that takes effect immediately. If the change only applies after a Save button, use a Checkbox instead.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/switch",
+      "dependencies": [
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/table",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "lucide-react@1.54.0"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switches between panels that are peers of one another. All the content stays on the same page - if a tab changes the URL to a different page, you want links.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/tabs",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Multi-line free text. Size it to the answer you expect - a three-row box invites a sentence, a ten-row box invites a paragraph.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/textarea",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed. Use it for a state that is visible in the result - bold text, a pinned panel - not for a setting the user cannot see the effect of.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/toggle",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/toggle-group",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/toggle.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short label for a control that cannot show one - an icon button, a truncated name. Tooltips do not appear on touch, so never put information there that is needed to use the control. Wrap your app in `TooltipProvider` once.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/tooltip",
+      "dependencies": [
+        "radix-ui@1.9.1"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "workbench",
+      "type": "registry:ui",
+      "title": "Workbench",
+      "description": "An editor shell's two sides, as in VS Code: on each, an icon-only activity bar and a resizable panel showing the view it has selected. Click the selected icon to collapse its panel, or drag the panel under its minimum. Icons drag within a rail to reorder and onto the other rail to change sides; right-click one for the same moves from the keyboard. Views are data - an id, a label, an icon and the panel's content - and `WorkbenchProvider` owns which side each is on and whether it is open, either of which a page can control and save. ⌘B and ⌥⌘B toggle the sides in the playground, except while typing.",
+      "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/workbench",
+      "dependencies": [
+        "@radix-ui/react-use-controllable-state@1.2.6",
+        "lucide-react@1.54.0",
+        "react-resizable-panels@4.14.3"
+      ],
+      "registryDependencies": [
+        "https://ui.bladeinstruments.com/r/standards.json",
+        "https://ui.bladeinstruments.com/r/activity-bar.json",
+        "https://ui.bladeinstruments.com/r/button.json",
+        "https://ui.bladeinstruments.com/r/context-menu.json",
+        "https://ui.bladeinstruments.com/r/dropdown-menu.json",
+        "https://ui.bladeinstruments.com/r/empty.json",
+        "https://ui.bladeinstruments.com/r/kbd.json",
+        "https://ui.bladeinstruments.com/r/resizable.json",
+        "https://ui.bladeinstruments.com/r/sheet.json",
+        "https://ui.bladeinstruments.com/r/side-panel.json",
+        "https://ui.bladeinstruments.com/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/workbench.tsx",
           "type": "registry:ui"
         }
       ]

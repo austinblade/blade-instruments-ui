@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resizable",
+  "title": "Resizable",
+  "description": "Draggable split panes. Sizes are percentages, the handles are keyboard operable with the arrow keys, and layouts can be persisted with `autoSaveId`.",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "react-resizable-panels@4.14.3"
+  ],
+  "registryDependencies": [
+    "https://ui.bladeinstruments.com/r/standards.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/resizable.tsx",
+      "content": "'use client'\n\nimport { cva, type VariantProps } from 'class-variance-authority'\nimport { cn } from '@/lib/utils'\nimport * as ResizablePrimitive from 'react-resizable-panels'\n\n// A panel group is either a framed region on the page or a bare split of one\n// that is already framed. Both are common; neither belongs at the call site.\nconst resizablePanelGroupVariants = cva('flex h-full w-full aria-[orientation=vertical]:flex-col', {\n  variants: {\n    variant: {\n      default: '',\n      outline: 'overflow-hidden rounded-lg border',\n    },\n  },\n  defaultVariants: {\n    variant: 'default',\n  },\n})\n\nfunction ResizablePanelGroup({\n  className,\n  variant = 'default',\n  ...props\n}: ResizablePrimitive.GroupProps & VariantProps<typeof resizablePanelGroupVariants>) {\n  return (\n    <ResizablePrimitive.Group\n      data-slot=\"resizable-panel-group\"\n      data-variant={variant}\n      className={cn(resizablePanelGroupVariants({ variant, className }))}\n      {...props}\n    />\n  )\n}\n\nfunction ResizablePanel({ ...props }: ResizablePrimitive.PanelProps) {\n  return <ResizablePrimitive.Panel data-slot=\"resizable-panel\" {...props} />\n}\n\nfunction ResizableHandle({\n  withHandle,\n  className,\n  ...props\n}: ResizablePrimitive.SeparatorProps & {\n  withHandle?: boolean\n}) {\n  return (\n    <ResizablePrimitive.Separator\n      data-slot=\"resizable-handle\"\n      className={cn(\n        'relative flex w-px items-center justify-center bg-border ring-offset-background after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2 focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-hidden aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full aria-[orientation=horizontal]:after:left-0 aria-[orientation=horizontal]:after:h-1 aria-[orientation=horizontal]:after:w-full aria-[orientation=horizontal]:after:translate-x-0 aria-[orientation=horizontal]:after:-translate-y-1/2 [&[aria-orientation=horizontal]>div]:rotate-90',\n        className,\n      )}\n      {...props}\n    >\n      {withHandle && <div className=\"z-10 flex h-6 w-1 shrink-0 rounded-lg bg-border\" />}\n    </ResizablePrimitive.Separator>\n  )\n}\n\nexport { ResizableHandle, ResizablePanel, ResizablePanelGroup }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/resizable",
+  "type": "registry:ui"
+}

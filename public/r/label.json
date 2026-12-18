@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label",
+  "title": "Label",
+  "description": "Names a control. Always wire `htmlFor` to the control's `id` (or nest the control inside) so clicking the text focuses the field and screen readers announce it.",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.9.1"
+  ],
+  "registryDependencies": [
+    "https://ui.bladeinstruments.com/r/standards.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/label.tsx",
+      "content": "import * as React from 'react'\nimport { cva, type VariantProps } from 'class-variance-authority'\nimport { cn } from '@/lib/utils'\nimport { Label as LabelPrimitive } from 'radix-ui'\n\n// Four jobs, all of which were being written out by hand at the call sites —\n// which is how this set was arrived at rather than guessed.\n//\n// `default` names a field, and medium weight sets it apart from the value.\n// `inline` sits beside a checkbox, radio or switch, where the label is the\n// sentence and medium weight makes it shout. `card` frames such a row so the\n// whole thing is the hit target. `choice` is a card that is itself the choice,\n// so it highlights when it holds a checked control.\n//\n// The last two are separate because a settings row holding an on switch is not\n// a chosen thing: highlighting it there reads as selection and collides with\n// the dimming a disabled row already has.\nconst LABEL_CARD = 'justify-between gap-3 rounded-lg border p-3 font-normal'\nconst labelVariants = cva(\n  'flex items-center gap-2 text-sm leading-none select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50',\n  {\n    variants: {\n      variant: {\n        default: 'font-medium',\n        inline: 'font-normal',\n        card: LABEL_CARD,\n        choice: `${LABEL_CARD} has-data-checked:border-primary/40 has-data-checked:bg-muted`,\n      },\n    },\n    defaultVariants: {\n      variant: 'default',\n    },\n  },\n)\n\nfunction Label({\n  className,\n  variant = 'default',\n  ...props\n}: React.ComponentProps<typeof LabelPrimitive.Root> & VariantProps<typeof labelVariants>) {\n  return (\n    <LabelPrimitive.Root\n      data-slot=\"label\"\n      data-variant={variant}\n      className={cn(labelVariants({ variant, className }))}\n      {...props}\n    />\n  )\n}\n\nexport { Label }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/label",
+  "type": "registry:ui"
+}

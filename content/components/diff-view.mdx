@@ -1,0 +1,8 @@
+---
+title: "Diff View"
+description: "Two versions of a file, side by side or unified: syntax highlighting, changes down to the word, moved blocks linked to where they went, folded context, and a ruler of every change. `J`/`K` step between changes.\\n\\n`DiffView` takes the two texts and owns the diff; `DiffViewHeader` and `DiffViewContent` are what it shows, and the header is built from parts - `DiffViewTitle`, `DiffViewStat`, `DiffViewNavigation`, the toggles, or `DiffViewControls` for all of them. `useDiffView` reads the same state for controls of your own.\\n\\nPass `onNewTextChange` to let a reader revert a change or edit it in place; the view keeps no history, so undo is the caller's. For review, `changeActions` renders above each change and `applyChange` returns both texts with the change accepted or rejected.\\n\\nHighlighting needs the optional peer `shiki`, so it is imported by subpath, not from the barrel."
+---
+
+<Install item="diff-view" />
+
+Porting from driver-ds. Examples coming.

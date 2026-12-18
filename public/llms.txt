@@ -215,6 +215,66 @@ The cast is open-ended: characters get created, some come back often, and some a
 4. Check it on dark paper.
 5. Add it to `src/lib/cast.ts` and this page.
 
+## Accordion
+
+Collapsible sections that hide detail until it is asked for. Good for FAQs and long settings pages; bad for content people need to compare, since only one part is visible at a time.
+
+Porting from driver-ds. Examples coming.
+
+## Activity bar
+
+
+
+Porting from driver-ds. Examples coming.
+
+## Alert
+
+A persistent message attached to the page. Unlike a toast it does not disappear, so use it for conditions the user has to resolve rather than confirmations of something they just did.
+
+Porting from driver-ds. Examples coming.
+
+## Alert Dialog
+
+A dialog that interrupts to confirm something destructive or irreversible. It has no close button and cannot be dismissed by clicking outside - the user must choose. Name the action in the button (\u201cDelete project\u201d), never \u201cOK\u201d.
+
+Porting from driver-ds. Examples coming.
+
+## Aspect Ratio
+
+Holds a box at a fixed ratio while it fills its container's width. Use it around images and embeds so the layout never jumps once media loads.
+
+Porting from driver-ds. Examples coming.
+
+## Attachment
+
+A file chip with an upload lifecycle. `state` drives the whole appearance - `uploading` and `processing` shimmer the title, `error` turns the card destructive - so you track the state and the component handles the rest.
+
+Porting from driver-ds. Examples coming.
+
+## Avatar
+
+A person or org, as an image with a text fallback. The fallback only appears once the image has actually failed, so there is no flash of initials on a fast connection.
+
+Porting from driver-ds. Examples coming.
+
+## Badge
+
+A static label for status, counts and categories. Badges are not interactive - reach for a Button or Toggle if it needs to be clicked.
+
+Porting from driver-ds. Examples coming.
+
+## Breadcrumb
+
+Shows where the current page sits in the hierarchy. The last crumb is the page itself and is not a link - `BreadcrumbPage` marks it `aria-current`.
+
+Porting from driver-ds. Examples coming.
+
+## Bubble
+
+The speech bubble inside a Message. On its own it is just a styled block - the alignment comes from the Message around it, or from its own `align` prop when used standalone.
+
+Porting from driver-ds. Examples coming.
+
 ## Button
 
 Starts an action. One filled button per view.
@@ -248,6 +308,354 @@ Pending isn't disabled. It keeps its colour and width so the view doesn't flicke
 ## API
 
 Native `<button>` props pass through.
+
+## Button Group
+
+Joins buttons into one control, squaring off the inner corners. Use it for actions on the same object - a split button, a toolbar cluster, an input with an attached action.
+
+Porting from driver-ds. Examples coming.
+
+## Calendar
+
+A date grid built on react-day-picker. On its own it is a display surface; combine it with a Popover and a Button to get a date picker.
+
+Porting from driver-ds. Examples coming.
+
+## Card
+
+A bordered surface that groups related content. Every part is optional - a card can be a header alone, or just content.
+
+Porting from driver-ds. Examples coming.
+
+## Carousel
+
+A horizontal or vertical slider built on Embla. Embla's own options go through `opts` - loop, alignment and drag-free scrolling are its settings, not ours.
+
+Porting from driver-ds. Examples coming.
+
+## Chart
+
+A thin themed layer over Recharts. The config maps each series to a label and a token, and the container turns those into `--color-*` variables - so charts recolour with the theme instead of hard-coding hex values.
+
+Porting from driver-ds. Examples coming.
+
+## Checkbox
+
+An independent on/off choice. Use a group of checkboxes when any number of options may be picked, and a Radio Group when exactly one must be.
+
+Porting from driver-ds. Examples coming.
+
+## Collapsible
+
+One section that opens and closes. It is the unstyled half of Accordion - reach for it when you need the behaviour but your own chrome.
+
+Porting from driver-ds. Examples coming.
+
+## Combobox
+
+A Select you can type into. Filtering is handled for you when you pass `items` to the root - reach for it once a list is long enough that scanning beats scrolling.
+
+Porting from driver-ds. Examples coming.
+
+## Command
+
+A filterable command list built on cmdk. Inline it as a picker, or wrap it in `CommandDialog` to get the \u2318K palette - the pattern this explorer's own search uses.
+
+Porting from driver-ds. Examples coming.
+
+## Context Menu
+
+The right-click menu. It is a shortcut, never the only route to an action - every item here must also be reachable from a visible control.
+
+Porting from driver-ds. Examples coming.
+
+## Data Table
+
+The Table parts driven by TanStack Table v9: sorting, row selection, a filter, column visibility and paging. `useDataTable` builds the instance and `DataTable` renders it; the toolbar, filter, column menu and pagination are separate parts you place yourself.\\n\\nNeeds the optional peer `@tanstack/react-table`, so it is imported by subpath, not from the barrel. For a static table, or one you sort yourself, use Table and TableSortHead directly.\\n\\nColumns come from `createDataTableColumns<Row>()`. `meta: { numeric: true }` right-aligns a column, and `selectColumn()` adds the checkboxes. Click a header to sort; shift-click adds a second sort, and shift-click on a checkbox selects the range since the last one.
+
+Porting from driver-ds. Examples coming.
+
+## Dialog
+
+A modal window for a focused task. It traps focus and blocks the page, so reserve it for work that genuinely cannot continue underneath - and always give it a title, even a visually hidden one.
+
+Porting from driver-ds. Examples coming.
+
+## Diff View
+
+Two versions of a file, side by side or unified: syntax highlighting, changes down to the word, moved blocks linked to where they went, folded context, and a ruler of every change. `J`/`K` step between changes.\\n\\n`DiffView` takes the two texts and owns the diff; `DiffViewHeader` and `DiffViewContent` are what it shows, and the header is built from parts - `DiffViewTitle`, `DiffViewStat`, `DiffViewNavigation`, the toggles, or `DiffViewControls` for all of them. `useDiffView` reads the same state for controls of your own.\\n\\nPass `onNewTextChange` to let a reader revert a change or edit it in place; the view keeps no history, so undo is the caller's. For review, `changeActions` renders above each change and `applyChange` returns both texts with the change accepted or rejected.\\n\\nHighlighting needs the optional peer `shiki`, so it is imported by subpath, not from the barrel.
+
+Porting from driver-ds. Examples coming.
+
+## Direction
+
+
+
+Porting from driver-ds. Examples coming.
+
+## Drawer
+
+A touch-first bottom sheet built on Vaul: it follows the drag, snaps and dismisses by flick. On desktop a Dialog or Sheet usually fits better - a common pattern is Drawer below `md`, Dialog above.
+
+Porting from driver-ds. Examples coming.
+
+## Dropdown Menu
+
+A menu of commands opened by a button. Items are actions, not navigation - for links that move between pages, Navigation Menu is the semantically correct choice.
+
+Porting from driver-ds. Examples coming.
+
+## Empty
+
+The state a list shows before it has anything in it. A good empty state names what is missing and offers the one action that fixes it.
+
+Porting from driver-ds. Examples coming.
+
+## Field
+
+The layout primitive that binds a label, control, description and error into one accessible unit. This replaced the old Form component - Field is library-agnostic, so it composes with React Hook Form, TanStack Form or plain HTML validation.
+
+Porting from driver-ds. Examples coming.
+
+## Hover Card
+
+A preview that opens on hover - profile cards, link previews. It is sighted-pointer only, so everything inside must also be reachable another way.
+
+Porting from driver-ds. Examples coming.
+
+## Info tip
+
+The explanation behind a label, meant to be read. Hover or focus peeks after a short rest and stays while the pointer is on the icon or the bubble; click or tap pins it until a second click, Escape or a click outside. Unlike a tooltip it works on touch, so it can carry what a user needs. `row` hangs the bubble across the nearest positioned ancestor; `inline` floats it beside an icon in prose.
+
+Porting from driver-ds. Examples coming.
+
+## Input
+
+A single-line text field. Pair it with `Label` and `Field` rather than relying on a placeholder to name the input.
+
+Porting from driver-ds. Examples coming.
+
+## Input Group
+
+Attaches icons, text and buttons to an input so they read as one control. Addons can sit on any of the four edges via `align`.
+
+Porting from driver-ds. Examples coming.
+
+## Input OTP
+
+A one-time-code field with per-character slots. It behaves as a single input underneath, so paste, autofill and the mobile SMS suggestion all work.
+
+Porting from driver-ds. Examples coming.
+
+## Item
+
+A row: media on the left, a title and description in the middle, actions on the right. It is the shape behind most lists, settings panels and search results, so building those is composition rather than new CSS.
+
+Porting from driver-ds. Examples coming.
+
+## Kbd
+
+Renders a keyboard key. Group several with `KbdGroup` to show a chord - the group handles the spacing so the keys read as one shortcut.
+
+Porting from driver-ds. Examples coming.
+
+## Label
+
+Names a control. Always wire `htmlFor` to the control's `id` (or nest the control inside) so clicking the text focuses the field and screen readers announce it.
+
+Porting from driver-ds. Examples coming.
+
+## Marker
+
+A quiet annotation between blocks of content - a date divider in a feed, a system note in a thread, a 'new since here' line.
+
+Porting from driver-ds. Examples coming.
+
+## Menubar
+
+The desktop-application menu bar: a persistent row of menus where moving sideways with the keyboard walks between them. Use it for editor-like apps, not for websites.
+
+Porting from driver-ds. Examples coming.
+
+## Message
+
+
+
+Porting from driver-ds. Examples coming.
+
+## Message Scroller
+
+The scroll container a chat log needs: it sticks to the newest message while you are at the bottom, stops following the moment you scroll up, and offers a jump-to-latest button. Scroll up and then send a message to see it leave you alone.
+
+Porting from driver-ds. Examples coming.
+
+## Native Select
+
+The platform `<select>`, styled to match the system. It gets the OS picker on mobile and works without JavaScript - prefer it for long, plain lists.
+
+Porting from driver-ds. Examples coming.
+
+## Navigation Menu
+
+A site-level menu bar whose items open panels of links. Everything inside is a link to somewhere else - for a menu of commands, use Dropdown Menu.
+
+Porting from driver-ds. Examples coming.
+
+## Pagination
+
+Page-by-page navigation through a long list. These are real links, so give each page a URL - that is what makes a result shareable and the back button work.
+
+Porting from driver-ds. Examples coming.
+
+## Popover
+
+A small non-modal panel anchored to its trigger. It takes focus but leaves the page usable, which makes it right for quick edits and filters - and wrong for anything that must be acknowledged.
+
+Porting from driver-ds. Examples coming.
+
+## Progress
+
+Shows how far along a known-length task is. If you cannot say how far along it is, a Spinner is the honest choice.
+
+Porting from driver-ds. Examples coming.
+
+## Questionnaire
+
+A one-question-at-a-time form: the root owns the items, the validation and the navigation, so each step is just markup. Keyboard shortcuts let you answer a choice question without reaching for the mouse.
+
+Porting from driver-ds. Examples coming.
+
+## Radio Group
+
+Exactly one choice from a small, visible set. Beyond about six options a Select keeps the form shorter.
+
+Porting from driver-ds. Examples coming.
+
+## Resizable
+
+Draggable split panes. Sizes are percentages, the handles are keyboard operable with the arrow keys, and layouts can be persisted with `autoSaveId`.
+
+Porting from driver-ds. Examples coming.
+
+## Scroll Area
+
+A scroll container with a consistent, styled scrollbar across platforms. Native scrolling is kept underneath, so momentum, keyboard and trackpad behaviour are unchanged.
+
+Porting from driver-ds. Examples coming.
+
+## Select
+
+A styled dropdown for choosing one option from a longer list. It renders a custom popup, so it can show groups, icons and descriptions - at the cost of the native mobile picker. When you want that picker, use Native Select.
+
+Porting from driver-ds. Examples coming.
+
+## Separator
+
+A dividing line. Leave it decorative (the default) unless it genuinely separates two groups of content, in which case pass `decorative={false}` so assistive tech announces the boundary.
+
+Porting from driver-ds. Examples coming.
+
+## Setting row
+
+One setting, drawn the one way every setting is: label, an info icon holding its definition, the control, and a one-line summary of what it does now - replaced by the refusal when a save is refused. `beside` is for a switch, `below` for a field. Children are dependents, indented under it. There is no Save button: a switch saves at once, `SettingText` on blur or Enter.
+
+Porting from driver-ds. Examples coming.
+
+## Sheet
+
+A panel that slides in from an edge. It is a Dialog with a different shape - use it when the task needs more room than a dialog but should still keep the page behind it visible.
+
+Porting from driver-ds. Examples coming.
+
+## Side panel
+
+
+
+Porting from driver-ds. Examples coming.
+
+## Sidebar
+
+A complete application shell: a collapsible sidebar, a rail, a trigger and an inset for the page. It remembers its open state in a cookie and turns into a Sheet below the mobile breakpoint - narrow the canvas with the viewport control to see that happen.
+
+Porting from driver-ds. Examples coming.
+
+## Skeleton
+
+A grey placeholder in the shape of the content that is loading. It earns its keep when the skeleton matches the final layout - otherwise the page still jumps and you have only delayed the jolt.
+
+Porting from driver-ds. Examples coming.
+
+## Slider
+
+Picks a value from a continuous range where the exact number matters less than the relative position. Pass an array of two values to get a range with two thumbs.
+
+Porting from driver-ds. Examples coming.
+
+## Toast
+
+Transient confirmation of something that already happened, via Sonner. Mount one `<Toaster />` near the root of the app - the explorer's canvas already does - then call `toast()` from anywhere. Anything the user must act on belongs in an Alert or Dialog instead.
+
+Porting from driver-ds. Examples coming.
+
+## Sparkline
+
+A trend in a line of text: one bar per value, oldest first, scaled from zero so a fall reads as a fall. Pass `max` when the scale is fixed - a rate out of 1 - and leave it to the largest value for counts. A zero is a hairline on the baseline. `tone` colours the newest bar from the status family, for a trend whose latest value is an outcome. Give it a `label` to be read out; without one it is decoration beside a number that says the same.
+
+Porting from driver-ds. Examples coming.
+
+## Spinner
+
+An indeterminate loading indicator. It inherits `currentColor` and sizes with the `size-*` utilities, so it adapts to whatever it sits inside. Give it a `tone` from the status family when it stands for an outcome still in progress - a running check among passed and failed ones.
+
+Porting from driver-ds. Examples coming.
+
+## Switch
+
+Toggles a setting that takes effect immediately. If the change only applies after a Save button, use a Checkbox instead.
+
+Porting from driver-ds. Examples coming.
+
+## Table
+
+
+
+Porting from driver-ds. Examples coming.
+
+## Tabs
+
+Switches between panels that are peers of one another. All the content stays on the same page - if a tab changes the URL to a different page, you want links.
+
+Porting from driver-ds. Examples coming.
+
+## Textarea
+
+Multi-line free text. Size it to the answer you expect - a three-row box invites a sentence, a ten-row box invites a paragraph.
+
+Porting from driver-ds. Examples coming.
+
+## Toggle
+
+A button that stays pressed. Use it for a state that is visible in the result - bold text, a pinned panel - not for a setting the user cannot see the effect of.
+
+Porting from driver-ds. Examples coming.
+
+## Toggle Group
+
+
+
+Porting from driver-ds. Examples coming.
+
+## Tooltip
+
+A short label for a control that cannot show one - an icon button, a truncated name. Tooltips do not appear on touch, so never put information there that is needed to use the control. Wrap your app in `TooltipProvider` once.
+
+Porting from driver-ds. Examples coming.
+
+## Workbench
+
+An editor shell's two sides, as in VS Code: on each, an icon-only activity bar and a resizable panel showing the view it has selected. Click the selected icon to collapse its panel, or drag the panel under its minimum. Icons drag within a rail to reorder and onto the other rail to change sides; right-click one for the same moves from the keyboard. Views are data - an id, a label, an icon and the panel's content - and `WorkbenchProvider` owns which side each is on and whether it is open, either of which a page can control and save. \u2318B and \u2325\u2318B toggle the sides in the playground, except while typing.
+
+Porting from driver-ds. Examples coming.
 
 ## Tokens
 
