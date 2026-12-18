@@ -1,8 +1,58 @@
 ---
 title: "Message Scroller"
-description: "The scroll container a chat log needs: it sticks to the newest message while you are at the bottom, stops following the moment you scroll up, and offers a jump-to-latest button. Scroll up and then send a message to see it leave you alone."
+description: "The scroll container a chat log needs. It follows the newest message while you're at the bottom, stops the moment you scroll up, and offers a button back to the latest."
 ---
 
 <Install item="message-scroller" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Scroll up, then send a message: the scroller leaves you where you are and shows the button to jump back down. At the bottom, it follows.
+
+```tsx example
+<MessageScrollerDemo />
+```
+
+With `autoScroll` off, it never follows on its own, even at the bottom.
+
+```tsx example
+<MessageScrollerDemo autoScroll={false} />
+```
+
+The thread is one `MessageScrollerItem` per message, inside the provider, root, viewport and content:
+
+```tsx
+<MessageScrollerProvider defaultScrollPosition="end">
+  <MessageScroller variant="outline">
+    <MessageScrollerViewport>
+      <MessageScrollerContent>
+        {messages.map((message, index) => (
+          <MessageScrollerItem key={message.id} messageId={message.id} scrollAnchor={index === messages.length - 1}>
+            <Message>…</Message>
+          </MessageScrollerItem>
+        ))}
+      </MessageScrollerContent>
+    </MessageScrollerViewport>
+    <MessageScrollerButton />
+  </MessageScroller>
+</MessageScrollerProvider>
+```
+
+## Accessibility
+
+- The jump button is a real button, labelled "Scroll to end" or "Scroll to start". It leaves the tab order while there's nowhere to jump.
+- The viewport is a scroll container, so it can be scrolled from the keyboard once focused.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'variant', options: ['default', 'outline'], default: 'default', description: 'On MessageScroller. Outline draws its own 1px frame; default fills a surface that already has one.' },
+    { name: 'autoScroll', options: ['boolean'], default: 'true', description: 'On the provider. Follow new messages while at the bottom.' },
+    { name: 'defaultScrollPosition', options: ['start', 'end'], description: 'On the provider. Where the thread opens.' },
+    { name: 'scrollAnchor', options: ['boolean'], default: 'false', description: 'On an item. Keep this item in place as content above it changes.' },
+    { name: 'direction', options: ['start', 'end'], default: 'end', description: 'On MessageScrollerButton. Which way it jumps.' },
+  ]}
+/>
+
+`MessageScrollerButton` also takes Button's `variant` (default `outline`) and `size` (default `icon-sm`). The hooks `useMessageScroller`, `useMessageScrollerScrollable` and `useMessageScrollerVisibility` are re-exported from `@shadcn/react/message-scroller`, and every part passes its primitive's props through.

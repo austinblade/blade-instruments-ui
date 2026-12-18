@@ -324,7 +324,7 @@
       "name": "attachment",
       "type": "registry:ui",
       "title": "Attachment",
-      "description": "A file chip with an upload lifecycle. `state` drives the whole appearance - `uploading` and `processing` shimmer the title, `error` turns the card destructive - so you track the state and the component handles the rest.",
+      "description": "A file chip with an upload lifecycle. Set its state and it shows the rest: in-flight titles pulse, and a failed upload turns vermilion.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/attachment",
       "dependencies": [
         "class-variance-authority@0.7.1",
@@ -405,7 +405,7 @@
       "name": "bubble",
       "type": "registry:ui",
       "title": "Bubble",
-      "description": "The speech bubble inside a Message. On its own it is just a styled block - the alignment comes from the Message around it, or from its own `align` prop when used standalone.",
+      "description": "The speech bubble inside a Message. It takes its alignment from the Message around it, or from its own align prop.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/bubble",
       "dependencies": [
         "class-variance-authority@0.7.1",
@@ -650,7 +650,7 @@
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data Table",
-      "description": "The Table parts driven by TanStack Table v9: sorting, row selection, a filter, column visibility and paging. `useDataTable` builds the instance and `DataTable` renders it; the toolbar, filter, column menu and pagination are separate parts you place yourself.\\n\\nNeeds the optional peer `@tanstack/react-table`, so it is imported by subpath, not from the barrel. For a static table, or one you sort yourself, use Table and TableSortHead directly.\\n\\nColumns come from `createDataTableColumns<Row>()`. `meta: { numeric: true }` right-aligns a column, and `selectColumn()` adds the checkboxes. Click a header to sort; shift-click adds a second sort, and shift-click on a checkbox selects the range since the last one.",
+      "description": "The Table parts driven by TanStack Table: sorting, row selection, a filter, column visibility and paging. useDataTable builds the table, DataTable renders it, and you place the toolbar and pagination yourself.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/data-table",
       "dependencies": [
         "@tanstack/react-table@9.2.8",
@@ -1031,7 +1031,7 @@
       "name": "message",
       "type": "registry:ui",
       "title": "Message",
-      "description": "",
+      "description": "The row around a chat message: avatar, header, content and footer. Aligning it to the end flips the whole row, bubbles included.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/message",
       "dependencies": [],
       "registryDependencies": [
@@ -1048,7 +1048,7 @@
       "name": "message-scroller",
       "type": "registry:ui",
       "title": "Message Scroller",
-      "description": "The scroll container a chat log needs: it sticks to the newest message while you are at the bottom, stops following the moment you scroll up, and offers a jump-to-latest button. Scroll up and then send a message to see it leave you alone.",
+      "description": "The scroll container a chat log needs. It follows the newest message while you're at the bottom, stops the moment you scroll up, and offers a button back to the latest.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/message-scroller",
       "dependencies": [
         "@shadcn/react@0.3.1",
@@ -1168,7 +1168,7 @@
       "name": "questionnaire",
       "type": "registry:ui",
       "title": "Questionnaire",
-      "description": "A one-question-at-a-time form: the root owns the items, the validation and the navigation, so each step is just markup. Keyboard shortcuts let you answer a choice question without reaching for the mouse.",
+      "description": "A form that asks one question at a time. The root owns the items, the validation and the navigation, so each step is just markup, and choices can be answered from the keyboard.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/questionnaire",
       "dependencies": [
         "@shadcn/react@0.3.1",

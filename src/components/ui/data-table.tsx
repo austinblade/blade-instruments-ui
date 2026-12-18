@@ -39,6 +39,9 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/in
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableSortHead } from '@/components/ui/table'
 
+// The Table parts driven by TanStack Table: sorting, row selection, a filter,
+// column visibility and paging. Docs: ui.bladeinstruments.com/components/data-table
+
 // One feature set for every data table, so the column helper and the table
 // agree on types without each caller registering features. Sort and filter
 // functions are imported one by one: spreading `sortFns` would bundle all of
@@ -67,7 +70,6 @@ type DataTableColumn<TData extends RowData> = ColumnDef<
   DataTableFeatures,
   TData,
   // Columns of different value types share one array.
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   any
 >
 type DataTableInstance<TData extends RowData> = ReactTable<DataTableFeatures, TData>
@@ -101,7 +103,9 @@ function useDataTable<TData extends RowData>({ pageSize, initialState, ...option
     isRowRangeSelectionEvent: (event) => (event as React.MouseEvent).shiftKey === true,
     initialState: {
       ...initialState,
-      pagination: { pageIndex: 0, pageSize: pageSize ?? 10 },
+      // Not paging is one page holding every row, so the pagination reads
+      // "Page 1 of 1" and its buttons stay off.
+      pagination: { pageIndex: 0, pageSize: pageSize ?? Number.MAX_SAFE_INTEGER },
     },
     ...options,
   })
@@ -181,8 +185,7 @@ function DataTable<TData extends RowData>({
       // A scroller has to be reachable by keyboard to be scrollable by it.
       {...(layout === 'contained' ? { role: 'region', tabIndex: 0, 'aria-label': 'Table' } : {})}
       className={cn(
-        layout === 'contained' &&
-          'overflow-auto rounded-lg border outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
+        layout === 'contained' && 'overflow-auto border outline-offset-2 focus-visible:outline focus-visible:outline-ring',
         className,
       )}
       {...props}
@@ -262,7 +265,7 @@ function DataTableFilter<TData extends RowData>({
   placeholder?: string
 }) {
   return (
-    <InputGroup data-slot="data-table-filter" className={cn('w-full max-w-xs', className)} {...props}>
+    <InputGroup data-slot="data-table-filter" className={cn('w-full sm:w-72', className)} {...props}>
       <InputGroupAddon>
         <SearchIcon />
       </InputGroupAddon>
@@ -325,7 +328,9 @@ function DataTablePagination<TData extends RowData>({
 }: React.ComponentProps<'div'> & {
   table: DataTableInstance<TData>
 }) {
-  const selected = table.getSelectedRowModel().rows.length
+  // Both counts are of the rows the filter leaves, so the selection never
+  // reads as more than the total.
+  const selected = table.getFilteredSelectedRowModel().rows.length
   const total = table.getFilteredRowModel().rows.length
   const { pageIndex } = table.state.pagination
   const pages = Math.max(table.getPageCount(), 1)
@@ -333,7 +338,7 @@ function DataTablePagination<TData extends RowData>({
   return (
     <div
       data-slot="data-table-pagination"
-      className={cn('flex items-center justify-between gap-4 text-sm text-muted-foreground', className)}
+      className={cn('flex flex-wrap items-center justify-between gap-4 text-small text-muted-foreground', className)}
       {...props}
     >
       <span aria-live="polite">

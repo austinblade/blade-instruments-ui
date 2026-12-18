@@ -1,8 +1,63 @@
 ---
 title: "Questionnaire"
-description: "A one-question-at-a-time form: the root owns the items, the validation and the navigation, so each step is just markup. Keyboard shortcuts let you answer a choice question without reaching for the mouse."
+description: "A form that asks one question at a time. The root owns the items, the validation and the navigation, so each step is just markup, and choices can be answered from the keyboard."
 ---
 
 <Install item="questionnaire" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Three questions: one required choice, one that takes several answers, and a text field. Press a letter to answer a choice. The first can't be skipped.
+
+```tsx example
+<QuestionnaireDemo />
+```
+
+Choices can answer to numbers instead of letters.
+
+```tsx example
+<QuestionnaireDemo shortcuts="numbers" />
+```
+
+Each step is a `QuestionnaireItem`. The root's `items` lists them in order, with their choices, so it can validate and move between them:
+
+```tsx
+<Questionnaire items={[{ name: 'role', required: true, choices: [{ value: 'design' }, { value: 'other' }] }]}>
+  <QuestionnaireProgress />
+  <QuestionnaireItem name="role" required>
+    <QuestionnaireTitle>What do you work on?</QuestionnaireTitle>
+    <QuestionnaireChoices>
+      <QuestionnaireChoice value="design">Design</QuestionnaireChoice>
+      <QuestionnaireChoice value="other">Something else</QuestionnaireChoice>
+    </QuestionnaireChoices>
+    <QuestionnaireError>Choose one to continue.</QuestionnaireError>
+  </QuestionnaireItem>
+  <QuestionnaireActions>
+    <QuestionnairePrevious />
+    <QuestionnaireSkip />
+    <QuestionnaireNext />
+    <QuestionnaireSubmit />
+  </QuestionnaireActions>
+</Questionnaire>
+```
+
+## Accessibility
+
+- Each item is a `fieldset` and its title is the `legend`, so the question is read out with its choices.
+- A choice is a real radio or checkbox underneath, so arrow keys, Space and screen readers work as they would on any form.
+- A text field inside an item still needs its own label. The legend names the group, not the field.
+- Every choice is at least 44px tall.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'items', options: ['{ name, required?, disabled?, choices? }[]'], description: 'On the root. The steps, in order.' },
+    { name: 'shortcuts', options: ['letters', 'numbers'], description: 'On the root. Which keys answer a choice. Off when left out.' },
+    { name: 'item / defaultItem', options: ['string'], description: 'On the root. The step showing, controlled or not, with onItemChange.' },
+    { name: 'required', options: ['boolean'], default: 'false', description: "On an item. It can't be skipped, and Next shows its error until it's answered." },
+    { name: 'multiple', options: ['boolean'], default: 'false', description: 'On an item. Checkboxes instead of radios.' },
+  ]}
+/>
+
+The root is a `form` and passes its props through, `onSubmit` included. `QuestionnairePrevious`, `Skip`, `Next` and `Submit` take Button's `variant` and `size`. Every other part passes its primitive's props through.

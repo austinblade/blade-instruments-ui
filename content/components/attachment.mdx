@@ -1,8 +1,161 @@
 ---
 title: "Attachment"
-description: "A file chip with an upload lifecycle. `state` drives the whole appearance - `uploading` and `processing` shimmer the title, `error` turns the card destructive - so you track the state and the component handles the rest."
+description: "A file chip with an upload lifecycle. Set its state and it shows the rest: in-flight titles pulse, and a failed upload turns vermilion."
 ---
 
 <Install item="attachment" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A file, with its size and type and a way to remove it.
+
+```tsx example
+<Attachment>
+  <AttachmentMedia>
+    <FileTextIcon />
+  </AttachmentMedia>
+  <AttachmentContent>
+    <AttachmentTitle>quarterly-report.pdf</AttachmentTitle>
+    <AttachmentDescription>2.4 MB, PDF</AttachmentDescription>
+  </AttachmentContent>
+  <AttachmentActions>
+    <AttachmentAction aria-label="Remove quarterly-report.pdf"><XIcon /></AttachmentAction>
+  </AttachmentActions>
+</Attachment>
+```
+
+`state` drives the look. `idle` is dashed, waiting to upload. `uploading` and `processing` pulse the title. `error` turns the frame and the text vermilion.
+
+```tsx example
+<div className="grid w-full max-w-dialog gap-2">
+  <Attachment state="idle" className="w-full">
+    <AttachmentMedia>
+      <FileTextIcon />
+    </AttachmentMedia>
+    <AttachmentContent>
+      <AttachmentTitle>notes.md</AttachmentTitle>
+      <AttachmentDescription>Ready to upload</AttachmentDescription>
+    </AttachmentContent>
+  </Attachment>
+  <Attachment state="uploading" className="w-full">
+    <AttachmentMedia>
+      <Spinner />
+    </AttachmentMedia>
+    <AttachmentContent>
+      <AttachmentTitle>notes.md</AttachmentTitle>
+      <AttachmentDescription>Uploading</AttachmentDescription>
+    </AttachmentContent>
+  </Attachment>
+  <Attachment state="processing" className="w-full">
+    <AttachmentMedia>
+      <Spinner />
+    </AttachmentMedia>
+    <AttachmentContent>
+      <AttachmentTitle>notes.md</AttachmentTitle>
+      <AttachmentDescription>Processing</AttachmentDescription>
+    </AttachmentContent>
+  </Attachment>
+  <Attachment state="error" className="w-full">
+    <AttachmentMedia>
+      <FileTextIcon />
+    </AttachmentMedia>
+    <AttachmentContent>
+      <AttachmentTitle>notes.md</AttachmentTitle>
+      <AttachmentDescription>Upload failed</AttachmentDescription>
+    </AttachmentContent>
+  </Attachment>
+  <Attachment className="w-full">
+    <AttachmentMedia>
+      <FileTextIcon />
+    </AttachmentMedia>
+    <AttachmentContent>
+      <AttachmentTitle>notes.md</AttachmentTitle>
+      <AttachmentDescription>12 KB, Markdown</AttachmentDescription>
+    </AttachmentContent>
+  </Attachment>
+</div>
+```
+
+Three sizes, for a message, a composer and a dense list.
+
+```tsx example
+<div className="flex flex-col items-start gap-2">
+  <Attachment>
+    <AttachmentMedia>
+      <FileTextIcon />
+    </AttachmentMedia>
+    <AttachmentContent>
+      <AttachmentTitle>Default</AttachmentTitle>
+    </AttachmentContent>
+  </Attachment>
+  <Attachment size="sm">
+    <AttachmentMedia>
+      <FileTextIcon />
+    </AttachmentMedia>
+    <AttachmentContent>
+      <AttachmentTitle>Small</AttachmentTitle>
+    </AttachmentContent>
+  </Attachment>
+  <Attachment size="xs">
+    <AttachmentMedia>
+      <FileTextIcon />
+    </AttachmentMedia>
+    <AttachmentContent>
+      <AttachmentTitle>Extra small</AttachmentTitle>
+    </AttachmentContent>
+  </Attachment>
+</div>
+```
+
+Vertical attachments show an image. `AttachmentGroup` scrolls them sideways and snaps to each, the shape a composer needs.
+
+```tsx example
+<AttachmentGroup className="w-full">
+  {['cat', 'frog', 'owl', 'rabbit', 'cat'].map((name, index) => (
+    <Attachment key={index} orientation="vertical">
+      <AttachmentMedia variant="image" className="bg-paper-well">
+        <img src={`/cast/${name}.svg`} alt={name} className="pixelated" />
+      </AttachmentMedia>
+      <AttachmentActions>
+        <AttachmentAction variant="outline" className="bg-background" aria-label={`Remove ${name}`}><XIcon /></AttachmentAction>
+      </AttachmentActions>
+    </Attachment>
+  ))}
+</AttachmentGroup>
+```
+
+To make the whole chip open the file, put an `AttachmentTrigger` inside it. It covers the chip, and the actions stay above it.
+
+```tsx example
+<Attachment>
+  <AttachmentTrigger aria-label="Open brief.pdf" />
+  <AttachmentMedia>
+    <FileTextIcon />
+  </AttachmentMedia>
+  <AttachmentContent>
+    <AttachmentTitle>brief.pdf</AttachmentTitle>
+    <AttachmentDescription>180 KB, PDF</AttachmentDescription>
+  </AttachmentContent>
+  <AttachmentActions>
+    <AttachmentAction aria-label="Remove brief.pdf"><XIcon /></AttachmentAction>
+  </AttachmentActions>
+</Attachment>
+```
+
+## Accessibility
+
+- The state is shown, not announced. Say it in `AttachmentDescription` too, as the examples do, and announce a failure where the upload is started.
+- Name the file in each action's `aria-label` ("Remove notes.md"), so a list of them isn't a list of "Remove".
+- `AttachmentTrigger` is a button with no text of its own, so it needs an `aria-label`. Its focus ring frames the whole chip.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'state', options: ['idle', 'uploading', 'processing', 'error', 'done'], default: 'done', description: 'Where the upload is. Drives the frame, the title and the media.' },
+    { name: 'size', options: ['default', 'sm', 'xs'], default: 'default', description: 'Padding and media size.' },
+    { name: 'orientation', options: ['horizontal', 'vertical'], default: 'horizontal', description: 'Vertical stacks the media over the content, for images.' },
+  ]}
+/>
+
+`AttachmentMedia` takes `variant` (`icon` or `image`; default `icon`). `AttachmentAction` is a Button, ghost and `icon-sm` by default. `AttachmentTrigger` takes `asChild`. Every part passes its element's native props through.

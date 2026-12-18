@@ -16,14 +16,6 @@ export default defineConfig([
   // Each group's files leave this list as they're ported; when it's empty,
   // delete this block. Nothing here ships until then.
   globalIgnores([
-    // conversation
-    'src/components/ui/data-table.tsx',
-    'src/components/ui/attachment.tsx',
-    'src/components/ui/bubble.tsx',
-    'src/components/ui/message.tsx',
-    'src/components/ui/message-scroller.tsx',
-    'src/components/ui/questionnaire.tsx',
-
     // shell
     'src/components/ui/sidebar.tsx',
     'src/components/ui/activity-bar.tsx',

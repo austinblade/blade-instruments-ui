@@ -1,8 +1,85 @@
 ---
 title: "Data Table"
-description: "The Table parts driven by TanStack Table v9: sorting, row selection, a filter, column visibility and paging. `useDataTable` builds the instance and `DataTable` renders it; the toolbar, filter, column menu and pagination are separate parts you place yourself.\\n\\nNeeds the optional peer `@tanstack/react-table`, so it is imported by subpath, not from the barrel. For a static table, or one you sort yourself, use Table and TableSortHead directly.\\n\\nColumns come from `createDataTableColumns<Row>()`. `meta: { numeric: true }` right-aligns a column, and `selectColumn()` adds the checkboxes. Click a header to sort; shift-click adds a second sort, and shift-click on a checkbox selects the range since the last one."
+description: "The Table parts driven by TanStack Table: sorting, row selection, a filter, column visibility and paging. useDataTable builds the table, DataTable renders it, and you place the toolbar and pagination yourself."
 ---
 
 <Install item="data-table" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Click a header to sort; shift-click adds a second sort. Shift-click a checkbox to select every row since the last one. The filter searches every column, and the column menu hides the ones you don't need.
+
+```tsx example
+<DataTableTasksDemo />
+```
+
+Each example is a component, because the table comes from a hook:
+
+```tsx
+const column = createDataTableColumns<Task>()
+
+const columns = [
+  selectColumn<Task>(),
+  column.accessor('title', { header: 'Title', sortFn: 'text' }),
+  column.accessor('points', { header: 'Points', sortFn: 'basic', meta: { numeric: true } }),
+]
+
+function Tasks() {
+  const table = useDataTable({ data: tasks, columns })
+  return (
+    <>
+      <DataTableToolbar>
+        <DataTableFilter table={table} placeholder="Filter tasks" />
+        <DataTableColumns table={table} />
+      </DataTableToolbar>
+      <DataTable table={table} />
+      <DataTablePagination table={table} />
+    </>
+  )
+}
+```
+
+`pageSize` turns paging on. Without it every row renders.
+
+```tsx example
+<DataTablePagedDemo />
+```
+
+`layout="contained"` scrolls both ways inside a box whose height you set. The box is a labelled region you can scroll from the keyboard.
+
+```tsx example
+<DataTableContainedDemo />
+```
+
+When nothing survives the filter, the body says so. `empty` sets what it says.
+
+```tsx example
+<DataTableEmptyDemo />
+```
+
+`loading` swaps the body for skeleton rows.
+
+```tsx example
+<DataTableLoadingDemo />
+```
+
+## Accessibility
+
+- A sortable header is a button inside the `th`, and the column carries `aria-sort`.
+- The select column's checkboxes are labelled "Select all rows" and "Select row".
+- The row count in the pagination is a polite live region, so selecting and filtering are announced.
+- A contained table is a focusable region. Give it an `aria-label` that names the data; it defaults to "Table".
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'table', options: ['DataTableInstance'], description: 'The instance from useDataTable. Every part takes it.' },
+    { name: 'layout', options: ['page', 'contained'], default: 'page', description: 'Page keeps the header stuck as the page scrolls. Contained scrolls inside its own box.' },
+    { name: 'loading', options: ['boolean'], default: 'false', description: 'Show skeleton rows in place of the body.' },
+    { name: 'empty', options: ['ReactNode'], default: 'No results.', description: 'What the body says when no row is left.' },
+    { name: 'pageSize', options: ['number'], description: 'On useDataTable. Rows per page; leave it out and every row renders.' },
+  ]}
+/>
+
+`useDataTable` takes TanStack's table options too: pass `state` and the matching `on*Change` to own a slice, and the `manual*` flags when the server sorts, filters or pages. A column's `meta` takes `numeric` (right-aligns and lines up digits) and `label` (its name in the column menu). `DataTable` and `DataTablePagination` pass `div` props through, and `DataTableColumns` passes Button's.

@@ -1,8 +1,104 @@
 ---
 title: "Bubble"
-description: "The speech bubble inside a Message. On its own it is just a styled block - the alignment comes from the Message around it, or from its own `align` prop when used standalone."
+description: "The speech bubble inside a Message. It takes its alignment from the Message around it, or from its own align prop."
 ---
 
 <Install item="bubble" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Filled ink is your own message. The others step down from there: `muted` for someone else's, `outline` and `ghost` for the system or an agent, `tinted` to mark one out, `destructive` for a message that failed.
+
+```tsx example
+<BubbleGroup className="w-full max-w-dialog">
+  <Bubble>
+    <BubbleContent>
+      Default
+    </BubbleContent>
+  </Bubble>
+  <Bubble variant="secondary">
+    <BubbleContent>
+      Secondary
+    </BubbleContent>
+  </Bubble>
+  <Bubble variant="muted">
+    <BubbleContent>
+      Muted
+    </BubbleContent>
+  </Bubble>
+  <Bubble variant="tinted">
+    <BubbleContent>
+      Tinted
+    </BubbleContent>
+  </Bubble>
+  <Bubble variant="outline">
+    <BubbleContent>
+      Outline
+    </BubbleContent>
+  </Bubble>
+  <Bubble variant="ghost">
+    <BubbleContent>
+      Ghost
+    </BubbleContent>
+  </Bubble>
+  <Bubble variant="destructive">
+    <BubbleContent>
+      Couldn't send. Try again.
+    </BubbleContent>
+  </Bubble>
+</BubbleGroup>
+```
+
+Reactions hang over the bubble's edge, so leave room under the last one.
+
+```tsx example
+<div className="w-full max-w-dialog pb-4">
+  <BubbleGroup className="gap-6">
+    <Bubble variant="muted">
+      <BubbleContent>
+        The dark theme reads much better now.
+      </BubbleContent>
+      <BubbleReactions align="start">
+        🎉 3
+      </BubbleReactions>
+    </Bubble>
+    <Bubble align="end">
+      <BubbleContent>
+        Thanks. It was mostly the ring colour.
+      </BubbleContent>
+      <BubbleReactions>
+        ❤️ 1
+      </BubbleReactions>
+    </Bubble>
+  </BubbleGroup>
+</div>
+```
+
+A bubble you can act on renders as a button or a link with `asChild`. It gets a hover and the focus ring.
+
+```tsx example
+<Bubble variant="outline">
+  <BubbleContent asChild>
+    <button type="button">
+      {'Show the three earlier replies'}
+    </button>
+  </BubbleContent>
+</Bubble>
+```
+
+## Accessibility
+
+- Colour alone doesn't say who sent a message. Pair the variant with a `MessageHeader` or an avatar.
+- An emoji reaction is read out by its name. Give it an `aria-label` that counts, like "3 people reacted with party popper".
+- A bubble you act on is a real `button` or `a`, through `asChild`, so it's in the tab order and works from the keyboard.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'variant', options: ['default', 'secondary', 'muted', 'tinted', 'outline', 'ghost', 'destructive'], default: 'default', description: 'The fill. Default is ink, for your own messages.' },
+    { name: 'align', options: ['start', 'end'], default: 'start', description: 'Which side it sits on when it is not inside a Message.' },
+  ]}
+/>
+
+`BubbleContent` takes `asChild` to render its child instead. `BubbleReactions` takes `side` (`top`, `bottom`; default `bottom`) and `align` (`start`, `end`; default `end`). Every part passes native `div` props through.

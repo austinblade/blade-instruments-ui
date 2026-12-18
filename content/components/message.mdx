@@ -1,8 +1,85 @@
 ---
 title: "Message"
-description: ""
+description: "The row around a chat message: avatar, header, content and footer. Aligning it to the end flips the whole row, bubbles included."
 ---
 
 <Install item="message" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A message from someone else sits at the start, with their avatar beside the last bubble. Your own sits at the end. `align="end"` flips the row and everything in it, so the outgoing side needs no styles of its own.
+
+```tsx example
+<MessageGroup className="w-full max-w-dialog">
+  <Message>
+    <MessageAvatar>
+      <Avatar size="sm"><AvatarFallback>AB</AvatarFallback></Avatar>
+    </MessageAvatar>
+    <MessageContent>
+      <MessageHeader>
+        Alex, 09:58
+      </MessageHeader>
+      <Bubble variant="muted">
+        <BubbleContent>
+          Did the token rename land in the last release?
+        </BubbleContent>
+      </Bubble>
+    </MessageContent>
+  </Message>
+  <Message align="end">
+    <MessageContent>
+      <Bubble>
+        <BubbleContent>
+          It did. Everything reads from the new names now.
+        </BubbleContent>
+      </Bubble>
+      <Bubble>
+        <BubbleContent>
+          I'll update the design library today.
+        </BubbleContent>
+      </Bubble>
+      <MessageFooter>
+        Read 10:03
+      </MessageFooter>
+    </MessageContent>
+  </Message>
+</MessageGroup>
+```
+
+With a footer under the content, the avatar lifts to stay level with the last bubble.
+
+```tsx example
+<Message className="max-w-dialog">
+  <MessageAvatar>
+    <Avatar size="sm"><AvatarFallback>JD</AvatarFallback></Avatar>
+  </MessageAvatar>
+  <MessageContent>
+    <MessageHeader>
+      Jane, 10:02
+    </MessageHeader>
+    <Bubble variant="muted">
+      <BubbleContent>
+        Pushed a fix for the focus ring on the dark theme.
+      </BubbleContent>
+    </Bubble>
+    <MessageFooter>
+      Edited
+    </MessageFooter>
+  </MessageContent>
+</Message>
+```
+
+## Accessibility
+
+- A message is a plain `div`. In a live transcript, put the list in a `MessageScroller` or give it `role="log"` so new messages are announced.
+- Leave the avatar image's `alt` empty when the header already names the sender.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'align', options: ['start', 'end'], default: 'start', description: 'Which side the row sits on. End reverses the row and right-aligns its bubbles, header and footer.' },
+  ]}
+/>
+
+`MessageGroup`, `MessageAvatar`, `MessageContent`, `MessageHeader` and `MessageFooter` are `div`s. Every part passes native `div` props through.

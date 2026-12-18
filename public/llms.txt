@@ -298,9 +298,69 @@ Radix Aspect Ratio's props pass through.
 
 ## Attachment
 
-A file chip with an upload lifecycle. `state` drives the whole appearance - `uploading` and `processing` shimmer the title, `error` turns the card destructive - so you track the state and the component handles the rest.
+A file chip with an upload lifecycle. Set its state and it shows the rest: in-flight titles pulse, and a failed upload turns vermilion.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A file, with its size and type and a way to remove it.
+
+```tsx example
+
+  </AttachmentMedia>
+  </AttachmentAction>
+  </AttachmentActions>
+</Attachment>
+```
+
+`state` drives the look. `idle` is dashed, waiting to upload. `uploading` and `processing` pulse the title. `error` turns the frame and the text vermilion.
+
+```tsx example
+<div className="grid w-full max-w-dialog gap-2">
+  
+    </AttachmentMedia>
+    
+    </AttachmentMedia>
+    
+    </AttachmentMedia>
+    
+    </AttachmentMedia>
+    
+    </AttachmentMedia>
+    
+    </AttachmentMedia>
+    
+    </AttachmentMedia>
+    
+    </AttachmentMedia>
+    
+      </AttachmentMedia>
+      </AttachmentAction>
+      </AttachmentActions>
+    </Attachment>
+  ))}
+</AttachmentGroup>
+```
+
+To make the whole chip open the file, put an `AttachmentTrigger` inside it. It covers the chip, and the actions stay above it.
+
+```tsx example
+
+  
+  </AttachmentMedia>
+  </AttachmentAction>
+  </AttachmentActions>
+</Attachment>
+```
+
+## Accessibility
+
+- The state is shown, not announced. Say it in `AttachmentDescription` too, as the examples do, and announce a failure where the upload is started.
+- Name the file in each action's `aria-label` ("Remove notes.md"), so a list of them isn't a list of "Remove".
+- `AttachmentTrigger` is a button with no text of its own, so it needs an `aria-label`. Its focus ring frames the whole chip.
+
+## API
+
+`AttachmentMedia` takes `variant` (`icon` or `image`; default `icon`). `AttachmentAction` is a Button, ghost and `icon-sm` by default. `AttachmentTrigger` takes `asChild`. Every part passes its element's native props through.
 
 ## Avatar
 
@@ -358,9 +418,15 @@ Every part passes the props of the element it renders: `nav`, `ol`, `li`, `a` or
 
 ## Bubble
 
-The speech bubble inside a Message. On its own it is just a styled block - the alignment comes from the Message around it, or from its own `align` prop when used standalone.
+The speech bubble inside a Message. It takes its alignment from the Message around it, or from its own align prop.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Filled ink is your own message. The others step down from there: `muted` for someone else's, `outline` and `ghost` for the system or an agent, `tinted` to mark one out, `destructive` for a message that failed.
+
+```tsx example
+
+`BubbleContent` takes `asChild` to render its child instead. `BubbleReactions` takes `side` (`top`, `bottom`; default `bottom`) and `align` (`start`, `end`; default `end`). Every part passes native `div` props through.
 
 ## Button
 
@@ -719,9 +785,63 @@ The menu is 192px wide unless you set a width with `className`, and scrolls past
 
 ## Data Table
 
-The Table parts driven by TanStack Table v9: sorting, row selection, a filter, column visibility and paging. `useDataTable` builds the instance and `DataTable` renders it; the toolbar, filter, column menu and pagination are separate parts you place yourself.\\n\\nNeeds the optional peer `@tanstack/react-table`, so it is imported by subpath, not from the barrel. For a static table, or one you sort yourself, use Table and TableSortHead directly.\\n\\nColumns come from `createDataTableColumns<Row>()`. `meta: { numeric: true }` right-aligns a column, and `selectColumn()` adds the checkboxes. Click a header to sort; shift-click adds a second sort, and shift-click on a checkbox selects the range since the last one.
+The Table parts driven by TanStack Table: sorting, row selection, a filter, column visibility and paging. useDataTable builds the table, DataTable renders it, and you place the toolbar and pagination yourself.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Click a header to sort; shift-click adds a second sort. Shift-click a checkbox to select every row since the last one. The filter searches every column, and the column menu hides the ones you don't need.
+
+```tsx example
+
+```
+
+Each example is a component, because the table comes from a hook:
+
+```tsx
+const column = createDataTableColumns
+        
+      </DataTableToolbar>
+      
+      
+    </>
+  )
+}
+```
+
+`pageSize` turns paging on. Without it every row renders.
+
+```tsx example
+
+```
+
+`layout="contained"` scrolls both ways inside a box whose height you set. The box is a labelled region you can scroll from the keyboard.
+
+```tsx example
+
+```
+
+When nothing survives the filter, the body says so. `empty` sets what it says.
+
+```tsx example
+
+```
+
+`loading` swaps the body for skeleton rows.
+
+```tsx example
+
+```
+
+## Accessibility
+
+- A sortable header is a button inside the `th`, and the column carries `aria-sort`.
+- The select column's checkboxes are labelled "Select all rows" and "Select row".
+- The row count in the pagination is a polite live region, so selecting and filtering are announced.
+- A contained table is a focusable region. Give it an `aria-label` that names the data; it defaults to "Table".
+
+## API
+
+`useDataTable` takes TanStack's table options too: pass `state` and the matching `on*Change` to own a slice, and the `manual*` flags when the server sorts, filters or pages. A column's `meta` takes `numeric` (right-aligns and lines up digits) and `label` (its name in the column menu). `DataTable` and `DataTablePagination` pass `div` props through, and `DataTableColumns` passes Button's.
 
 ## Dialog
 
@@ -1249,15 +1369,50 @@ Each part wraps the Radix Menubar part of the same name, and its props pass thro
 
 ## Message
 
+The row around a chat message: avatar, header, content and footer. Aligning it to the end flips the whole row, bubbles included.
 
+## Examples
 
-Porting from driver-ds. Examples coming.
+A message from someone else sits at the start, with their avatar beside the last bubble. Your own sits at the end. `align="end"` flips the row and everything in it, so the outgoing side needs no styles of its own.
+
+```tsx example
+
+`MessageGroup`, `MessageAvatar`, `MessageContent`, `MessageHeader` and `MessageFooter` are `div`s. Every part passes native `div` props through.
 
 ## Message Scroller
 
-The scroll container a chat log needs: it sticks to the newest message while you are at the bottom, stops following the moment you scroll up, and offers a jump-to-latest button. Scroll up and then send a message to see it leave you alone.
+The scroll container a chat log needs. It follows the newest message while you're at the bottom, stops the moment you scroll up, and offers a button back to the latest.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Scroll up, then send a message: the scroller leaves you where you are and shows the button to jump back down. At the bottom, it follows.
+
+```tsx example
+
+```
+
+With `autoScroll` off, it never follows on its own, even at the bottom.
+
+```tsx example
+
+```
+
+The thread is one `MessageScrollerItem` per message, inside the provider, root, viewport and content:
+
+```tsx
+
+  </MessageScroller>
+</MessageScrollerProvider>
+```
+
+## Accessibility
+
+- The jump button is a real button, labelled "Scroll to end" or "Scroll to start". It leaves the tab order while there's nowhere to jump.
+- The viewport is a scroll container, so it can be scrolled from the keyboard once focused.
+
+## API
+
+`MessageScrollerButton` also takes Button's `variant` (default `outline`) and `size` (default `icon-sm`). The hooks `useMessageScroller`, `useMessageScrollerScrollable` and `useMessageScrollerVisibility` are re-exported from `@shadcn/react/message-scroller`, and every part passes its primitive's props through.
 
 ## Native select
 
@@ -1376,9 +1531,44 @@ Radix Progress's props pass through.
 
 ## Questionnaire
 
-A one-question-at-a-time form: the root owns the items, the validation and the navigation, so each step is just markup. Keyboard shortcuts let you answer a choice question without reaching for the mouse.
+A form that asks one question at a time. The root owns the items, the validation and the navigation, so each step is just markup, and choices can be answered from the keyboard.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Three questions: one required choice, one that takes several answers, and a text field. Press a letter to answer a choice. The first can't be skipped.
+
+```tsx example
+
+```
+
+Choices can answer to numbers instead of letters.
+
+```tsx example
+
+```
+
+Each step is a `QuestionnaireItem`. The root's `items` lists them in order, with their choices, so it can validate and move between them:
+
+```tsx
+
+  
+    
+    
+    
+  </QuestionnaireActions>
+</Questionnaire>
+```
+
+## Accessibility
+
+- Each item is a `fieldset` and its title is the `legend`, so the question is read out with its choices.
+- A choice is a real radio or checkbox underneath, so arrow keys, Space and screen readers work as they would on any form.
+- A text field inside an item still needs its own label. The legend names the group, not the field.
+- Every choice is at least 44px tall.
+
+## API
+
+The root is a `form` and passes its props through, `onSubmit` included. `QuestionnairePrevious`, `Skip`, `Next` and `Submit` take Button's `variant` and `size`. Every other part passes its primitive's props through.
 
 ## Radio group
 

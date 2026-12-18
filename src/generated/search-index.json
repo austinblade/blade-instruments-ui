@@ -250,8 +250,21 @@
     "section": "components",
     "slug": "attachment",
     "title": "Attachment",
-    "description": "A file chip with an upload lifecycle. `state` drives the whole appearance - `uploading` and `processing` shimmer the title, `error` turns the card destructive - so you track the state and the component handles the rest.",
-    "headings": []
+    "description": "A file chip with an upload lifecycle. Set its state and it shows the rest: in-flight titles pulse, and a failed upload turns vermilion.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -317,8 +330,21 @@
     "section": "components",
     "slug": "bubble",
     "title": "Bubble",
-    "description": "The speech bubble inside a Message. On its own it is just a styled block - the alignment comes from the Message around it, or from its own `align` prop when used standalone.",
-    "headings": []
+    "description": "The speech bubble inside a Message. It takes its alignment from the Message around it, or from its own align prop.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -556,8 +582,21 @@
     "section": "components",
     "slug": "data-table",
     "title": "Data Table",
-    "description": "The Table parts driven by TanStack Table v9: sorting, row selection, a filter, column visibility and paging. `useDataTable` builds the instance and `DataTable` renders it; the toolbar, filter, column menu and pagination are separate parts you place yourself.\\\\n\\\\nNeeds the optional peer `@tanstack/react-table`, so it is imported by subpath, not from the barrel. For a static table, or one you sort yourself, use Table and TableSortHead directly.\\\\n\\\\nColumns come from `createDataTableColumns<Row>()`. `meta: { numeric: true }` right-aligns a column, and `selectColumn()` adds the checkboxes. Click a header to sort; shift-click adds a second sort, and shift-click on a checkbox selects the range since the last one.",
-    "headings": []
+    "description": "The Table parts driven by TanStack Table: sorting, row selection, a filter, column visibility and paging. useDataTable builds the table, DataTable renders it, and you place the toolbar and pagination yourself.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -886,15 +925,41 @@
     "section": "components",
     "slug": "message",
     "title": "Message",
-    "description": "",
-    "headings": []
+    "description": "The row around a chat message: avatar, header, content and footer. Aligning it to the end flips the whole row, bubbles included.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
     "slug": "message-scroller",
     "title": "Message Scroller",
-    "description": "The scroll container a chat log needs: it sticks to the newest message while you are at the bottom, stops following the moment you scroll up, and offers a jump-to-latest button. Scroll up and then send a message to see it leave you alone.",
-    "headings": []
+    "description": "The scroll container a chat log needs. It follows the newest message while you're at the bottom, stops the moment you scroll up, and offers a button back to the latest.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -1000,8 +1065,21 @@
     "section": "components",
     "slug": "questionnaire",
     "title": "Questionnaire",
-    "description": "A one-question-at-a-time form: the root owns the items, the validation and the navigation, so each step is just markup. Keyboard shortcuts let you answer a choice question without reaching for the mouse.",
-    "headings": []
+    "description": "A form that asks one question at a time. The root owns the items, the validation and the navigation, so each step is just markup, and choices can be answered from the keyboard.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
