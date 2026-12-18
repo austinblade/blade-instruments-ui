@@ -1,8 +1,111 @@
 ---
 title: "Chart"
-description: "A thin themed layer over Recharts. The config maps each series to a label and a token, and the container turns those into `--color-*` variables - so charts recolour with the theme instead of hard-coding hex values."
+description: "A thin themed layer over Recharts. The config names each series and gives it a colour from the theme, so charts follow light and dark."
 ---
 
 <Install item="chart" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The config maps each data key to a label and, optionally, a colour. `ChartContainer` sets each series' colour as `--color-<key>`, so the Recharts parts take `fill="var(--color-desktop)"`. A series with no colour of its own takes the next in the system's order: ink, indigo, celadon, vermilion, graphite.
+
+```tsx example
+<ChartContainer
+  config={{ desktop: { label: 'Desktop' }, mobile: { label: 'Mobile' } }}
+  className="h-64 w-full"
+>
+  <BarChart
+    data={[
+    { month: 'May', desktop: 186, mobile: 80 },
+    { month: 'June', desktop: 305, mobile: 200 },
+    { month: 'July', desktop: 237, mobile: 120 },
+    { month: 'August', desktop: 173, mobile: 190 },
+    { month: 'September', desktop: 209, mobile: 130 },
+    { month: 'October', desktop: 264, mobile: 240 },
+  ]}
+  >
+    <CartesianGrid vertical={false} />
+    <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={(value) => value.slice(0, 3)} />
+    <ChartTooltip content={<ChartTooltipContent />} />
+    <ChartLegend content={<ChartLegendContent />} />
+    <Bar dataKey="desktop" fill="var(--color-desktop)" />
+    <Bar dataKey="mobile" fill="var(--color-mobile)" />
+  </BarChart>
+</ChartContainer>
+```
+
+Lines, with the tooltip's line indicator. The grid, axis ticks and cursor are drawn in the rule and the pixel face.
+
+```tsx example
+<ChartContainer
+  config={{ desktop: { label: 'Desktop' }, mobile: { label: 'Mobile' } }}
+  className="h-64 w-full"
+>
+  <LineChart
+    margin={{ left: 12, right: 12 }}
+    data={[
+    { month: 'May', desktop: 186, mobile: 80 },
+    { month: 'June', desktop: 305, mobile: 200 },
+    { month: 'July', desktop: 237, mobile: 120 },
+    { month: 'August', desktop: 173, mobile: 190 },
+    { month: 'September', desktop: 209, mobile: 130 },
+    { month: 'October', desktop: 264, mobile: 240 },
+  ]}
+  >
+    <CartesianGrid vertical={false} />
+    <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={(value) => value.slice(0, 3)} />
+    <ChartTooltip content={<ChartTooltipContent indicator="line" />} />
+    <Line dataKey="desktop" stroke="var(--color-desktop)" strokeWidth={2} dot={false} />
+    <Line dataKey="mobile" stroke="var(--color-mobile)" strokeWidth={2} dot={false} />
+  </LineChart>
+</ChartContainer>
+```
+
+Pick a colour with `color`, as any CSS colour; use a token, such as `var(--celadon)`. For a different colour per theme, give `theme: { light, dark }`. Everything but the marks is optional.
+
+```tsx example
+<ChartContainer config={{ desktop: { label: 'Desktop', color: 'var(--celadon)' } }} className="h-40 w-full">
+  <AreaChart data={[{ desktop: 186 }, { desktop: 305 }, { desktop: 237 }, { desktop: 173 }, { desktop: 209 }, { desktop: 264 }]}>
+    <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
+    <Area dataKey="desktop" stroke="var(--color-desktop)" fill="var(--color-desktop)" fillOpacity={0.2} />
+  </AreaChart>
+</ChartContainer>
+```
+
+## Accessibility
+
+- A chart is a picture. Say what it shows in the text around it, or give a table of the same data.
+- Recharts' keyboard layer is on: focus the chart and use the arrow keys to move the tooltip.
+- Don't let colour alone tell series apart. Label them with the legend, and use different marks where you can.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'config',
+      options: ['ChartConfig'],
+      description: 'Per data key: label, icon, and color or theme: { light, dark }. A key with neither takes the next series colour.',
+    },
+    {
+      name: 'ChartTooltipContent indicator',
+      options: ['dot', 'line', 'dashed'],
+      default: 'dot',
+      description: 'The key beside each value in the tooltip.',
+    },
+    {
+      name: 'ChartTooltipContent hideLabel',
+      options: ['boolean'],
+      default: 'false',
+      description: 'Drops the heading, such as the month.',
+    },
+    {
+      name: 'ChartLegendContent hideIcon',
+      options: ['boolean'],
+      default: 'false',
+      description: 'Drops the config icons and shows the colour squares.',
+    },
+  ]}
+/>
+
+`ChartContainer` is a `<div>` round a Recharts `ResponsiveContainer`. `ChartTooltip` and `ChartLegend` are Recharts' own, with every prop.

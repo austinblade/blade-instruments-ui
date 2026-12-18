@@ -1,8 +1,69 @@
 ---
 title: "Marker"
-description: "A quiet annotation between blocks of content - a date divider in a feed, a system note in a thread, a 'new since here' line."
+description: "A quiet note between blocks of content: a date in a feed, a system note in a thread, a line marking what's new."
 ---
 
 <Install item="marker" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A note with an icon.
+
+```tsx example
+<Marker className="max-w-dialog">
+  <MarkerIcon><InfoIcon /></MarkerIcon>
+  <MarkerContent>Jane changed the deploy target.</MarkerContent>
+</Marker>
+```
+
+`separator` centres it between two rules, for a date in a feed.
+
+```tsx example
+<Marker variant="separator" className="max-w-dialog">
+  <MarkerContent>Yesterday</MarkerContent>
+</Marker>
+```
+
+`border` rules under it, to head what follows.
+
+```tsx example
+<Marker variant="border" className="max-w-dialog">
+  <MarkerIcon><GitCommitHorizontalIcon /></MarkerIcon>
+  <MarkerContent>3 commits since your last visit</MarkerContent>
+</Marker>
+```
+
+A link in it is underlined.
+
+```tsx example
+<Marker className="max-w-dialog">
+  <MarkerIcon><SparklesIcon /></MarkerIcon>
+  <MarkerContent>Written with AI. <a href="/components/marker">Review the sources</a></MarkerContent>
+</Marker>
+```
+
+## Accessibility
+
+- The icon is hidden from assistive tech. The words carry it.
+- The rules of `separator` are drawn in CSS and aren't announced.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'variant',
+      options: ['default', 'separator', 'border'],
+      default: 'default',
+      description: 'separator puts a rule either side; border rules under it.',
+    },
+    {
+      name: 'asChild',
+      options: ['boolean'],
+      default: 'false',
+      description: 'Styles its child instead, such as an <li> or a link.',
+    },
+  ]}
+/>
+
+`Marker` is a `<div>`; `MarkerIcon` and `MarkerContent` are `<span>`s. Native props pass through.

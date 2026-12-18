@@ -235,9 +235,20 @@ Porting from driver-ds. Examples coming.
 
 ## Alert
 
-A persistent message attached to the page. Unlike a toast it does not disappear, so use it for conditions the user has to resolve rather than confirmations of something they just did.
+A message that stays on the page until its condition is resolved. For a confirmation of something just done, use a toast.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+An icon, a title and a description. The icon sits on the title's first line.
+
+```tsx example
+
+  
+  
+  
+  
+
+`Alert`, `AlertTitle`, `AlertDescription` and `AlertAction` are `<div>`s and pass native props through.
 
 ## Alert Dialog
 
@@ -256,9 +267,34 @@ Each part wraps the Radix AlertDialog part of the same name, and its props pass 
 
 ## Aspect Ratio
 
-Holds a box at a fixed ratio while it fills its container's width. Use it around images and embeds so the layout never jumps once media loads.
+Holds a box at a fixed ratio as it fills its container's width. Put it round images and embeds so the layout doesn't jump when they load.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The same image at three ratios. The image fills the box with `size-full object-cover`.
+
+```tsx example
+<div className="grid w-full items-start gap-4 sm:grid-cols-3">
+  <div className="grid gap-1">
+    </AspectRatio>
+    <p className="font-pixel text-pixel-label text-muted-foreground">16 / 9</p>
+  </div>
+  <div className="grid gap-1">
+    </AspectRatio>
+    <p className="font-pixel text-pixel-label text-muted-foreground">4 / 3</p>
+  </div>
+  <div className="grid gap-1">
+    </AspectRatio>
+    <p className="font-pixel text-pixel-label text-muted-foreground">1 / 1</p>
+  </div>
+</div>
+```
+
+In a grid, set `items-start`: grid rows stretch by default, which pulls each box taller than its ratio.
+
+## API
+
+Radix Aspect Ratio's props pass through.
 
 ## Attachment
 
@@ -268,15 +304,37 @@ Porting from driver-ds. Examples coming.
 
 ## Avatar
 
-A person or org, as an image with a text fallback. The fallback only appears once the image has actually failed, so there is no flash of initials on a fast connection.
+A person or an organisation, as an image with a text fallback. The fallback shows only once the image has failed, so a fast connection never flashes initials.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Three sizes: 24, 32 and 40px. Avatars are square, with a hairline over the image. With no image, or once it fails, the initials show in the pixel face.
+
+```tsx example
+</Avatar>
+</Avatar>
+</AvatarBadge></Avatar>
+```
+
+`AvatarGroup` overlaps them, each with a 1px paper ring. `AvatarGroupCount` says how many more.
+
+```tsx example
+
+`Avatar`, `AvatarImage` and `AvatarFallback` pass Radix Avatar's props through. `AvatarBadge` is a `<span>`; `AvatarGroup` and `AvatarGroupCount` are `<div>`s.
 
 ## Badge
 
-A static label for status, counts and categories. Badges are not interactive - reach for a Button or Toggle if it needs to be clicked.
+A short label for a status, a count or a category. It isn't a control: if it needs a click, use a Button or a Toggle.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The default badge is ink. `secondary` sits in the well and `outline` is a hairline, for labels that shouldn't compete.
+
+```tsx example
+Verified</Badge>
+3 failing</Badge>
+
+Native `<span>` props pass through.
 
 ## Breadcrumb
 
@@ -407,9 +465,20 @@ react-day-picker's `DayPicker` props pass through. `CalendarDayButton` is export
 
 ## Card
 
-A bordered surface that groups related content. Every part is optional - a card can be a header alone, or just content.
+A ruled box that groups related content. Every part is optional: a card can be a header alone, or just content.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A header with a title and a description, content, and a footer in the well. `CardAction` pins a control to the top right of the header.
+
+```tsx example
+</Button>
+    </CardAction>
+  </CardHeader>
+  
+    
+
+Every part is a `<div>` and passes native props through.
 
 ## Carousel
 
@@ -454,9 +523,53 @@ Carousel, CarouselContent and CarouselItem pass `div` props through. CarouselPre
 
 ## Chart
 
-A thin themed layer over Recharts. The config maps each series to a label and a token, and the container turns those into `--color-*` variables - so charts recolour with the theme instead of hard-coding hex values.
+A thin themed layer over Recharts. The config names each series and gives it a colour from the theme, so charts follow light and dark.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The config maps each data key to a label and, optionally, a colour. `ChartContainer` sets each series' colour as `--color-<key>`, so the Recharts parts take `fill="var(--color-desktop)"`. A series with no colour of its own takes the next in the system's order: ink, indigo, celadon, vermilion, graphite.
+
+```tsx example
+
+    
+    } />
+    } />
+    
+    
+  </BarChart>
+</ChartContainer>
+```
+
+Lines, with the tooltip's line indicator. The grid, axis ticks and cursor are drawn in the rule and the pixel face.
+
+```tsx example
+
+    
+    } />
+    
+    
+  </LineChart>
+</ChartContainer>
+```
+
+Pick a colour with `color`, as any CSS colour; use a token, such as `var(--celadon)`. For a different colour per theme, give `theme: { light, dark }`. Everything but the marks is optional.
+
+```tsx example
+} />
+    
+  </AreaChart>
+</ChartContainer>
+```
+
+## Accessibility
+
+- A chart is a picture. Say what it shows in the text around it, or give a table of the same data.
+- Recharts' keyboard layer is on: focus the chart and use the arrow keys to move the tooltip.
+- Don't let colour alone tell series apart. Label them with the legend, and use different marks where you can.
+
+## API
+
+`ChartContainer` is a `<div>` round a Recharts `ResponsiveContainer`. `ChartTooltip` and `ChartLegend` are Recharts' own, with every prop.
 
 ## Checkbox
 
@@ -711,9 +824,18 @@ The menu is 192px wide unless you set a width with `className`, and scrolls past
 
 ## Empty
 
-The state a list shows before it has anything in it. A good empty state names what is missing and offers the one action that fixes it.
+What a list shows when it has nothing in it. It names what's missing and offers the one action that fixes it.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Nothing here yet: say what goes here, and offer the action that adds it.
+
+```tsx example
+</EmptyMedia>
+    </EmptyMedia>
+    
+
+Every part is a `<div>` and passes native props through.
 
 ## Field
 
@@ -976,15 +1098,65 @@ Disabled takes the well fill.
 
 ## Item
 
-A row: media on the left, a title and description in the middle, actions on the right. It is the shape behind most lists, settings panels and search results, so building those is composition rather than new CSS.
+A row: media on the left, a title and description in the middle, actions on the right. Lists, settings panels and search results are built from it.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+`ItemGroup variant="outline"` gathers rows into one ruled list. `ItemSeparator` divides them.
+
+```tsx example
+
+  </ItemActions>
+  </a>
+</Item>
+```
+
+`variant="muted"` sits in the well. `size="sm"` and `size="xs"` tighten the padding for dense lists and menus.
+
+```tsx example
+
+Every part passes native props through. `ItemHeader` and `ItemFooter` take a full row above or below the content.
 
 ## Kbd
 
-Renders a keyboard key. Group several with `KbdGroup` to show a chord - the group handles the spacing so the keys read as one shortcut.
+A key on the keyboard. Group keys pressed together with KbdGroup, so they read as one shortcut.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A single key, and chords. Keys are set in the mono face in a ruled box in the well.
+
+```tsx example
+<Kbd>Esc</Kbd>
+<KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>
+<KbdGroup><Kbd>⌘</Kbd><Kbd>⇧</Kbd><Kbd>P</Kbd></KbdGroup>
+```
+
+Beside what it does.
+
+```tsx example
+<p className="flex items-center gap-2 text-small text-muted-foreground">
+  <KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>
+  Open the command palette
+</p>
+```
+
+Inside a button, after the label.
+
+```tsx example
+<Button variant="outline">
+  Search
+  <KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>
+</Button>
+```
+
+## Accessibility
+
+- Screen readers don't all name symbols like ⌘ and ⇧. Where the shortcut matters, say it in words nearby too.
+- `KbdGroup` is a `<kbd>` too: HTML's way of writing keys pressed together.
+
+## API
+
+`Kbd` and `KbdGroup` render `<kbd>` and pass native props through. Inside a tooltip, a key drops its fill and takes the tooltip's colour.
 
 ## Label
 
@@ -1046,9 +1218,19 @@ Radix `Label.Root` props pass through.
 
 ## Marker
 
-A quiet annotation between blocks of content - a date divider in a feed, a system note in a thread, a 'new since here' line.
+A quiet note between blocks of content: a date in a feed, a system note in a thread, a line marking what's new.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A note with an icon.
+
+```tsx example
+</MarkerIcon>
+  </MarkerIcon>
+  </MarkerIcon>
+  
+
+`Marker` is a `<div>`; `MarkerIcon` and `MarkerContent` are `<span>`s. Native props pass through.
 
 ## Menubar
 
@@ -1162,9 +1344,35 @@ Each part wraps the Radix Popover part of the same name, and its props pass thro
 
 ## Progress
 
-Shows how far along a known-length task is. If you cannot say how far along it is, a Spinner is the honest choice.
+How far along a task of known length is. If you can't say how far along it is, use a Spinner.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A 4px bar in the well, filled in ink. `value` is out of `max`, which is 100 unless you say otherwise.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-4">
+  
+  
+  
+  
+</div>
+```
+
+Updating as the work goes. Put the number beside it when the exact figure matters.
+
+```tsx example
+
+```
+
+## Accessibility
+
+- It's a `progressbar` with its value and maximum, so the figure is read out. Name it with `aria-label` or `aria-labelledby`.
+- Without a `value` it's indeterminate: empty, and read out as busy.
+
+## API
+
+Radix Progress's props pass through.
 
 ## Questionnaire
 
@@ -1283,9 +1491,40 @@ Each part passes its Radix `Select` part's props through.
 
 ## Separator
 
-A dividing line. Leave it decorative (the default) unless it genuinely separates two groups of content, in which case pass `decorative={false}` so assistive tech announces the boundary.
+The 1px rule, across or down. It's decoration unless it divides two groups of content, when it should be announced.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Across, between blocks.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-3">
+  <p className="text-small">Signed in as Jane Doe</p>
+  
+  <p className="text-small text-muted-foreground">Last active two hours ago</p>
+</div>
+```
+
+Down, between items in a row. It stretches to the row's height.
+
+```tsx example
+<div className="flex h-5 items-center gap-3 text-small">
+  <span>Docs</span>
+  
+  <span>Source</span>
+  
+  <span>Changelog</span>
+</div>
+```
+
+## Accessibility
+
+- It's decorative by default, so assistive tech skips it.
+- When it marks a real boundary between two groups of content, pass `decorative={false}`. It then has `role="separator"` and its orientation.
+
+## API
+
+Radix Separator's props pass through.
 
 ## Setting row
 
@@ -1368,9 +1607,40 @@ Porting from driver-ds. Examples coming.
 
 ## Skeleton
 
-A grey placeholder in the shape of the content that is loading. It earns its keep when the skeleton matches the final layout - otherwise the page still jumps and you have only delayed the jolt.
+A placeholder in the shape of the content that's loading. It only helps when it matches the final layout; otherwise the page still jumps.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Size each block to the content it stands in for: a 48px avatar, two lines of text.
+
+```tsx example
+<div className="flex w-full max-w-mark items-center gap-4">
+  
+  <div className="grid flex-1 gap-2">
+    
+    
+  </div>
+</div>
+```
+
+A loading list: the same row, repeated.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-3">
+  <div className="flex items-center gap-3"></div>
+  <div className="flex items-center gap-3"></div>
+  <div className="flex items-center gap-3"></div>
+</div>
+```
+
+## Accessibility
+
+- A skeleton says nothing to a screen reader. Mark the region that's loading with `aria-busy="true"`, and clear it when the content lands.
+- The pulse stops for reduced motion.
+
+## API
+
+`Skeleton` is a `<div>` and passes native props through. Size it with `w-*`, `h-*` and `size-*`.
 
 ## Slider
 
@@ -1467,15 +1737,75 @@ Other Sonner `Toaster` props pass through: `duration`, `visibleToasts`, `closeBu
 
 ## Sparkline
 
-A trend in a line of text: one bar per value, oldest first, scaled from zero so a fall reads as a fall. Pass `max` when the scale is fixed - a rate out of 1 - and leave it to the largest value for counts. A zero is a hairline on the baseline. `tone` colours the newest bar from the status family, for a trend whose latest value is an outcome. Give it a `label` to be read out; without one it is decoration beside a number that says the same.
+A trend in a line of text: a bar per value, oldest first, scaled from zero so a fall reads as a fall.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Beside the figure it trends. Pass `max` when the scale is fixed, such as a rate out of 1; leave it to the largest value for counts. `tone` colours the newest bar, for a trend whose latest value is an outcome.
+
+```tsx example
+<div className="grid gap-3 text-small">
+  <span className="flex items-center gap-3">
+    <span className="w-24">greet</span>
+    
+    <span className="tabular-nums">100%</span>
+  </span>
+  <span className="flex items-center gap-3">
+    <span className="w-24">tier</span>
+    
+    <span className="text-destructive tabular-nums">70%</span>
+  </span>
+  <span className="flex items-center gap-3">
+    <span className="w-24">grilling</span>
+    
+    <span className="text-muted-foreground tabular-nums">26 loads</span>
+  </span>
+</div>
+```
+
+Bars snap to sixteenths of the height: at the default 16px, one pixel a step. Set a taller height with `h-*`. A zero is a hairline on the baseline, not a gap.
+
+```tsx example
+
+```
+
+## Accessibility
+
+- With a `label` it's an image with that name, so say what the bars show. Without one it's hidden, as decoration beside a figure that says the same.
+- The tone is colour only. The figure beside it should say the outcome.
+
+## API
+
+Native `<span>` props pass through.
 
 ## Spinner
 
-An indeterminate loading indicator. It inherits `currentColor` and sizes with the `size-*` utilities, so it adapts to whatever it sits inside. Give it a `tone` from the status family when it stands for an outcome still in progress - a running check among passed and failed ones.
+Work in progress of unknown length. It's the ticker, the system's one loading mark: three 4px squares lit in turn.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The ticker is drawn in the current colour, in a 16px box, so it sits where an icon would.
+
+```tsx example
+<p className="flex items-center gap-2 text-small text-muted-foreground">
+  
+  Checking availability
+</p>
+```
+
+A `tone` colours it from the status family, for a step still running among ones that passed or failed.
+
+```tsx example
+<p className="flex items-center gap-2 text-small">Running</p>
+<p className="flex items-center gap-2 text-small">Passing</p>
+<p className="flex items-center gap-2 text-small">Retrying</p>
+```
+
+In a button, use the button's `pending` instead. It draws the same ticker and also holds the width, sets `aria-busy` and ignores clicks.
+
+```tsx example
+
+`Spinner` is a `<span>` and passes native props through.
 
 ## Switch
 
@@ -1523,9 +1853,31 @@ Radix `Switch.Root` props pass through.
 
 ## Table
 
+The table elements, styled. Sorting, paging and virtualisation aren't built in: wrap it with TanStack Table when you need them, and keep the markup.
 
+## Examples
 
-Porting from driver-ds. Examples coming.
+Column heads are set as labels, in the pixel face. `variant="numeric"` on a head and its cells sets figures in tabular numerals against the right edge; `variant="code"` sets an identifier in the mono face.
+
+```tsx example
+
+```
+
+The table scrolls sideways in its own container by default, which makes that container the thing a sticky header sticks to. For a header that stays put, set `overflow="clip"` on the Table and `sticky` on the TableHeader: it then sticks to whatever does scroll, here a 256px box round the table:
+
+```tsx
+<div className="h-64 overflow-y-auto border">
+  
+```
+
+## Accessibility
+
+- It's a real `<table>`, so the heads label their columns. A `TableCaption` names the table.
+- `TableSortHead` is a button with `aria-sort` on its `<th>`, set only on the sorted column.
+
+## API
+
+Every part renders its table element and passes native props through.
 
 ## Tabs
 

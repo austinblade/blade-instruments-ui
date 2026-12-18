@@ -1,8 +1,115 @@
 ---
 title: "Table"
-description: ""
+description: "The table elements, styled. Sorting, paging and virtualisation aren't built in: wrap it with TanStack Table when you need them, and keep the markup."
 ---
 
 <Install item="table" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Column heads are set as labels, in the pixel face. `variant="numeric"` on a head and its cells sets figures in tabular numerals against the right edge; `variant="code"` sets an identifier in the mono face.
+
+```tsx example
+<Table>
+  <TableCaption>Invoices from the last quarter.</TableCaption>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Invoice</TableHead>
+      <TableHead>Status</TableHead>
+      <TableHead>Method</TableHead>
+      <TableHead variant="numeric">Amount</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell variant="code">INV-001</TableCell>
+      <TableCell><Badge variant="secondary">Paid</Badge></TableCell>
+      <TableCell>Credit card</TableCell>
+      <TableCell variant="numeric">$250.00</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell variant="code">INV-002</TableCell>
+      <TableCell><Badge variant="outline">Pending</Badge></TableCell>
+      <TableCell>PayPal</TableCell>
+      <TableCell variant="numeric">$150.00</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell variant="code">INV-003</TableCell>
+      <TableCell><Badge variant="destructive">Unpaid</Badge></TableCell>
+      <TableCell>Bank transfer</TableCell>
+      <TableCell variant="numeric">$350.00</TableCell>
+    </TableRow>
+  </TableBody>
+  <TableFooter>
+    <TableRow>
+      <TableCell colSpan={3}>Total</TableCell>
+      <TableCell variant="numeric">$750.00</TableCell>
+    </TableRow>
+  </TableFooter>
+</Table>
+```
+
+`TableSortHead` puts a sort button in the head and `aria-sort` on the column that's sorted, which goes to ink. It holds no state: you sort the rows. The unsorted glyph is a different shape from the arrows, so the state doesn't hang on colour.
+
+```tsx example
+<TableSortDemo />
+```
+
+The table scrolls sideways in its own container by default, which makes that container the thing a sticky header sticks to. For a header that stays put, set `overflow="clip"` on the Table and `sticky` on the TableHeader: it then sticks to whatever does scroll, here a 256px box round the table:
+
+```tsx
+<div className="h-64 overflow-y-auto border">
+  <Table overflow="clip">
+    <TableHeader sticky>…</TableHeader>
+    <TableBody>…</TableBody>
+  </Table>
+</div>
+```
+
+```tsx example
+<TableStickyDemo />
+```
+
+## Accessibility
+
+- It's a real `<table>`, so the heads label their columns. A `TableCaption` names the table.
+- `TableSortHead` is a button with `aria-sort` on its `<th>`, set only on the sorted column.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'overflow',
+      options: ['scroll', 'clip'],
+      default: 'scroll',
+      description: 'scroll lets a wide table scroll sideways. clip cuts it off, so a sticky header sticks to the page or a scroller round it.',
+    },
+    {
+      name: 'TableHeader sticky',
+      options: ['boolean'],
+      default: 'false',
+      description: 'Sticks the head with a fill and its own rule. Needs overflow="clip" on the Table.',
+    },
+    {
+      name: 'TableHead variant',
+      options: ['default', 'numeric'],
+      default: 'default',
+      description: 'numeric aligns the head right, over a numeric column.',
+    },
+    {
+      name: 'TableCell variant',
+      options: ['default', 'numeric', 'code'],
+      default: 'default',
+      description: 'numeric: right-aligned tabular figures. code: the mono face.',
+    },
+    {
+      name: 'TableSortHead sorted',
+      options: ['asc', 'desc', 'false'],
+      default: 'false',
+      description: 'The direction the column is sorted in. onSort gets the click.',
+    },
+  ]}
+/>
+
+Every part renders its table element and passes native props through.

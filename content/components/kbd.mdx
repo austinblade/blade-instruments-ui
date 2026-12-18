@@ -1,8 +1,43 @@
 ---
 title: "Kbd"
-description: "Renders a keyboard key. Group several with `KbdGroup` to show a chord - the group handles the spacing so the keys read as one shortcut."
+description: "A key on the keyboard. Group keys pressed together with KbdGroup, so they read as one shortcut."
 ---
 
 <Install item="kbd" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A single key, and chords. Keys are set in the mono face in a ruled box in the well.
+
+```tsx example
+<Kbd>Esc</Kbd>
+<KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>
+<KbdGroup><Kbd>⌘</Kbd><Kbd>⇧</Kbd><Kbd>P</Kbd></KbdGroup>
+```
+
+Beside what it does.
+
+```tsx example
+<p className="flex items-center gap-2 text-small text-muted-foreground">
+  <KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>
+  Open the command palette
+</p>
+```
+
+Inside a button, after the label.
+
+```tsx example
+<Button variant="outline">
+  Search
+  <KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>
+</Button>
+```
+
+## Accessibility
+
+- Screen readers don't all name symbols like ⌘ and ⇧. Where the shortcut matters, say it in words nearby too.
+- `KbdGroup` is a `<kbd>` too: HTML's way of writing keys pressed together.
+
+## API
+
+`Kbd` and `KbdGroup` render `<kbd>` and pass native props through. Inside a tooltip, a key drops its fill and takes the tooltip's colour.

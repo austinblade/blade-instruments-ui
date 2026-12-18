@@ -1,16 +1,14 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
-// The base carried `border-dashed` without a border width, so the dashed edge
-// it described could never render. Every caller supplied the missing `border`
-// by hand, which is how the variant below was discovered.
+// `outline` draws the dashed edge of a slot waiting to be filled.
 const emptyVariants = cva(
-  'flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-xl p-6 text-center text-balance',
+  'flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 p-6 text-center text-balance',
   {
     variants: {
       variant: {
         default: '',
-        outline: 'border border-dashed',
+        outline: 'border border-dashed border-graphite',
       },
     },
     defaultVariants: {
@@ -31,7 +29,11 @@ function Empty({
 
 function EmptyHeader({ className, ...props }: React.ComponentProps<'div'>) {
   return (
-    <div data-slot="empty-header" className={cn('flex max-w-sm flex-col items-center gap-2', className)} {...props} />
+    <div
+      data-slot="empty-header"
+      className={cn('flex max-w-lede flex-col items-center gap-2', className)}
+      {...props}
+    />
   )
 }
 
@@ -41,7 +43,7 @@ const emptyMediaVariants = cva(
     variants: {
       variant: {
         default: 'bg-transparent',
-        icon: "flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground [&_svg:not([class*='size-'])]:size-4",
+        icon: "size-10 bg-muted text-foreground [&_svg:not([class*='size-'])]:size-4",
       },
     },
     defaultVariants: {
@@ -66,21 +68,15 @@ function EmptyMedia({
 }
 
 function EmptyTitle({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="empty-title"
-      className={cn('font-heading text-sm font-medium tracking-tight', className)}
-      {...props}
-    />
-  )
+  return <div data-slot="empty-title" className={cn('text-body font-medium', className)} {...props} />
 }
 
-function EmptyDescription({ className, ...props }: React.ComponentProps<'p'>) {
+function EmptyDescription({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="empty-description"
       className={cn(
-        'text-sm/relaxed text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary',
+        'text-small text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-foreground',
         className,
       )}
       {...props}
@@ -92,7 +88,7 @@ function EmptyContent({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="empty-content"
-      className={cn('flex w-full max-w-sm min-w-0 flex-col items-center gap-2.5 text-sm text-balance', className)}
+      className={cn('flex w-full max-w-lede min-w-0 flex-col items-center gap-3 text-small text-balance', className)}
       {...props}
     />
   )

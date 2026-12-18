@@ -1,11 +1,13 @@
 import { cn } from '@/lib/utils'
 
+// A key cap: a hairline box in the well, set in the mono face so ⌘ and K are
+// the same width. Inside a tooltip it drops the fill and takes the tooltip's colour.
 function Kbd({ className, ...props }: React.ComponentProps<'kbd'>) {
   return (
     <kbd
       data-slot="kbd"
       className={cn(
-        "pointer-events-none inline-flex h-5 w-fit min-w-5 items-center justify-center gap-1 rounded-sm bg-muted px-1 font-sans text-xs font-medium text-muted-foreground select-none in-data-[slot=tooltip-content]:bg-background/20 in-data-[slot=tooltip-content]:text-background dark:in-data-[slot=tooltip-content]:bg-background/10 [&_svg:not([class*='size-'])]:size-3",
+        "pointer-events-none inline-flex h-6 w-fit items-center justify-center gap-1 border bg-muted px-2 font-mono text-code text-muted-foreground select-none in-data-[slot=tooltip-content]:border-current in-data-[slot=tooltip-content]:bg-transparent in-data-[slot=tooltip-content]:text-current [&_svg:not([class*='size-'])]:size-3",
         className,
       )}
       {...props}
@@ -13,7 +15,8 @@ function Kbd({ className, ...props }: React.ComponentProps<'kbd'>) {
   )
 }
 
-function KbdGroup({ className, ...props }: React.ComponentProps<'div'>) {
+// Keys pressed together. A kbd inside a kbd is HTML's own way to write a chord.
+function KbdGroup({ className, ...props }: React.ComponentProps<'kbd'>) {
   return <kbd data-slot="kbd-group" className={cn('inline-flex items-center gap-1', className)} {...props} />
 }
 

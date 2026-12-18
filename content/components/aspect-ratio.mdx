@@ -1,8 +1,44 @@
 ---
 title: "Aspect Ratio"
-description: "Holds a box at a fixed ratio while it fills its container's width. Use it around images and embeds so the layout never jumps once media loads."
+description: "Holds a box at a fixed ratio as it fills its container's width. Put it round images and embeds so the layout doesn't jump when they load."
 ---
 
 <Install item="aspect-ratio" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The same image at three ratios. The image fills the box with `size-full object-cover`.
+
+```tsx example
+<div className="grid w-full items-start gap-4 sm:grid-cols-3">
+  <div className="grid gap-1">
+    <AspectRatio ratio={16 / 9}><img src="/brand/bi-plate-ink.svg" alt="" className="size-full border bg-paper-well object-contain" /></AspectRatio>
+    <p className="font-pixel text-pixel-label text-muted-foreground">16 / 9</p>
+  </div>
+  <div className="grid gap-1">
+    <AspectRatio ratio={4 / 3}><img src="/brand/bi-plate-ink.svg" alt="" className="size-full border bg-paper-well object-contain" /></AspectRatio>
+    <p className="font-pixel text-pixel-label text-muted-foreground">4 / 3</p>
+  </div>
+  <div className="grid gap-1">
+    <AspectRatio ratio={1}><img src="/brand/bi-plate-ink.svg" alt="" className="size-full border bg-paper-well object-contain" /></AspectRatio>
+    <p className="font-pixel text-pixel-label text-muted-foreground">1 / 1</p>
+  </div>
+</div>
+```
+
+In a grid, set `items-start`: grid rows stretch by default, which pulls each box taller than its ratio.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'ratio',
+      options: ['number'],
+      default: '1',
+      description: 'Width over height, such as 16 / 9.',
+    },
+  ]}
+/>
+
+Radix Aspect Ratio's props pass through.

@@ -1,8 +1,39 @@
 ---
 title: "Skeleton"
-description: "A grey placeholder in the shape of the content that is loading. It earns its keep when the skeleton matches the final layout - otherwise the page still jumps and you have only delayed the jolt."
+description: "A placeholder in the shape of the content that's loading. It only helps when it matches the final layout; otherwise the page still jumps."
 ---
 
 <Install item="skeleton" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Size each block to the content it stands in for: a 48px avatar, two lines of text.
+
+```tsx example
+<div className="flex w-full max-w-mark items-center gap-4">
+  <Skeleton className="size-12 shrink-0" />
+  <div className="grid flex-1 gap-2">
+    <Skeleton className="h-4 w-2/3" />
+    <Skeleton className="h-4 w-1/3" />
+  </div>
+</div>
+```
+
+A loading list: the same row, repeated.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-3">
+  <div className="flex items-center gap-3"><Skeleton className="size-8 shrink-0" /><Skeleton className="h-3 flex-1" /><Skeleton className="h-3 w-12 shrink-0" /></div>
+  <div className="flex items-center gap-3"><Skeleton className="size-8 shrink-0" /><Skeleton className="h-3 flex-1" /><Skeleton className="h-3 w-12 shrink-0" /></div>
+  <div className="flex items-center gap-3"><Skeleton className="size-8 shrink-0" /><Skeleton className="h-3 flex-1" /><Skeleton className="h-3 w-12 shrink-0" /></div>
+</div>
+```
+
+## Accessibility
+
+- A skeleton says nothing to a screen reader. Mark the region that's loading with `aria-busy="true"`, and clear it when the content lands.
+- The pulse stops for reduced motion.
+
+## API
+
+`Skeleton` is a `<div>` and passes native props through. Size it with `w-*`, `h-*` and `size-*`.

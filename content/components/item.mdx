@@ -1,8 +1,105 @@
 ---
 title: "Item"
-description: "A row: media on the left, a title and description in the middle, actions on the right. It is the shape behind most lists, settings panels and search results, so building those is composition rather than new CSS."
+description: "A row: media on the left, a title and description in the middle, actions on the right. Lists, settings panels and search results are built from it."
 ---
 
 <Install item="item" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+`ItemGroup variant="outline"` gathers rows into one ruled list. `ItemSeparator` divides them.
+
+```tsx example
+<ItemGroup variant="outline" className="max-w-dialog">
+  <Item>
+    <ItemMedia><Avatar size="sm"><AvatarImage src="/cast/cat.svg" alt="" /><AvatarFallback>JD</AvatarFallback></Avatar></ItemMedia>
+    <ItemContent><ItemTitle>Jane Doe</ItemTitle><ItemDescription>Design lead</ItemDescription></ItemContent>
+    <ItemActions><Badge variant="secondary">Owner</Badge></ItemActions>
+  </Item>
+  <ItemSeparator />
+  <Item>
+    <ItemMedia><Avatar size="sm"><AvatarImage src="/cast/owl.svg" alt="" /><AvatarFallback>AB</AvatarFallback></Avatar></ItemMedia>
+    <ItemContent><ItemTitle>Alex Berg</ItemTitle><ItemDescription>Engineer</ItemDescription></ItemContent>
+    <ItemActions><Badge variant="outline">Member</Badge></ItemActions>
+  </Item>
+</ItemGroup>
+```
+
+A single row with a control, as in a settings panel.
+
+```tsx example
+<Item variant="outline" className="max-w-dialog">
+  <ItemContent>
+    <ItemTitle>Weekly digest</ItemTitle>
+    <ItemDescription>A summary of workspace activity, every Monday.</ItemDescription>
+  </ItemContent>
+  <ItemActions><Button variant="outline" size="sm">Edit</Button></ItemActions>
+</Item>
+```
+
+`asChild` hands the row's styling to a link, so the whole row is one target.
+
+```tsx example
+<Item asChild variant="outline" className="max-w-dialog">
+  <a href="/components/item">
+    <ItemContent>
+      <ItemTitle>Read the changelog</ItemTitle>
+      <ItemDescription>What shipped in the last release.</ItemDescription>
+    </ItemContent>
+    <ItemActions><ChevronRightIcon className="size-4 text-muted-foreground" /></ItemActions>
+  </a>
+</Item>
+```
+
+`variant="muted"` sits in the well. `size="sm"` and `size="xs"` tighten the padding for dense lists and menus.
+
+```tsx example
+<Item variant="muted" size="sm" className="max-w-dialog">
+  <ItemContent><ItemTitle>Two-factor authentication</ItemTitle></ItemContent>
+  <ItemActions><Badge variant="success">On</Badge></ItemActions>
+</Item>
+```
+
+## Accessibility
+
+- `ItemGroup` is a list (`role="list"`), and an `Item` inside it is a list item. An `Item` rendered `asChild` keeps its child's role, so a link stays a link.
+- A whole-row link takes the global focus ring.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'variant',
+      options: ['default', 'outline', 'muted'],
+      default: 'default',
+      description: 'No edge, a hairline, or the well.',
+    },
+    {
+      name: 'size',
+      options: ['default', 'sm', 'xs'],
+      default: 'default',
+      description: 'Padding: 12 by 16px, 8 by 12px, or 4 by 8px.',
+    },
+    {
+      name: 'asChild',
+      options: ['boolean'],
+      default: 'false',
+      description: 'Styles its child instead, usually a link.',
+    },
+    {
+      name: 'ItemGroup variant',
+      options: ['default', 'outline'],
+      default: 'default',
+      description: 'outline rules round the rows and sets them flush.',
+    },
+    {
+      name: 'ItemMedia variant',
+      options: ['default', 'icon', 'image'],
+      default: 'default',
+      description: 'icon sizes an icon at 16px; image crops to a square that follows the size.',
+    },
+  ]}
+/>
+
+Every part passes native props through. `ItemHeader` and `ItemFooter` take a full row above or below the content.

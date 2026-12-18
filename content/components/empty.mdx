@@ -1,8 +1,64 @@
 ---
 title: "Empty"
-description: "The state a list shows before it has anything in it. A good empty state names what is missing and offers the one action that fixes it."
+description: "What a list shows when it has nothing in it. It names what's missing and offers the one action that fixes it."
 ---
 
 <Install item="empty" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Nothing here yet: say what goes here, and offer the action that adds it.
+
+```tsx example
+<Empty>
+  <EmptyHeader>
+    <EmptyMedia variant="icon"><FolderIcon /></EmptyMedia>
+    <EmptyTitle>No projects yet</EmptyTitle>
+    <EmptyDescription>A project holds your notes, files and the people working on them.</EmptyDescription>
+  </EmptyHeader>
+  <EmptyContent>
+    <Button>New project</Button>
+  </EmptyContent>
+</Empty>
+```
+
+Nothing matched: the recovery is different, so the words are too. `outline` draws a dashed edge round the space the results would fill.
+
+```tsx example
+<Empty variant="outline" className="max-w-dialog">
+  <EmptyHeader>
+    <EmptyMedia variant="icon"><SearchXIcon /></EmptyMedia>
+    <EmptyTitle>No results for “chart”</EmptyTitle>
+    <EmptyDescription>Check the spelling, or search the whole workspace instead.</EmptyDescription>
+  </EmptyHeader>
+  <EmptyContent>
+    <Button variant="outline" size="sm">Clear filters</Button>
+  </EmptyContent>
+</Empty>
+```
+
+## Accessibility
+
+- The icon is decoration. The title says what's missing.
+- If the empty state replaces results after a search, announce it: put it in a region with `aria-live="polite"`.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'variant',
+      options: ['default', 'outline'],
+      default: 'default',
+      description: 'outline draws a dashed graphite edge.',
+    },
+    {
+      name: 'EmptyMedia variant',
+      options: ['default', 'icon'],
+      default: 'default',
+      description: 'icon sets a 16px icon in a 40px square in the well.',
+    },
+  ]}
+/>
+
+Every part is a `<div>` and passes native props through.

@@ -1,8 +1,92 @@
 ---
 title: "Card"
-description: "A bordered surface that groups related content. Every part is optional - a card can be a header alone, or just content."
+description: "A ruled box that groups related content. Every part is optional: a card can be a header alone, or just content."
 ---
 
 <Install item="card" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A header with a title and a description, content, and a footer in the well. `CardAction` pins a control to the top right of the header.
+
+```tsx example
+<Card className="w-full max-w-mark">
+  <CardHeader>
+    <CardTitle>Billing</CardTitle>
+    <CardDescription>Visa ending 4242</CardDescription>
+    <CardAction>
+      <Button variant="ghost" size="icon-sm" aria-label="More options"><EllipsisIcon /></Button>
+    </CardAction>
+  </CardHeader>
+  <CardContent>
+    <p className="text-muted-foreground">Next charge of $20 on 1 December.</p>
+  </CardContent>
+  <CardFooter className="justify-end gap-2">
+    <Button variant="outline" size="sm">Change card</Button>
+  </CardFooter>
+</Card>
+```
+
+A card that is itself the thing you pick, like a plan or a template, carries the notch. Add `notch` to it. A card that only groups content doesn't.
+
+```tsx example
+<a href="/components/card" className="block w-60 text-foreground no-underline">
+  <Card className="notch hover:bg-paper-well">
+    <CardHeader>
+      <CardTitle>Starter</CardTitle>
+      <CardDescription>One project, one seat.</CardDescription>
+    </CardHeader>
+    <CardContent><p className="text-heading">$0</p></CardContent>
+  </Card>
+</a>
+<a href="/components/card" className="block w-60 text-foreground no-underline">
+  <Card className="notch hover:bg-paper-well">
+    <CardHeader>
+      <CardTitle>Studio</CardTitle>
+      <CardDescription>Unlimited projects, five seats.</CardDescription>
+    </CardHeader>
+    <CardContent><p className="text-heading">$24</p></CardContent>
+  </Card>
+</a>
+```
+
+`size="sm"` brings the inset in from 16px to 12px. `CardContent variant="bleed"` runs to the edges, for a list or a table.
+
+```tsx example
+<Card size="sm" className="w-full max-w-mark">
+  <CardHeader className="border-b">
+    <CardTitle>Recent deploys</CardTitle>
+  </CardHeader>
+  <CardContent variant="bleed">
+    <Item size="sm"><ItemContent><ItemTitle>main · 4f2a91c</ItemTitle></ItemContent><ItemActions><Badge variant="success">Live</Badge></ItemActions></Item>
+    <Separator />
+    <Item size="sm"><ItemContent><ItemTitle>main · 9b03e7d</ItemTitle></ItemContent><ItemActions><Badge variant="secondary">Replaced</Badge></ItemActions></Item>
+  </CardContent>
+</Card>
+```
+
+## Accessibility
+
+- A card is a `<div>`. If it's a link, put the link round it (or round its title) so the whole card is one target.
+- An icon-only action in the header needs an `aria-label`.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'size',
+      options: ['default', 'sm'],
+      default: 'default',
+      description: 'The inset for every part: 16px, or 12px at sm.',
+    },
+    {
+      name: 'CardContent variant',
+      options: ['default', 'bleed'],
+      default: 'default',
+      description: 'bleed drops the side inset, so a table or list runs to the rule.',
+    },
+  ]}
+/>
+
+Every part is a `<div>` and passes native props through.

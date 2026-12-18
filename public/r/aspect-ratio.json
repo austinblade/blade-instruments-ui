@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "aspect-ratio",
   "title": "Aspect Ratio",
-  "description": "Holds a box at a fixed ratio while it fills its container's width. Use it around images and embeds so the layout never jumps once media loads.",
+  "description": "Holds a box at a fixed ratio as it fills its container's width. Put it round images and embeds so the layout doesn't jump when they load.",
   "dependencies": [
     "radix-ui@1.9.1"
   ],

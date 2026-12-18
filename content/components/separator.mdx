@@ -1,8 +1,56 @@
 ---
 title: "Separator"
-description: "A dividing line. Leave it decorative (the default) unless it genuinely separates two groups of content, in which case pass `decorative={false}` so assistive tech announces the boundary."
+description: "The 1px rule, across or down. It's decoration unless it divides two groups of content, when it should be announced."
 ---
 
 <Install item="separator" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Across, between blocks.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-3">
+  <p className="text-small">Signed in as Jane Doe</p>
+  <Separator />
+  <p className="text-small text-muted-foreground">Last active two hours ago</p>
+</div>
+```
+
+Down, between items in a row. It stretches to the row's height.
+
+```tsx example
+<div className="flex h-5 items-center gap-3 text-small">
+  <span>Docs</span>
+  <Separator orientation="vertical" />
+  <span>Source</span>
+  <Separator orientation="vertical" />
+  <span>Changelog</span>
+</div>
+```
+
+## Accessibility
+
+- It's decorative by default, so assistive tech skips it.
+- When it marks a real boundary between two groups of content, pass `decorative={false}`. It then has `role="separator"` and its orientation.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'orientation',
+      options: ['horizontal', 'vertical'],
+      default: 'horizontal',
+      description: 'Across the full width, or down the full height.',
+    },
+    {
+      name: 'decorative',
+      options: ['boolean'],
+      default: 'true',
+      description: 'false announces it as a separator.',
+    },
+  ]}
+/>
+
+Radix Separator's props pass through.

@@ -27,7 +27,7 @@ function Table({
 }: React.ComponentProps<'table'> & VariantProps<typeof tableVariants>) {
   return (
     <div data-slot="table-container" data-overflow={overflow} className={tableVariants({ overflow })}>
-      <table data-slot="table" className={cn('w-full caption-bottom text-sm', className)} {...props} />
+      <table data-slot="table" className={cn('w-full caption-bottom text-small', className)} {...props} />
     </div>
   )
 }
@@ -64,7 +64,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<'tfoot'>) {
   return (
     <tfoot
       data-slot="table-footer"
-      className={cn('border-t bg-muted/50 font-medium [&>tr]:last:border-b-0', className)}
+      className={cn('border-t bg-muted font-medium [&>tr]:last:border-b-0', className)}
       {...props}
     />
   )
@@ -75,7 +75,7 @@ function TableRow({ className, ...props }: React.ComponentProps<'tr'>) {
     <tr
       data-slot="table-row"
       className={cn(
-        'border-b transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted',
+        'border-b transition-colors hover:bg-muted has-aria-expanded:bg-muted data-[state=selected]:bg-muted',
         className,
       )}
       {...props}
@@ -83,8 +83,10 @@ function TableRow({ className, ...props }: React.ComponentProps<'tr'>) {
   )
 }
 
+// Column heads are set as the system's labels: the pixel face, small caps size,
+// graphite. A sorted column's head goes to ink.
 const tableHeadVariants = cva(
-  'h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground [&:has([role=checkbox])]:pr-0',
+  'h-10 px-2 text-left align-middle font-pixel text-pixel-label font-normal whitespace-nowrap text-muted-foreground uppercase data-[sorted]:text-foreground [&:has([role=checkbox])]:pr-0',
   {
     variants: {
       variant: {
@@ -122,7 +124,7 @@ const tableCellVariants = cva('p-2 align-middle whitespace-nowrap [&:has([role=c
     variant: {
       default: '',
       numeric: 'text-right tabular-nums',
-      code: 'font-mono text-xs',
+      code: 'font-mono text-code',
     },
   },
   defaultVariants: {
@@ -173,7 +175,7 @@ function TableSortHead({
         type="button"
         data-slot="table-sort-button"
         onClick={onSort}
-        className="-mx-1.5 inline-flex h-7 items-center gap-1 rounded-md px-1.5 font-medium outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 in-data-[variant=numeric]:flex-row-reverse [&_svg]:size-3.5 [&_svg]:shrink-0"
+        className="-mx-1 inline-flex h-8 items-center gap-1 px-1 uppercase hover:bg-muted hover:text-foreground in-data-[variant=numeric]:flex-row-reverse [&_svg]:size-3 [&_svg]:shrink-0"
       >
         {children}
         <Icon aria-hidden className={cn(!sorted && 'text-muted-foreground')} />
@@ -184,7 +186,7 @@ function TableSortHead({
 
 function TableCaption({ className, ...props }: React.ComponentProps<'caption'>) {
   return (
-    <caption data-slot="table-caption" className={cn('mt-4 text-sm text-muted-foreground', className)} {...props} />
+    <caption data-slot="table-caption" className={cn('mt-4 text-small text-muted-foreground', className)} {...props} />
   )
 }
 

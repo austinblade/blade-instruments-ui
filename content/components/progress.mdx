@@ -1,8 +1,50 @@
 ---
 title: "Progress"
-description: "Shows how far along a known-length task is. If you cannot say how far along it is, a Spinner is the honest choice."
+description: "How far along a task of known length is. If you can't say how far along it is, use a Spinner."
 ---
 
 <Install item="progress" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A 4px bar in the well, filled in ink. `value` is out of `max`, which is 100 unless you say otherwise.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-4">
+  <Progress value={0} aria-label="Not started" />
+  <Progress value={25} aria-label="A quarter" />
+  <Progress value={3} max={4} aria-label="Three of four steps" />
+  <Progress value={100} aria-label="Done" />
+</div>
+```
+
+Updating as the work goes. Put the number beside it when the exact figure matters.
+
+```tsx example
+<ProgressDemo />
+```
+
+## Accessibility
+
+- It's a `progressbar` with its value and maximum, so the figure is read out. Name it with `aria-label` or `aria-labelledby`.
+- Without a `value` it's indeterminate: empty, and read out as busy.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'value',
+      options: ['number', 'null'],
+      description: 'How far along, out of max. null is indeterminate.',
+    },
+    {
+      name: 'max',
+      options: ['number'],
+      default: '100',
+      description: 'What a full bar stands for.',
+    },
+  ]}
+/>
+
+Radix Progress's props pass through.

@@ -1,8 +1,50 @@
 ---
 title: "Spinner"
-description: "An indeterminate loading indicator. It inherits `currentColor` and sizes with the `size-*` utilities, so it adapts to whatever it sits inside. Give it a `tone` from the status family when it stands for an outcome still in progress - a running check among passed and failed ones."
+description: "Work in progress of unknown length. It's the ticker, the system's one loading mark: three 4px squares lit in turn."
 ---
 
 <Install item="spinner" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The ticker is drawn in the current colour, in a 16px box, so it sits where an icon would.
+
+```tsx example
+<p className="flex items-center gap-2 text-small text-muted-foreground">
+  <Spinner />
+  Checking availability
+</p>
+```
+
+A `tone` colours it from the status family, for a step still running among ones that passed or failed.
+
+```tsx example
+<p className="flex items-center gap-2 text-small"><Spinner tone="info" aria-label="Running" />Running</p>
+<p className="flex items-center gap-2 text-small"><Spinner tone="success" />Passing</p>
+<p className="flex items-center gap-2 text-small"><Spinner tone="destructive" />Retrying</p>
+```
+
+In a button, use the button's `pending` instead. It draws the same ticker and also holds the width, sets `aria-busy` and ignores clicks.
+
+```tsx example
+<Button pending>Save changes</Button>
+```
+
+## Accessibility
+
+- It has `role="status"` and the name "Loading". Give it a better name with `aria-label` when there's one to give.
+- It stands still, all lit, for reduced motion.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'tone',
+      options: ['success', 'warning', 'info', 'destructive'],
+      description: 'Celadon, straw, indigo or vermilion. Without one it takes the current colour.',
+    },
+  ]}
+/>
+
+`Spinner` is a `<span>` and passes native props through.

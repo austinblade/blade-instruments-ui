@@ -2,10 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spinner",
   "title": "Spinner",
-  "description": "An indeterminate loading indicator. It inherits `currentColor` and sizes with the `size-*` utilities, so it adapts to whatever it sits inside. Give it a `tone` from the status family when it stands for an outcome still in progress - a running check among passed and failed ones.",
+  "description": "Work in progress of unknown length. It's the ticker, the system's one loading mark: three 4px squares lit in turn.",
   "dependencies": [
-    "class-variance-authority@0.7.1",
-    "lucide-react@1.54.0"
+    "class-variance-authority@0.7.1"
   ],
   "registryDependencies": [
     "https://ui.bladeinstruments.com/r/standards.json"
@@ -13,7 +12,7 @@
   "files": [
     {
       "path": "src/components/ui/spinner.tsx",
-      "content": "import { cva, type VariantProps } from 'class-variance-authority'\nimport { cn } from '@/lib/utils'\nimport { Loader2Icon } from 'lucide-react'\n\nconst spinnerVariants = cva('size-4 animate-spin', {\n  variants: {\n    tone: {\n      success: 'text-success',\n      warning: 'text-warning',\n      info: 'text-info',\n      destructive: 'text-destructive',\n    },\n  },\n})\n\nfunction Spinner({ className, tone, ...props }: React.ComponentProps<'svg'> & VariantProps<typeof spinnerVariants>) {\n  return (\n    <Loader2Icon\n      data-slot=\"spinner\"\n      data-tone={tone ?? undefined}\n      role=\"status\"\n      aria-label=\"Loading\"\n      className={cn(spinnerVariants({ tone }), className)}\n      {...props}\n    />\n  )\n}\n\nexport { Spinner }\n",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority'\nimport { cn } from '@/lib/utils'\n\n// The system has one loading mark: the ticker, three 4px squares lit in turn,\n// which is also what a pending Button shows. It is drawn in currentColor in a\n// 16px box, the size of an icon, so it sits where an icon would. A tone colours\n// it from the status family.\nconst spinnerVariants = cva('ticker size-4 items-center', {\n  variants: {\n    tone: {\n      success: 'text-celadon',\n      warning: 'text-straw',\n      info: 'text-indigo',\n      destructive: 'text-destructive',\n    },\n  },\n})\n\nfunction Spinner({\n  className,\n  tone,\n  ...props\n}: React.ComponentProps<'span'> & VariantProps<typeof spinnerVariants>) {\n  return (\n    <span\n      data-slot=\"spinner\"\n      data-tone={tone ?? undefined}\n      role=\"status\"\n      aria-label=\"Loading\"\n      className={cn(spinnerVariants({ tone }), className)}\n      {...props}\n    >\n      <span />\n      <span />\n      <span />\n    </span>\n  )\n}\n\nexport { Spinner }\n",
       "type": "registry:ui"
     }
   ],

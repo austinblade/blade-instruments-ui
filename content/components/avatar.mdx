@@ -1,8 +1,62 @@
 ---
 title: "Avatar"
-description: "A person or org, as an image with a text fallback. The fallback only appears once the image has actually failed, so there is no flash of initials on a fast connection."
+description: "A person or an organisation, as an image with a text fallback. The fallback shows only once the image has failed, so a fast connection never flashes initials."
 ---
 
 <Install item="avatar" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Three sizes: 24, 32 and 40px. Avatars are square, with a hairline over the image. With no image, or once it fails, the initials show in the pixel face.
+
+```tsx example
+<Avatar size="sm"><AvatarImage src="/cast/cat.svg" alt="" /><AvatarFallback>CT</AvatarFallback></Avatar>
+<Avatar><AvatarImage src="/cast/owl.svg" alt="" /><AvatarFallback>OW</AvatarFallback></Avatar>
+<Avatar size="lg"><AvatarImage src="/cast/frog.svg" alt="" /><AvatarFallback>FR</AvatarFallback></Avatar>
+<Avatar size="lg"><AvatarFallback>AB</AvatarFallback></Avatar>
+```
+
+`AvatarBadge` hangs off the bottom-right corner. Its variants are presence: `online` is celadon, `busy` vermilion, `away` straw. At `sm` it drops any icon.
+
+```tsx example
+<Avatar><AvatarImage src="/cast/rabbit.svg" alt="" /><AvatarFallback>RB</AvatarFallback><AvatarBadge variant="online" /></Avatar>
+<Avatar><AvatarImage src="/cast/cat.svg" alt="" /><AvatarFallback>CT</AvatarFallback><AvatarBadge variant="busy" /></Avatar>
+<Avatar size="lg"><AvatarImage src="/cast/owl.svg" alt="" /><AvatarFallback>OW</AvatarFallback><AvatarBadge><CheckIcon /></AvatarBadge></Avatar>
+```
+
+`AvatarGroup` overlaps them, each with a 1px paper ring. `AvatarGroupCount` says how many more.
+
+```tsx example
+<AvatarGroup>
+  <Avatar><AvatarImage src="/cast/cat.svg" alt="" /><AvatarFallback>CT</AvatarFallback></Avatar>
+  <Avatar><AvatarImage src="/cast/owl.svg" alt="" /><AvatarFallback>OW</AvatarFallback></Avatar>
+  <Avatar><AvatarImage src="/cast/frog.svg" alt="" /><AvatarFallback>FR</AvatarFallback></Avatar>
+  <AvatarGroupCount>+8</AvatarGroupCount>
+</AvatarGroup>
+```
+
+## Accessibility
+
+- Beside a name, the image is decoration: leave `alt` empty. On its own, give it the person's name.
+- The badge is colour only. Say the presence in words nearby, or give the badge an `aria-label` and `role="img"`.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'size',
+      options: ['sm', 'default', 'lg'],
+      default: 'default',
+      description: '24, 32 or 40px square.',
+    },
+    {
+      name: 'AvatarBadge variant',
+      options: ['default', 'online', 'busy', 'away'],
+      default: 'default',
+      description: 'Presence: celadon, vermilion or straw. default is ink, for an icon.',
+    },
+  ]}
+/>
+
+`Avatar`, `AvatarImage` and `AvatarFallback` pass Radix Avatar's props through. `AvatarBadge` is a `<span>`; `AvatarGroup` and `AvatarGroupCount` are `<div>`s.

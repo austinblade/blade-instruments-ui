@@ -5,22 +5,24 @@ import { Slot } from 'radix-ui'
 
 import { Separator } from '@/components/ui/separator'
 
+// An ItemGroup is a list, so an Item inside one is a list item. The context
+// tells it so; an Item rendered asChild keeps its child's own role (a link).
+const ItemGroupContext = React.createContext(false)
+
 // Items either float on the page or are gathered into one bounded list. The
-// second is the settings-list shape, and the frame is what makes it one thing.
-const itemGroupVariants = cva(
-  'group/item-group flex w-full flex-col gap-4 has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2',
-  {
-    variants: {
-      variant: {
-        default: '',
-        outline: 'rounded-lg border',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
+// second is the settings-list shape, and the frame is what makes it one thing:
+// its rows sit flush, divided by ItemSeparator.
+const itemGroupVariants = cva('group/item-group flex w-full flex-col', {
+  variants: {
+    variant: {
+      default: 'gap-4 has-data-[size=sm]:gap-3 has-data-[size=xs]:gap-2',
+      outline: 'border',
     },
   },
-)
+  defaultVariants: {
+    variant: 'default',
+  },
+})
 
 function ItemGroup({
   className,
@@ -28,33 +30,42 @@ function ItemGroup({
   ...props
 }: React.ComponentProps<'div'> & VariantProps<typeof itemGroupVariants>) {
   return (
-    <div
-      role="list"
-      data-slot="item-group"
-      data-variant={variant}
-      className={cn(itemGroupVariants({ variant, className }))}
+    <ItemGroupContext.Provider value={true}>
+      <div
+        role="list"
+        data-slot="item-group"
+        data-variant={variant}
+        className={cn(itemGroupVariants({ variant, className }))}
+        {...props}
+      />
+    </ItemGroupContext.Provider>
+  )
+}
+
+function ItemSeparator({ className, ...props }: React.ComponentProps<typeof Separator>) {
+  return (
+    <Separator
+      data-slot="item-separator"
+      orientation="horizontal"
+      className={cn('my-2 group-data-[variant=outline]/item-group:my-0', className)}
       {...props}
     />
   )
 }
 
-function ItemSeparator({ className, ...props }: React.ComponentProps<typeof Separator>) {
-  return <Separator data-slot="item-separator" orientation="horizontal" className={cn('my-2', className)} {...props} />
-}
-
 const itemVariants = cva(
-  'group/item flex w-full flex-wrap items-center rounded-lg border text-sm transition-colors duration-100 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [a]:transition-colors [a]:hover:bg-muted',
+  'group/item flex w-full flex-wrap items-center border text-small transition-colors duration-100 [a]:hover:bg-paper-well',
   {
     variants: {
       variant: {
         default: 'border-transparent',
         outline: 'border-border',
-        muted: 'border-transparent bg-muted/50',
+        muted: 'border-transparent bg-muted',
       },
       size: {
-        default: 'gap-2.5 px-3 py-2.5',
-        sm: 'gap-2.5 px-3 py-2.5',
-        xs: 'gap-2 px-2.5 py-2 in-data-[slot=dropdown-menu-content]:p-0',
+        default: 'gap-3 px-4 py-3',
+        sm: 'gap-3 px-3 py-2',
+        xs: 'gap-2 px-2 py-1 in-data-[slot=dropdown-menu-content]:p-0',
       },
     },
     defaultVariants: {
@@ -71,9 +82,11 @@ function Item({
   asChild = false,
   ...props
 }: React.ComponentProps<'div'> & VariantProps<typeof itemVariants> & { asChild?: boolean }) {
+  const inGroup = React.useContext(ItemGroupContext)
   const Comp = asChild ? Slot.Root : 'div'
   return (
     <Comp
+      role={inGroup && !asChild ? 'listitem' : undefined}
       data-slot="item"
       data-variant={variant}
       data-size={size}
@@ -84,14 +97,14 @@ function Item({
 }
 
 const itemMediaVariants = cva(
-  'flex shrink-0 items-center justify-center gap-2 group-has-data-[slot=item-description]/item:translate-y-0.5 group-has-data-[slot=item-description]/item:self-start [&_svg]:pointer-events-none',
+  'flex shrink-0 items-center justify-center gap-2 group-has-data-[slot=item-description]/item:self-start [&_svg]:pointer-events-none',
   {
     variants: {
       variant: {
         default: 'bg-transparent',
         icon: "[&_svg:not([class*='size-'])]:size-4",
         image:
-          'size-10 overflow-hidden rounded-sm group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 [&_img]:size-full [&_img]:object-cover',
+          'size-10 overflow-hidden group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 [&_img]:size-full [&_img]:object-cover',
       },
     },
     defaultVariants: {
@@ -120,7 +133,7 @@ function ItemContent({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="item-content"
       className={cn(
-        'flex flex-1 flex-col gap-1 group-data-[size=xs]/item:gap-0 [&+[data-slot=item-content]]:flex-none',
+        'flex min-w-0 flex-1 flex-col gap-1 group-data-[size=xs]/item:gap-0 [&+[data-slot=item-content]]:flex-none',
         className,
       )}
       {...props}
@@ -132,10 +145,7 @@ function ItemTitle({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="item-title"
-      className={cn(
-        'line-clamp-1 flex w-fit items-center gap-2 text-sm leading-snug font-medium underline-offset-4',
-        className,
-      )}
+      className={cn('line-clamp-1 flex w-fit items-center gap-2 text-small font-medium underline-offset-4', className)}
       {...props}
     />
   )
@@ -146,7 +156,7 @@ function ItemDescription({ className, ...props }: React.ComponentProps<'p'>) {
     <p
       data-slot="item-description"
       className={cn(
-        'line-clamp-2 text-left text-sm leading-normal font-normal text-muted-foreground group-data-[size=xs]/item:text-xs [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary',
+        'line-clamp-2 text-left text-small font-normal text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-foreground',
         className,
       )}
       {...props}

@@ -266,7 +266,7 @@
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
-      "description": "A persistent message attached to the page. Unlike a toast it does not disappear, so use it for conditions the user has to resolve rather than confirmations of something they just did.",
+      "description": "A message that stays on the page until its condition is resolved. For a confirmation of something just done, use a toast.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/alert",
       "dependencies": [
         "class-variance-authority@0.7.1"
@@ -305,7 +305,7 @@
       "name": "aspect-ratio",
       "type": "registry:ui",
       "title": "Aspect Ratio",
-      "description": "Holds a box at a fixed ratio while it fills its container's width. Use it around images and embeds so the layout never jumps once media loads.",
+      "description": "Holds a box at a fixed ratio as it fills its container's width. Put it round images and embeds so the layout doesn't jump when they load.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/aspect-ratio",
       "dependencies": [
         "radix-ui@1.9.1"
@@ -345,7 +345,7 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "A person or org, as an image with a text fallback. The fallback only appears once the image has actually failed, so there is no flash of initials on a fast connection.",
+      "description": "A person or an organisation, as an image with a text fallback. The fallback shows only once the image has failed, so a fast connection never flashes initials.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/avatar",
       "dependencies": [
         "class-variance-authority@0.7.1",
@@ -365,7 +365,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "A static label for status, counts and categories. Badges are not interactive - reach for a Button or Toggle if it needs to be clicked.",
+      "description": "A short label for a status, a count or a category. It isn't a control: if it needs a click, use a Button or a Toggle.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/badge",
       "dependencies": [
         "class-variance-authority@0.7.1",
@@ -488,7 +488,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "A bordered surface that groups related content. Every part is optional - a card can be a header alone, or just content.",
+      "description": "A ruled box that groups related content. Every part is optional: a card can be a header alone, or just content.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/card",
       "dependencies": [
         "class-variance-authority@0.7.1"
@@ -528,7 +528,7 @@
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
-      "description": "A thin themed layer over Recharts. The config maps each series to a label and a token, and the container turns those into `--color-*` variables - so charts recolour with the theme instead of hard-coding hex values.",
+      "description": "A thin themed layer over Recharts. The config names each series and gives it a colour from the theme, so charts follow light and dark.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/chart",
       "dependencies": [
         "recharts@3.10.1"
@@ -794,7 +794,7 @@
       "name": "empty",
       "type": "registry:ui",
       "title": "Empty",
-      "description": "The state a list shows before it has anything in it. A good empty state names what is missing and offers the one action that fixes it.",
+      "description": "What a list shows when it has nothing in it. It names what's missing and offers the one action that fixes it.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/empty",
       "dependencies": [
         "class-variance-authority@0.7.1"
@@ -933,7 +933,7 @@
       "name": "item",
       "type": "registry:ui",
       "title": "Item",
-      "description": "A row: media on the left, a title and description in the middle, actions on the right. It is the shape behind most lists, settings panels and search results, so building those is composition rather than new CSS.",
+      "description": "A row: media on the left, a title and description in the middle, actions on the right. Lists, settings panels and search results are built from it.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/item",
       "dependencies": [
         "class-variance-authority@0.7.1",
@@ -954,7 +954,7 @@
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
-      "description": "Renders a keyboard key. Group several with `KbdGroup` to show a chord - the group handles the spacing so the keys read as one shortcut.",
+      "description": "A key on the keyboard. Group keys pressed together with KbdGroup, so they read as one shortcut.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/kbd",
       "dependencies": [],
       "registryDependencies": [
@@ -991,7 +991,7 @@
       "name": "marker",
       "type": "registry:ui",
       "title": "Marker",
-      "description": "A quiet annotation between blocks of content - a date divider in a feed, a system note in a thread, a 'new since here' line.",
+      "description": "A quiet note between blocks of content: a date in a feed, a system note in a thread, a line marking what's new.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/marker",
       "dependencies": [
         "class-variance-authority@0.7.1",
@@ -1149,7 +1149,7 @@
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
-      "description": "Shows how far along a known-length task is. If you cannot say how far along it is, a Spinner is the honest choice.",
+      "description": "How far along a task of known length is. If you can't say how far along it is, use a Spinner.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/progress",
       "dependencies": [
         "radix-ui@1.9.1"
@@ -1268,7 +1268,7 @@
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
-      "description": "A dividing line. Leave it decorative (the default) unless it genuinely separates two groups of content, in which case pass `decorative={false}` so assistive tech announces the boundary.",
+      "description": "The 1px rule, across or down. It's decoration unless it divides two groups of content, when it should be announced.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/separator",
       "dependencies": [
         "radix-ui@1.9.1"
@@ -1378,7 +1378,7 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "A grey placeholder in the shape of the content that is loading. It earns its keep when the skeleton matches the final layout - otherwise the page still jumps and you have only delayed the jolt.",
+      "description": "A placeholder in the shape of the content that's loading. It only helps when it matches the final layout; otherwise the page still jumps.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/skeleton",
       "dependencies": [],
       "registryDependencies": [
@@ -1434,7 +1434,7 @@
       "name": "sparkline",
       "type": "registry:ui",
       "title": "Sparkline",
-      "description": "A trend in a line of text: one bar per value, oldest first, scaled from zero so a fall reads as a fall. Pass `max` when the scale is fixed - a rate out of 1 - and leave it to the largest value for counts. A zero is a hairline on the baseline. `tone` colours the newest bar from the status family, for a trend whose latest value is an outcome. Give it a `label` to be read out; without one it is decoration beside a number that says the same.",
+      "description": "A trend in a line of text: a bar per value, oldest first, scaled from zero so a fall reads as a fall.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/sparkline",
       "dependencies": [
         "class-variance-authority@0.7.1"
@@ -1453,11 +1453,10 @@
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
-      "description": "An indeterminate loading indicator. It inherits `currentColor` and sizes with the `size-*` utilities, so it adapts to whatever it sits inside. Give it a `tone` from the status family when it stands for an outcome still in progress - a running check among passed and failed ones.",
+      "description": "Work in progress of unknown length. It's the ticker, the system's one loading mark: three 4px squares lit in turn.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/spinner",
       "dependencies": [
-        "class-variance-authority@0.7.1",
-        "lucide-react@1.54.0"
+        "class-variance-authority@0.7.1"
       ],
       "registryDependencies": [
         "https://ui.bladeinstruments.com/r/standards.json"
@@ -1492,7 +1491,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "",
+      "description": "The table elements, styled. Sorting, paging and virtualisation aren't built in: wrap it with TanStack Table when you need them, and keep the markup.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/table",
       "dependencies": [
         "class-variance-authority@0.7.1",

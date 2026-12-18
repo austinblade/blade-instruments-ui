@@ -1,8 +1,70 @@
 ---
 title: "Alert"
-description: "A persistent message attached to the page. Unlike a toast it does not disappear, so use it for conditions the user has to resolve rather than confirmations of something they just did."
+description: "A message that stays on the page until its condition is resolved. For a confirmation of something just done, use a toast."
 ---
 
 <Install item="alert" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+An icon, a title and a description. The icon sits on the title's first line.
+
+```tsx example
+<Alert className="max-w-dialog">
+  <InfoIcon />
+  <AlertTitle>Scheduled maintenance</AlertTitle>
+  <AlertDescription>The API will be read-only on Sunday from 02:00 UTC.</AlertDescription>
+</Alert>
+```
+
+`destructive` draws the rule, the icon and the title in vermilion. The description stays in graphite so it reads.
+
+```tsx example
+<Alert variant="destructive" className="max-w-dialog">
+  <CircleAlertIcon />
+  <AlertTitle>Payment failed</AlertTitle>
+  <AlertDescription>Your card was declined. Update it to keep your workspace active.</AlertDescription>
+</Alert>
+```
+
+Drop the description when the title says everything.
+
+```tsx example
+<Alert className="max-w-dialog">
+  <TriangleAlertIcon />
+  <AlertTitle>Two members are over their seat limit.</AlertTitle>
+</Alert>
+```
+
+`AlertAction` takes a column of its own on the right, so a long title wraps before it.
+
+```tsx example
+<Alert className="max-w-dialog">
+  <InfoIcon />
+  <AlertTitle>A new version is ready</AlertTitle>
+  <AlertDescription>Reload to pick it up.</AlertDescription>
+  <AlertAction>
+    <Button variant="outline" size="sm">Reload</Button>
+  </AlertAction>
+</Alert>
+```
+
+## Accessibility
+
+- `role="alert"` is set, so a screen reader announces an alert when it appears. For a message that is on the page from the start and isn't urgent, pass `role="status"` or `role={undefined}`.
+- The icon is decoration: the title has to say it all.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'variant',
+      options: ['default', 'destructive'],
+      default: 'default',
+      description: 'destructive draws the rule, icon and title in vermilion.',
+    },
+  ]}
+/>
+
+`Alert`, `AlertTitle`, `AlertDescription` and `AlertAction` are `<div>`s and pass native props through.

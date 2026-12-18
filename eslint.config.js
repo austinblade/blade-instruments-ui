@@ -16,24 +16,6 @@ export default defineConfig([
   // Each group's files leave this list as they're ported; when it's empty,
   // delete this block. Nothing here ships until then.
   globalIgnores([
-    // display
-    'src/components/ui/badge.tsx',
-    'src/components/ui/alert.tsx',
-    'src/components/ui/avatar.tsx',
-    'src/components/ui/card.tsx',
-    'src/components/ui/empty.tsx',
-    'src/components/ui/item.tsx',
-    'src/components/ui/kbd.tsx',
-    'src/components/ui/separator.tsx',
-    'src/components/ui/skeleton.tsx',
-    'src/components/ui/spinner.tsx',
-    'src/components/ui/progress.tsx',
-    'src/components/ui/table.tsx',
-    'src/components/ui/aspect-ratio.tsx',
-    'src/components/ui/marker.tsx',
-    'src/components/ui/sparkline.tsx',
-    'src/components/ui/chart.tsx',
-
     // conversation
     'src/components/ui/data-table.tsx',
     'src/components/ui/attachment.tsx',

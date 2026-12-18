@@ -1,8 +1,72 @@
 ---
 title: "Sparkline"
-description: "A trend in a line of text: one bar per value, oldest first, scaled from zero so a fall reads as a fall. Pass `max` when the scale is fixed - a rate out of 1 - and leave it to the largest value for counts. A zero is a hairline on the baseline. `tone` colours the newest bar from the status family, for a trend whose latest value is an outcome. Give it a `label` to be read out; without one it is decoration beside a number that says the same."
+description: "A trend in a line of text: a bar per value, oldest first, scaled from zero so a fall reads as a fall."
 ---
 
 <Install item="sparkline" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Beside the figure it trends. Pass `max` when the scale is fixed, such as a rate out of 1; leave it to the largest value for counts. `tone` colours the newest bar, for a trend whose latest value is an outcome.
+
+```tsx example
+<div className="grid gap-3 text-small">
+  <span className="flex items-center gap-3">
+    <span className="w-24">greet</span>
+    <Sparkline values={[0.6, 0.72, 0.7, 0.81, 0.86, 0.84, 0.93, 1]} max={1} tone="success" label="8 runs, 60% to 100%" />
+    <span className="tabular-nums">100%</span>
+  </span>
+  <span className="flex items-center gap-3">
+    <span className="w-24">tier</span>
+    <Sparkline values={[0.9, 0.92, 0.88, 0.7]} max={1} tone="destructive" label="4 runs, 90% to 70%" />
+    <span className="text-destructive tabular-nums">70%</span>
+  </span>
+  <span className="flex items-center gap-3">
+    <span className="w-24">grilling</span>
+    <Sparkline values={[0, 3, 7, 2, 0, 0, 5, 9]} />
+    <span className="text-muted-foreground tabular-nums">26 loads</span>
+  </span>
+</div>
+```
+
+Bars snap to sixteenths of the height: at the default 16px, one pixel a step. Set a taller height with `h-*`. A zero is a hairline on the baseline, not a gap.
+
+```tsx example
+<Sparkline values={[0, 0, 0, 0]} />
+<Sparkline values={[0, 1, 0, 1, 0]} max={1} />
+<Sparkline values={[2, 4, 3, 6, 5, 8, 7, 9, 12, 10]} tone="info" className="h-8" />
+```
+
+## Accessibility
+
+- With a `label` it's an image with that name, so say what the bars show. Without one it's hidden, as decoration beside a figure that says the same.
+- The tone is colour only. The figure beside it should say the outcome.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'values',
+      options: ['number[]'],
+      description: 'Oldest first.',
+    },
+    {
+      name: 'max',
+      options: ['number'],
+      description: 'What a full-height bar stands for. The largest value when unset.',
+    },
+    {
+      name: 'tone',
+      options: ['success', 'warning', 'info', 'destructive'],
+      description: 'Colours the newest bar: celadon, straw, indigo or vermilion. The rest are graphite.',
+    },
+    {
+      name: 'label',
+      options: ['string'],
+      description: 'Read out in place of the bars.',
+    },
+  ]}
+/>
+
+Native `<span>` props pass through.

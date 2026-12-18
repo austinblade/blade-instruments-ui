@@ -1,8 +1,66 @@
 ---
 title: "Badge"
-description: "A static label for status, counts and categories. Badges are not interactive - reach for a Button or Toggle if it needs to be clicked."
+description: "A short label for a status, a count or a category. It isn't a control: if it needs a click, use a Button or a Toggle."
 ---
 
 <Install item="badge" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The default badge is ink. `secondary` sits in the well and `outline` is a hairline, for labels that shouldn't compete.
+
+```tsx example
+<Badge>New</Badge>
+<Badge variant="secondary">Draft</Badge>
+<Badge variant="outline">Beta</Badge>
+```
+
+The status variants are fills from the brand colours: success is celadon, warning straw, info indigo and destructive vermilion. Say the status in words too, so it doesn't hang on colour.
+
+```tsx example
+<Badge variant="success">Live</Badge>
+<Badge variant="warning">Expiring</Badge>
+<Badge variant="info">Syncing</Badge>
+<Badge variant="destructive">Failed</Badge>
+```
+
+An icon goes before the label at 12px. A count is just a badge with a number in it.
+
+```tsx example
+<Badge><CheckIcon />Verified</Badge>
+<Badge variant="destructive"><CircleAlertIcon />3 failing</Badge>
+<Badge variant="secondary">24</Badge>
+```
+
+A badge that goes somewhere renders as a link with `asChild`, and picks up a hover.
+
+```tsx example
+<Badge variant="outline" asChild><a href="/components/badge">Changelog</a></Badge>
+<Badge variant="link" asChild><a href="/components/badge">v2.1</a></Badge>
+```
+
+## Accessibility
+
+- A badge is plain text. If its colour carries the meaning, the words have to carry it too.
+- With `asChild` on a link it is focusable and gets the global focus ring.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'variant',
+      options: ['default', 'secondary', 'outline', 'ghost', 'link', 'success', 'warning', 'info', 'destructive'],
+      default: 'default',
+      description: 'The look. The status variants are brand-colour fills; ghost and link have no box.',
+    },
+    {
+      name: 'asChild',
+      options: ['boolean'],
+      default: 'false',
+      description: 'Styles its child instead, usually a link.',
+    },
+  ]}
+/>
+
+Native `<span>` props pass through.
