@@ -71,6 +71,7 @@
   --drop-shadow-*: initial;
   --text-shadow-*: initial;
   --container-*: initial;
+  --breakpoint-*: initial;
 
   --font-sans: "Instrument Sans", system-ui, sans-serif;
   --font-serif: Newsreader, Georgia, serif;
@@ -234,6 +235,10 @@
   --container-mark: 320px;
   --container-measure: 68ch;
   --container-lede: 44ch;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
   --color-paper: var(--paper);
   --color-paper-well: var(--paper-well);
   --color-ink: var(--ink);

@@ -105,6 +105,10 @@
         "text": "Spacing"
       },
       {
+        "id": "breakpoints",
+        "text": "Breakpoints"
+      },
+      {
         "id": "corners-borders-depth",
         "text": "Corners, borders, depth"
       },

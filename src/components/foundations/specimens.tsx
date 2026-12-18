@@ -280,13 +280,34 @@ export function SpacingScale() {
   return (
     <div className="!mt-6 border-t border-rule">
       {tokens.spacing.tokens.map((t) => (
-        <div key={t.name} className="grid grid-cols-[96px_96px_1fr] items-center gap-4 border-b border-rule py-3 md:grid-cols-[96px_96px_120px_1fr]">
+        <div key={t.name} className="grid grid-cols-[72px_80px_1fr] items-center gap-4 border-b border-rule py-3 md:grid-cols-[96px_96px_120px_1fr]">
           <span className="font-mono text-code">{t.name}</span>
           <span className="font-mono text-code text-graphite">
             {t.value} · {parseInt(t.value) / 4}
           </span>
           <span className="block h-4 bg-ink" style={{ width: t.value }} />
           <span className="hidden text-small text-graphite md:block">{t.usage}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export function Breakpoints() {
+  const rows = [
+    { name: 'base', value: tokens.layout.minWidth.value, usage: 'The phone layout, and the narrowest width every page must work at.' },
+    ...tokens.layout.breakpoints,
+  ]
+  return (
+    <div className="!mt-6 border-t border-rule">
+      {rows.map((b) => (
+        <div key={b.name} className="grid grid-cols-[72px_80px_1fr] items-baseline gap-4 border-b border-rule py-3 md:grid-cols-[96px_96px_1fr]">
+          <span className="font-mono text-code">{b.name === 'base' ? 'none' : `${b.name}:`}</span>
+          <span className="font-mono text-code text-graphite">
+            {b.name === 'base' ? '' : '≥ '}
+            {b.value}
+          </span>
+          <span className="text-small text-graphite">{b.usage}</span>
         </div>
       ))}
     </div>

@@ -24,7 +24,7 @@ type Tokens = {
   }
   spacing: { tokens: Token[] }
   tracking: { tokens: Token[] }
-  layout: { maxSize: number; bars: Token[]; measures: Token[] }
+  layout: { maxSize: number; minWidth: { value: string }; breakpoints: Token[]; bars: Token[]; measures: Token[] }
   radius: { tokens: Token[] }
   shape: { tokens: Token[] }
 }
@@ -101,6 +101,7 @@ const themeLines: string[] = [
   '  --drop-shadow-*: initial;',
   '  --text-shadow-*: initial;',
   '  --container-*: initial;',
+  '  --breakpoint-*: initial;',
   '',
 ]
 for (const [key, stack] of Object.entries(tokens.type.families)) themeLines.push(`  --font-${key}: ${stack};`)
@@ -138,6 +139,11 @@ for (let n = 1; n <= tokens.layout.maxSize; n++) {
 // Bars: fixed chrome whose height other things offset from (h-header, top-header).
 for (const b of tokens.layout.bars) themeLines.push(`  --height-${b.name}: ${b.value}; --inset-${b.name}: ${b.value};`)
 for (const m of tokens.layout.measures) themeLines.push(`  --container-${m.name}: ${m.value};`)
+// Breakpoints: mobile-first min-widths, all in px so Tailwind can order them.
+for (const b of tokens.layout.breakpoints) {
+  if (!b.value.endsWith('px')) throw new Error(`breakpoint ${b.name} must be in px`)
+  themeLines.push(`  --breakpoint-${b.name}: ${b.value};`)
+}
 for (const name of Object.keys(color)) themeLines.push(`  --color-${name}: var(--${name});`)
 for (const name of Object.keys(shadcnMap)) themeLines.push(`  --color-${name}: var(--${name});`)
 

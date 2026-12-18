@@ -42,7 +42,7 @@ function Home() {
       <section className="grid items-end gap-12 border-b border-rule py-12 md:grid-cols-2 md:py-24">
         <div>
           <span className="font-pixel text-pixel-label text-graphite">DESIGN SYSTEM</span>
-          <h1 className="mt-3 text-hero md:text-hero-large">
+          <h1 className="mt-3 text-display sm:text-hero md:text-hero-large">
             Blade
             <br />
             Instruments
@@ -81,7 +81,7 @@ function Home() {
           <span className="font-pixel text-pixel-label text-graphite">USE IT</span>
           <p className="mt-2 text-small text-graphite">In any shadcn project.</p>
         </div>
-        <div className="max-w-column">
+        <div className="min-w-0 max-w-column">
           <p>Install the theme to give every shadcn component the Blade Instruments palette, type stacks and square corners, in light and dark.</p>
           <Command className="mt-4">{`npx shadcn@latest add ${SITE_URL}/r/theme.json`}</Command>
           <p className="mt-4 text-small text-graphite">

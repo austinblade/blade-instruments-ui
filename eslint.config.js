@@ -14,11 +14,13 @@ const note =
   'Standards live in tokens/tokens.json and the Foundations pages. ' +
   'If a value is genuinely missing, add a token there and run `pnpm tokens`; do not work round the theme.'
 
-// Two standards no theme can express, because Tailwind builds them in:
+// Three standards no theme can express, because Tailwind builds them in:
 // - white and black are colour names @shadcn/lint always accepts, but they have
 //   no dark-theme twin (the same gap the sibling driver-ds repo closes this way);
 // - border, ring, outline and divide widths are bare numbers, not theme keys,
-//   and every line in this system is the 1px hairline.
+//   and every line in this system is the 1px hairline;
+// - arbitrary breakpoints (min-[400px]:, max-[...]:) are variants, which
+//   no-arbitrary-values doesn't check. Selector variants like [&_a]: stay allowed.
 const rawClass = (pattern, message) =>
   ['Literal', 'TemplateElement'].map((node) => ({
     selector: `${node}[${node === 'Literal' ? 'value' : 'value.raw'}=/${pattern}/]`,
@@ -33,6 +35,10 @@ const restricted = [
   ...rawClass(
     '(^|[\\s:])(border(-[xytrblse])?|ring|outline|divide-[xy])-([2-9]|[1-9]\\d+)\\b',
     'Borders and rules are always the 1px hairline: use border, ring, outline or divide-x/y with no width.',
+  ),
+  ...rawClass(
+    '(^|[\\s:])(min|max)-\\[[^\\]]*\\]:',
+    'Breakpoints are sm: md: lg: xl: only (tokens/tokens.json). If something does not fit at 320px, step it down below sm:.',
   ),
 ]
 
@@ -58,7 +64,7 @@ export default defineConfig([
           message:
             '"{{className}}" is not in the Blade Instruments theme. Spacing is 0, px, 1, 2, 3, 4, 6, 8, 12, 16, 24 ' +
             '(4 to 96px), so use the nearest step. Widths and heights are 1 to 96; frames are max-w-page, ' +
-            'max-w-measure, max-w-column, max-w-lede, max-w-dialog, max-w-mark. Type is the text-* styles ' +
+            'max-w-measure, max-w-column, max-w-lede, max-w-dialog, max-w-mark. Breakpoints are sm: md: lg: xl:. Type is the text-* styles ' +
             '(src/styles/tokens.css), weights font-normal and font-medium, corners square, no shadows.',
         },
       ],

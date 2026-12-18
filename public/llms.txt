@@ -136,6 +136,12 @@ Padding, margin, gap and offsets use only this scale. In Tailwind the step is th
 
 Widths and heights can be any whole step of the grid, from `h-1` to `h-96`. Wider frames use named measures: `max-w-page`, `max-w-measure` and the rest in `tokens/tokens.json`.
 
+## Breakpoints
+
+Layouts are mobile-first: unprefixed classes are the phone layout, and each prefix applies from its width up. Every page has to work at 320px with no sideways scroll, which is what a 1280px window looks like at 400% zoom (WCAG 1.4.10, Reflow). Four breakpoints and no more; `2xl:` and arbitrary ones like `min-[400px]:` don't exist in this theme.
+
+If something doesn't fit at 320px, change the thing, not the breakpoints: step it down a size below `sm:`, as the home page hero does.
+
 ## Corners, borders, depth
 
 - **No rounded corners.** Radius is 0 everywhere.

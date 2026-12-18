@@ -19,6 +19,10 @@ export const tokens = raw as unknown as {
   }
   spacing: { tokens: { name: string; value: string; usage: string }[] }
   shape: { tokens: { name: string; value: string; usage: string }[] }
+  layout: {
+    minWidth: { value: string; usage: string }
+    breakpoints: { name: string; value: string; usage: string }[]
+  }
 }
 
 export const colorByName = Object.fromEntries(tokens.color.tokens.map((t) => [t.name, t]))
