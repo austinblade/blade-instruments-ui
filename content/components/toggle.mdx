@@ -1,8 +1,49 @@
 ---
 title: "Toggle"
-description: "A button that stays pressed. Use it for a state that is visible in the result - bold text, a pinned panel - not for a setting the user cannot see the effect of."
+description: "A button that stays pressed. Use it for a state you can see in the result, like bold text or a pinned panel, not for a setting whose effect is out of sight."
 ---
 
 <Install item="toggle" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Pressed is the well with a line round it, so it reads apart from a hover. An icon-only toggle is square and needs an `aria-label`.
+
+```tsx example
+<Toggle aria-label="Bold"><BoldIcon /></Toggle>
+<Toggle aria-label="Italic" defaultPressed><ItalicIcon /></Toggle>
+<Toggle aria-label="Underline" disabled><UnderlineIcon /></Toggle>
+```
+
+`outline` has a border at rest, for a toggle that stands on its own.
+
+```tsx example
+<Toggle variant="outline" aria-label="Italic"><ItalicIcon /></Toggle>
+<Toggle variant="outline" defaultPressed><BoldIcon />Bold</Toggle>
+```
+
+Three sizes: 32, 40 and 48px tall, like Button.
+
+```tsx example
+<Toggle size="sm" variant="outline" aria-label="Bold"><BoldIcon /></Toggle>
+<Toggle variant="outline" aria-label="Bold"><BoldIcon /></Toggle>
+<Toggle size="lg" variant="outline" aria-label="Bold"><BoldIcon /></Toggle>
+```
+
+## Accessibility
+
+- It's a button with `aria-pressed`, so screen readers announce it as a toggle button, pressed or not.
+- The label names the thing, not the action: "Bold", not "Make bold". The pressed state says whether it's on.
+- Disabled is graphite text, never opacity.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'variant', options: ['default', 'outline'], default: 'default', description: 'Bare at rest, or with a graphite border.' },
+    { name: 'size', options: ['sm', 'default', 'lg'], default: 'default', description: '32, 40 or 48px tall. Square when the only child is an icon.' },
+    { name: 'pressed', options: ['boolean'], description: 'Controlled pressed state. Pair it with onPressedChange, or use defaultPressed.' },
+  ]}
+/>
+
+Toggle passes its props to the Radix Toggle root, a `button`. `toggleVariants` is exported for Toggle Group and your own controls.

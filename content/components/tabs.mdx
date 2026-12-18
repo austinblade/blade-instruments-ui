@@ -1,8 +1,85 @@
 ---
 title: "Tabs"
-description: "Switches between panels that are peers of one another. All the content stays on the same page - if a tab changes the URL to a different page, you want links."
+description: "Switches between panels that are peers. Everything stays on the same page; if a tab would go to another page, use links."
 ---
 
 <Install item="tabs" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The default list is a track in the well, with the active tab in paper.
+
+```tsx example
+<Tabs defaultValue="account" className="w-full sm:w-96">
+  <TabsList>
+    <TabsTrigger value="account">Account</TabsTrigger>
+    <TabsTrigger value="password">Password</TabsTrigger>
+    <TabsTrigger value="team" disabled>Team</TabsTrigger>
+  </TabsList>
+  <TabsContent value="account">Your name and email, as your team sees them.</TabsContent>
+  <TabsContent value="password">Change your password. You'll be signed out everywhere else.</TabsContent>
+</Tabs>
+```
+
+`line` is lighter, for sections of a page: a 1px ink line over the list's rule.
+
+```tsx example
+<Tabs defaultValue="overview" className="w-full sm:w-96">
+  <TabsList variant="line">
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="activity">Activity</TabsTrigger>
+    <TabsTrigger value="settings">Settings</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview">1,284 requests in the last 24 hours.</TabsContent>
+  <TabsContent value="activity">Jane deployed to production 20 minutes ago.</TabsContent>
+  <TabsContent value="settings">This project is private.</TabsContent>
+</Tabs>
+```
+
+`pill` is for views over one list. There's no track, and a row too long for its space scrolls sideways instead of wrapping.
+
+```tsx example
+<Tabs defaultValue="review" className="w-full sm:w-96">
+  <TabsList variant="pill">
+    <TabsTrigger value="authored">Authored by me</TabsTrigger>
+    <TabsTrigger value="review">Review requests</TabsTrigger>
+    <TabsTrigger value="involves">Involves me</TabsTrigger>
+    <TabsTrigger value="assigned">Assigned to me</TabsTrigger>
+  </TabsList>
+  <TabsContent value="review" className="text-graphite">4 pull requests wait on your review.</TabsContent>
+</Tabs>
+```
+
+With `orientation="vertical"` the list stands at the side of its panel.
+
+```tsx example
+<Tabs defaultValue="general" orientation="vertical" className="w-full sm:w-96">
+  <TabsList variant="line">
+    <TabsTrigger value="general">General</TabsTrigger>
+    <TabsTrigger value="members">Members</TabsTrigger>
+    <TabsTrigger value="billing">Billing</TabsTrigger>
+  </TabsList>
+  <TabsContent value="general">Name, slug and visibility.</TabsContent>
+  <TabsContent value="members">Three members.</TabsContent>
+  <TabsContent value="billing">Paid monthly.</TabsContent>
+</Tabs>
+```
+
+## Accessibility
+
+- The arrow keys move between tabs along the list's orientation, and Home and End jump to the ends. Tab moves into the panel.
+- The panel takes focus, with the same 1px ring as everything else, so a panel with nothing focusable in it can still be reached.
+- A disabled tab is skipped by the keyboard. At rest it looks like any inactive tab, so say why it's unavailable nearby.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'variant', options: ['default', 'line', 'pill'], default: 'default', description: 'On TabsList. A track, a ruled line, or pills over a list.' },
+    { name: 'orientation', options: ['horizontal', 'vertical'], default: 'horizontal', description: 'On Tabs. Sets the layout and which arrow keys move between tabs.' },
+    { name: 'defaultValue', options: ['string'], description: 'On Tabs. The tab open at first. Use value and onValueChange to control it.' },
+    { name: 'activationMode', options: ['automatic', 'manual'], default: 'automatic', description: 'On Tabs. Whether focusing a tab opens it, or Enter or Space has to.' },
+  ]}
+/>
+
+Each part passes its props to the Radix Tabs part it wraps. `tabsListVariants` is exported for lists you build yourself.

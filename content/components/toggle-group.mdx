@@ -1,8 +1,58 @@
 ---
 title: "Toggle Group"
-description: ""
+description: "Toggles that belong together. With type single it's a segmented control; with type multiple, a row of independent toggles."
 ---
 
 <Install item="toggle-group" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+`type="single"` keeps one item pressed at a time, like a set of radio buttons.
+
+```tsx example
+<ToggleGroup type="single" defaultValue="center" aria-label="Text alignment">
+  <ToggleGroupItem value="left" aria-label="Align left"><AlignLeftIcon /></ToggleGroupItem>
+  <ToggleGroupItem value="center" aria-label="Align centre"><AlignCenterIcon /></ToggleGroupItem>
+  <ToggleGroupItem value="right" aria-label="Align right"><AlignRightIcon /></ToggleGroupItem>
+</ToggleGroup>
+```
+
+`type="multiple"` lets each item be pressed on its own.
+
+```tsx example
+<ToggleGroup type="multiple" variant="outline" defaultValue={['bold']} aria-label="Text style">
+  <ToggleGroupItem value="bold" aria-label="Bold"><BoldIcon /></ToggleGroupItem>
+  <ToggleGroupItem value="italic" aria-label="Italic"><ItalicIcon /></ToggleGroupItem>
+  <ToggleGroupItem value="underline" aria-label="Underline"><UnderlineIcon /></ToggleGroupItem>
+</ToggleGroup>
+```
+
+At `spacing={0}` the items join into one control and share their borders.
+
+```tsx example
+<ToggleGroup type="single" variant="outline" spacing={0} defaultValue="month" aria-label="Range">
+  <ToggleGroupItem value="day">Day</ToggleGroupItem>
+  <ToggleGroupItem value="week">Week</ToggleGroupItem>
+  <ToggleGroupItem value="month">Month</ToggleGroupItem>
+</ToggleGroup>
+```
+
+## Accessibility
+
+- The group is one tab stop. The arrow keys move between items along its orientation.
+- Label the group with `aria-label`, and each icon-only item too.
+- With type single the items are announced as radio buttons; with type multiple, as toggle buttons.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'type', options: ['single', 'multiple'], description: 'One item pressed at a time, or any number. Required.' },
+    { name: 'variant', options: ['default', 'outline'], default: 'default', description: "Every item's variant, as on Toggle." },
+    { name: 'size', options: ['sm', 'default', 'lg'], default: 'default', description: "Every item's size, as on Toggle." },
+    { name: 'spacing', options: ['0', '1', '2', '3', '4'], default: '2', description: 'The gap between items, as a spacing step. 0 joins them.' },
+    { name: 'orientation', options: ['horizontal', 'vertical'], default: 'horizontal', description: 'The layout, and which arrow keys move between items.' },
+  ]}
+/>
+
+ToggleGroup passes its props to the Radix Toggle Group root, and ToggleGroupItem to its item.

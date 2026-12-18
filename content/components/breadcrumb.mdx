@@ -1,8 +1,76 @@
 ---
 title: "Breadcrumb"
-description: "Shows where the current page sits in the hierarchy. The last crumb is the page itself and is not a link - `BreadcrumbPage` marks it `aria-current`."
+description: "Shows where the current page sits in the hierarchy. The last crumb is the page itself, so it isn't a link."
 ---
 
 <Install item="breadcrumb" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Ancestors are links. `BreadcrumbPage` is the current page and is marked `aria-current`.
+
+```tsx example
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem><BreadcrumbLink href="/components/button">Components</BreadcrumbLink></BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem><BreadcrumbPage>Breadcrumb</BreadcrumbPage></BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+A separator takes any icon as its child.
+
+```tsx example
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>
+    <BreadcrumbSeparator><SlashIcon /></BreadcrumbSeparator>
+    <BreadcrumbItem><BreadcrumbLink href="/components/button">Components</BreadcrumbLink></BreadcrumbItem>
+    <BreadcrumbSeparator><SlashIcon /></BreadcrumbSeparator>
+    <BreadcrumbItem><BreadcrumbPage>Breadcrumb</BreadcrumbPage></BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+A long trail can fold its middle into `BreadcrumbEllipsis`. Make the fold something that opens, like a menu of the skipped levels, and label it.
+
+```tsx example
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <DropdownMenu>
+        <DropdownMenuTrigger aria-label="Show 3 more levels"><BreadcrumbEllipsis /></DropdownMenuTrigger>
+        <DropdownMenuContent align="start">
+          <DropdownMenuItem>Workspace</DropdownMenuItem>
+          <DropdownMenuItem>Projects</DropdownMenuItem>
+          <DropdownMenuItem>Design system</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem><BreadcrumbPage>Tokens</BreadcrumbPage></BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+## Accessibility
+
+- The trail is a `nav` labelled Breadcrumb, around an ordered list.
+- Separators and the ellipsis are hidden from screen readers. Whatever wraps the ellipsis needs its own label.
+- The current page carries `aria-current="page"` and is plain text, not a link to itself.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'asChild', options: ['boolean'], default: 'false', description: "On BreadcrumbLink. Styles its child instead, such as your router's link." },
+    { name: 'children', options: ['ReactNode'], default: 'chevron', description: 'On BreadcrumbSeparator. The icon between crumbs.' },
+  ]}
+/>
+
+Every part passes the props of the element it renders: `nav`, `ol`, `li`, `a` or `span`.

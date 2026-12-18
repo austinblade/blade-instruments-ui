@@ -1,8 +1,56 @@
 ---
 title: "Collapsible"
-description: "One section that opens and closes. It is the unstyled half of Accordion - reach for it when you need the behaviour but your own chrome."
+description: "One section that opens and closes. It's the unstyled half of Accordion: use it when you want the behaviour with your own chrome."
 ---
 
 <Install item="collapsible" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The trigger is usually a Button, with `asChild`. Collapsible draws nothing of its own.
+
+```tsx example
+<Collapsible className="grid gap-2 sm:w-80">
+  <CollapsibleTrigger asChild>
+    <Button variant="outline" className="w-fit">Show details<ChevronsUpDownIcon /></Button>
+  </CollapsibleTrigger>
+  <CollapsibleContent>
+    <p className="border p-3 text-small text-graphite">Closed content leaves the page, so nothing inside it can be tabbed to or found until it opens.</p>
+  </CollapsibleContent>
+</Collapsible>
+```
+
+A first row can stay in view, with the rest behind the trigger.
+
+```tsx example
+<Collapsible className="grid gap-2 sm:w-80">
+  <div className="flex items-center justify-between gap-4">
+    <p className="text-small font-medium">Jane starred 3 repositories</p>
+    <CollapsibleTrigger asChild>
+      <Button variant="ghost" size="icon-sm" aria-label="Show all repositories"><ChevronsUpDownIcon /></Button>
+    </CollapsibleTrigger>
+  </div>
+  <div className="border px-4 py-2 font-mono text-code">radix-ui/primitives</div>
+  <CollapsibleContent className="grid gap-2">
+    <div className="border px-4 py-2 font-mono text-code">radix-ui/colors</div>
+    <div className="border px-4 py-2 font-mono text-code">radix-ui/icons</div>
+  </CollapsibleContent>
+</Collapsible>
+```
+
+## Accessibility
+
+- The trigger gets `aria-expanded` and `aria-controls`. An icon-only trigger needs an `aria-label` that says what opens.
+- Closed content is removed, not hidden, so it can't be searched with find in page. Use `forceMount` on the content if it must stay.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'open', options: ['boolean'], description: 'Controlled open state. Pair it with onOpenChange.' },
+    { name: 'defaultOpen', options: ['boolean'], default: 'false', description: 'Open at first, uncontrolled.' },
+    { name: 'disabled', options: ['boolean'], default: 'false', description: 'The trigger stops responding.' },
+  ]}
+/>
+
+Each part passes its props to the Radix Collapsible part it wraps. `CollapsibleTrigger` and `CollapsibleContent` take `asChild`.

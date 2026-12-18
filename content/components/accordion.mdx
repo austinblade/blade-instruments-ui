@@ -1,8 +1,65 @@
 ---
 title: "Accordion"
-description: "Collapsible sections that hide detail until it is asked for. Good for FAQs and long settings pages; bad for content people need to compare, since only one part is visible at a time."
+description: "Sections that hide detail until it is asked for. Good for FAQs and long settings pages, bad for anything people need to compare, since only one part shows at a time."
 ---
 
 <Install item="accordion" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+With `type="single"` and `collapsible`, opening one section closes the others, and the open one can be closed again.
+
+```tsx example
+<Accordion type="single" collapsible defaultValue="item-1" className="sm:w-96">
+  <AccordionItem value="item-1">
+    <AccordionTrigger>Is it accessible?</AccordionTrigger>
+    <AccordionContent>Yes. Each heading holds a real button, and it follows the WAI-ARIA accordion pattern.</AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="item-2">
+    <AccordionTrigger>Can several sections be open at once?</AccordionTrigger>
+    <AccordionContent>Set type to multiple. With type single, opening one closes the others.</AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="item-3">
+    <AccordionTrigger>Does it animate?</AccordionTrigger>
+    <AccordionContent>The height opens and closes, from a size the primitive measures. Reduced motion turns it off.</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+With `type="multiple"`, each section opens on its own. `defaultValue` is then a list.
+
+```tsx example
+<Accordion type="multiple" defaultValue={['billing', 'team']} className="sm:w-96">
+  <AccordionItem value="billing">
+    <AccordionTrigger>Billing</AccordionTrigger>
+    <AccordionContent>Invoices go to the account owner on the first of the month.</AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="team">
+    <AccordionTrigger>Team</AccordionTrigger>
+    <AccordionContent>Three members. Only owners can invite people.</AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="archive" disabled>
+    <AccordionTrigger>Archive</AccordionTrigger>
+    <AccordionContent>Nothing archived yet.</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+## Accessibility
+
+- Each trigger is a button inside a heading, with `aria-expanded` and `aria-controls` set for you.
+- Enter and Space open and close a section. Up, Down, Home and End move between triggers.
+- A disabled section's trigger is graphite and skipped by the keyboard. Say why somewhere nearby.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'type', options: ['single', 'multiple'], description: 'One section open at a time, or any number. Required.' },
+    { name: 'collapsible', options: ['boolean'], default: 'false', description: 'With type single, lets the open section close again.' },
+    { name: 'defaultValue', options: ['string', 'string[]'], description: 'The section, or sections, open at first. Use value and onValueChange to control it.' },
+    { name: 'disabled', options: ['boolean'], default: 'false', description: 'On Accordion or an AccordionItem: the trigger stops responding.' },
+  ]}
+/>
+
+Each part passes its props to the Radix Accordion part it wraps.

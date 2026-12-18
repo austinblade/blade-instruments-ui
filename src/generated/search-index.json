@@ -167,8 +167,21 @@
     "section": "components",
     "slug": "accordion",
     "title": "Accordion",
-    "description": "Collapsible sections that hide detail until it is asked for. Good for FAQs and long settings pages; bad for content people need to compare, since only one part is visible at a time.",
-    "headings": []
+    "description": "Sections that hide detail until it is asked for. Good for FAQs and long settings pages, bad for anything people need to compare, since only one part shows at a time.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -223,8 +236,21 @@
     "section": "components",
     "slug": "breadcrumb",
     "title": "Breadcrumb",
-    "description": "Shows where the current page sits in the hierarchy. The last crumb is the page itself and is not a link - `BreadcrumbPage` marks it `aria-current`.",
-    "headings": []
+    "description": "Shows where the current page sits in the hierarchy. The last crumb is the page itself, so it isn't a link.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -269,8 +295,21 @@
     "section": "components",
     "slug": "button-group",
     "title": "Button Group",
-    "description": "Joins buttons into one control, squaring off the inner corners. Use it for actions on the same object - a split button, a toolbar cluster, an input with an attached action.",
-    "headings": []
+    "description": "Joins buttons into one control. Use it for actions on the same thing: a split button, a cluster in a toolbar, an input with an action attached.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -290,8 +329,21 @@
     "section": "components",
     "slug": "carousel",
     "title": "Carousel",
-    "description": "A horizontal or vertical slider built on Embla. Embla's own options go through `opts` - loop, alignment and drag-free scrolling are its settings, not ours.",
-    "headings": []
+    "description": "Slides that move one view at a time, built on Embla. Embla's own options, like loop and alignment, go through opts.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -311,8 +363,21 @@
     "section": "components",
     "slug": "collapsible",
     "title": "Collapsible",
-    "description": "One section that opens and closes. It is the unstyled half of Accordion - reach for it when you need the behaviour but your own chrome.",
-    "headings": []
+    "description": "One section that opens and closes. It's the unstyled half of Accordion: use it when you want the behaviour with your own chrome.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -360,8 +425,17 @@
     "section": "components",
     "slug": "direction",
     "title": "Direction",
-    "description": "",
-    "headings": []
+    "description": "Tells the components inside it which way text runs. Set it once at the root of a right-to-left app.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -486,15 +560,41 @@
     "section": "components",
     "slug": "navigation-menu",
     "title": "Navigation Menu",
-    "description": "A site-level menu bar whose items open panels of links. Everything inside is a link to somewhere else - for a menu of commands, use Dropdown Menu.",
-    "headings": []
+    "description": "A site's menu bar, whose items open panels of links. Everything inside goes somewhere else; for a menu of commands, use Dropdown Menu.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
     "slug": "pagination",
     "title": "Pagination",
-    "description": "Page-by-page navigation through a long list. These are real links, so give each page a URL - that is what makes a result shareable and the back button work.",
-    "headings": []
+    "description": "Page-by-page navigation through a long list. These are real links, so give each page a URL: that's what makes a result shareable and the back button work.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -528,15 +628,41 @@
     "section": "components",
     "slug": "resizable",
     "title": "Resizable",
-    "description": "Draggable split panes. Sizes are percentages, the handles are keyboard operable with the arrow keys, and layouts can be persisted with `autoSaveId`.",
-    "headings": []
+    "description": "Panes split by a handle you can drag. The handles work with the arrow keys too, and a layout can be saved with useDefaultLayout.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
     "slug": "scroll-area",
     "title": "Scroll Area",
-    "description": "A scroll container with a consistent, styled scrollbar across platforms. Native scrolling is kept underneath, so momentum, keyboard and trackpad behaviour are unchanged.",
-    "headings": []
+    "description": "A scroll container with the same scrollbar on every platform. Native scrolling stays underneath, so momentum, keyboard and trackpad all behave as usual.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -633,8 +759,21 @@
     "section": "components",
     "slug": "tabs",
     "title": "Tabs",
-    "description": "Switches between panels that are peers of one another. All the content stays on the same page - if a tab changes the URL to a different page, you want links.",
-    "headings": []
+    "description": "Switches between panels that are peers. Everything stays on the same page; if a tab would go to another page, use links.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
@@ -647,15 +786,41 @@
     "section": "components",
     "slug": "toggle",
     "title": "Toggle",
-    "description": "A button that stays pressed. Use it for a state that is visible in the result - bold text, a pinned panel - not for a setting the user cannot see the effect of.",
-    "headings": []
+    "description": "A button that stays pressed. Use it for a state you can see in the result, like bold text or a pinned panel, not for a setting whose effect is out of sight.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",
     "slug": "toggle-group",
     "title": "Toggle Group",
-    "description": "",
-    "headings": []
+    "description": "Toggles that belong together. With type single it's a segmented control; with type multiple, a row of independent toggles.",
+    "headings": [
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "accessibility",
+        "text": "Accessibility"
+      },
+      {
+        "id": "api",
+        "text": "API"
+      }
+    ]
   },
   {
     "section": "components",

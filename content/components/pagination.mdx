@@ -1,8 +1,47 @@
 ---
 title: "Pagination"
-description: "Page-by-page navigation through a long list. These are real links, so give each page a URL - that is what makes a result shareable and the back button work."
+description: "Page-by-page navigation through a long list. These are real links, so give each page a URL: that's what makes a result shareable and the back button work."
 ---
 
 <Install item="pagination" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The current page is outlined and marked `aria-current`. Previous and Next drop their words below `sm`, keeping the arrows.
+
+```tsx example
+<Pagination>
+  <PaginationContent>
+    <PaginationItem><PaginationPrevious href="?page=1" /></PaginationItem>
+    <PaginationItem><PaginationLink href="?page=1">1</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationLink href="?page=2" isActive>2</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationLink href="?page=3">3</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationEllipsis /></PaginationItem>
+    <PaginationItem><PaginationNext href="?page=3" /></PaginationItem>
+  </PaginationContent>
+</Pagination>
+```
+
+Wired to state, it shows the current page and its neighbours. At either end, the arrow is marked `aria-disabled`.
+
+```tsx example
+<PaginationDemo />
+```
+
+## Accessibility
+
+- The list is a `nav` labelled Pagination. Previous and Next are labelled "Go to previous page" and "Go to next page", which still holds when their words are hidden.
+- Each page is a link of at least 40px square.
+- The ellipsis is hidden from screen readers. It stands for pages that aren't listed, so nothing is lost.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'isActive', options: ['boolean'], default: 'false', description: 'On PaginationLink. The current page: outlined, with aria-current="page".' },
+    { name: 'size', options: ['sm', 'default', 'lg', 'icon-sm', 'icon', 'icon-lg'], default: 'icon', description: "On PaginationLink. A Button size. Previous and Next use default." },
+    { name: 'text', options: ['string'], description: 'On PaginationPrevious and PaginationNext. The word beside the arrow: Previous or Next.' },
+  ]}
+/>
+
+PaginationLink, PaginationPrevious and PaginationNext are links styled with Button, and pass `a` props through. The rest pass the props of the element they render.

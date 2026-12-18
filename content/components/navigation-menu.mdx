@@ -1,8 +1,113 @@
 ---
 title: "Navigation Menu"
-description: "A site-level menu bar whose items open panels of links. Everything inside is a link to somewhere else - for a menu of commands, use Dropdown Menu."
+description: "A site's menu bar, whose items open panels of links. Everything inside goes somewhere else; for a menu of commands, use Dropdown Menu."
 ---
 
 <Install item="navigation-menu" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Triggers open panels of links in one shared viewport under the bar.
+
+```tsx example
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Components</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <ul className="grid w-64 gap-1 p-1 sm:w-96 sm:grid-cols-2">
+          <li>
+            <NavigationMenuLink href="/components/accordion">
+              <div>
+                <div className="font-medium">Accordion</div>
+                <p className="text-graphite">Sections that open one at a time.</p>
+              </div>
+            </NavigationMenuLink>
+          </li>
+          <li>
+            <NavigationMenuLink href="/components/tabs">
+              <div>
+                <div className="font-medium">Tabs</div>
+                <p className="text-graphite">Switch between panels that are peers.</p>
+              </div>
+            </NavigationMenuLink>
+          </li>
+          <li>
+            <NavigationMenuLink href="/components/breadcrumb">
+              <div>
+                <div className="font-medium">Breadcrumb</div>
+                <p className="text-graphite">Where this page sits.</p>
+              </div>
+            </NavigationMenuLink>
+          </li>
+          <li>
+            <NavigationMenuLink href="/components/pagination">
+              <div>
+                <div className="font-medium">Pagination</div>
+                <p className="text-graphite">Page by page through a list.</p>
+              </div>
+            </NavigationMenuLink>
+          </li>
+        </ul>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Foundations</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <ul className="grid w-48 gap-1 p-1">
+          <li><NavigationMenuLink href="/foundations/color">Color</NavigationMenuLink></li>
+          <li><NavigationMenuLink href="/foundations/type">Type</NavigationMenuLink></li>
+          <li><NavigationMenuLink href="/foundations/voice">Voice</NavigationMenuLink></li>
+        </ul>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>
+```
+
+A link with no panel sits in the bar with the trigger's look:
+
+```tsx
+<NavigationMenuItem>
+  <NavigationMenuLink href="/pricing" className={navigationMenuTriggerStyle()}>
+    Pricing
+  </NavigationMenuLink>
+</NavigationMenuItem>
+```
+
+With `viewport={false}`, each panel opens under its own trigger and sizes itself.
+
+```tsx example
+<NavigationMenu viewport={false}>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Foundations</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <ul className="grid w-48 gap-1 p-1">
+          <li><NavigationMenuLink href="/foundations/color">Color</NavigationMenuLink></li>
+          <li><NavigationMenuLink href="/foundations/type">Type</NavigationMenuLink></li>
+          <li><NavigationMenuLink href="/foundations/voice">Voice</NavigationMenuLink></li>
+        </ul>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>
+```
+
+## Accessibility
+
+- Triggers are buttons with `aria-expanded`. Enter, Space or Down opens a panel; Tab moves into it and Escape closes it.
+- Panels open on hover too, but nothing is reachable only by hover.
+- Mark the current page's link with `active`, which sets `aria-current="page"`.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'viewport', options: ['boolean'], default: 'true', description: 'On NavigationMenu. Share one viewport under the bar, or open each panel under its trigger.' },
+    { name: 'active', options: ['boolean'], default: 'false', description: 'On NavigationMenuLink. The current page: the well behind it, and aria-current.' },
+    { name: 'delayDuration', options: ['number'], default: '200', description: 'On NavigationMenu. Milliseconds of hover before a panel opens.' },
+  ]}
+/>
+
+Each part passes its props to the Radix Navigation Menu part it wraps. `navigationMenuTriggerStyle()` gives a plain link the trigger's look.

@@ -1,8 +1,43 @@
 ---
 title: "Direction"
-description: ""
+description: "Tells the components inside it which way text runs. Set it once at the root of a right-to-left app."
 ---
 
 <Install item="direction" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+`DirectionProvider` sets the reading direction for every Radix part inside it: the arrow keys in tabs and toggle groups, and which side menus open on. It doesn't flip the layout, so set `dir` on the HTML too.
+
+```tsx example
+<div dir="rtl">
+  <DirectionProvider dir="rtl">
+    <ToggleGroup type="single" variant="outline" spacing={0} defaultValue="day" aria-label="Range">
+      <ToggleGroupItem value="day">Day</ToggleGroupItem>
+      <ToggleGroupItem value="week">Week</ToggleGroupItem>
+      <ToggleGroupItem value="month">Month</ToggleGroupItem>
+    </ToggleGroup>
+  </DirectionProvider>
+</div>
+```
+
+In an app, wrap the root once:
+
+```tsx
+<html dir="rtl">
+  <body>
+    <DirectionProvider dir="rtl">{children}</DirectionProvider>
+  </body>
+</html>
+```
+
+`useDirection()` reads the current direction, for a component of your own that needs to know.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'dir', options: ['ltr', 'rtl'], description: 'The reading direction. Required.' },
+    { name: 'direction', options: ['ltr', 'rtl'], description: 'The same, under the name some ported code uses. dir is the one to write.' },
+  ]}
+/>

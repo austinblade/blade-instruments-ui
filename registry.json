@@ -225,7 +225,7 @@
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "Collapsible sections that hide detail until it is asked for. Good for FAQs and long settings pages; bad for content people need to compare, since only one part is visible at a time.",
+      "description": "Sections that hide detail until it is asked for. Good for FAQs and long settings pages, bad for anything people need to compare, since only one part shows at a time.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/accordion",
       "dependencies": [
         "lucide-react@1.54.0",
@@ -385,7 +385,7 @@
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",
-      "description": "Shows where the current page sits in the hierarchy. The last crumb is the page itself and is not a link - `BreadcrumbPage` marks it `aria-current`.",
+      "description": "Shows where the current page sits in the hierarchy. The last crumb is the page itself, so it isn't a link.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/breadcrumb",
       "dependencies": [
         "lucide-react@1.54.0",
@@ -445,7 +445,7 @@
       "name": "button-group",
       "type": "registry:ui",
       "title": "Button Group",
-      "description": "Joins buttons into one control, squaring off the inner corners. Use it for actions on the same object - a split button, a toolbar cluster, an input with an attached action.",
+      "description": "Joins buttons into one control. Use it for actions on the same thing: a split button, a cluster in a toolbar, an input with an action attached.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/button-group",
       "dependencies": [
         "class-variance-authority@0.7.1",
@@ -507,7 +507,7 @@
       "name": "carousel",
       "type": "registry:ui",
       "title": "Carousel",
-      "description": "A horizontal or vertical slider built on Embla. Embla's own options go through `opts` - loop, alignment and drag-free scrolling are its settings, not ours.",
+      "description": "Slides that move one view at a time, built on Embla. Embla's own options, like loop and alignment, go through opts.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/carousel",
       "dependencies": [
         "embla-carousel-react@8.6.0",
@@ -567,7 +567,7 @@
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
-      "description": "One section that opens and closes. It is the unstyled half of Accordion - reach for it when you need the behaviour but your own chrome.",
+      "description": "One section that opens and closes. It's the unstyled half of Accordion: use it when you want the behaviour with your own chrome.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/collapsible",
       "dependencies": [
         "radix-ui@1.9.1"
@@ -737,7 +737,7 @@
       "name": "direction",
       "type": "registry:ui",
       "title": "Direction",
-      "description": "",
+      "description": "Tells the components inside it which way text runs. Set it once at the root of a right-to-left app.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/direction",
       "dependencies": [
         "radix-ui@1.9.1"
@@ -1090,7 +1090,7 @@
       "name": "navigation-menu",
       "type": "registry:ui",
       "title": "Navigation Menu",
-      "description": "A site-level menu bar whose items open panels of links. Everything inside is a link to somewhere else - for a menu of commands, use Dropdown Menu.",
+      "description": "A site's menu bar, whose items open panels of links. Everything inside goes somewhere else; for a menu of commands, use Dropdown Menu.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/navigation-menu",
       "dependencies": [
         "class-variance-authority@0.7.1",
@@ -1111,7 +1111,7 @@
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
-      "description": "Page-by-page navigation through a long list. These are real links, so give each page a URL - that is what makes a result shareable and the back button work.",
+      "description": "Page-by-page navigation through a long list. These are real links, so give each page a URL: that's what makes a result shareable and the back button work.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/pagination",
       "dependencies": [
         "lucide-react@1.54.0"
@@ -1209,7 +1209,7 @@
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable",
-      "description": "Draggable split panes. Sizes are percentages, the handles are keyboard operable with the arrow keys, and layouts can be persisted with `autoSaveId`.",
+      "description": "Panes split by a handle you can drag. The handles work with the arrow keys too, and a layout can be saved with useDefaultLayout.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/resizable",
       "dependencies": [
         "class-variance-authority@0.7.1",
@@ -1229,7 +1229,7 @@
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll Area",
-      "description": "A scroll container with a consistent, styled scrollbar across platforms. Native scrolling is kept underneath, so momentum, keyboard and trackpad behaviour are unchanged.",
+      "description": "A scroll container with the same scrollbar on every platform. Native scrolling stays underneath, so momentum, keyboard and trackpad all behave as usual.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/scroll-area",
       "dependencies": [
         "class-variance-authority@0.7.1",
@@ -1514,7 +1514,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Switches between panels that are peers of one another. All the content stays on the same page - if a tab changes the URL to a different page, you want links.",
+      "description": "Switches between panels that are peers. Everything stays on the same page; if a tab would go to another page, use links.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/tabs",
       "dependencies": [
         "class-variance-authority@0.7.1",
@@ -1551,7 +1551,7 @@
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
-      "description": "A button that stays pressed. Use it for a state that is visible in the result - bold text, a pinned panel - not for a setting the user cannot see the effect of.",
+      "description": "A button that stays pressed. Use it for a state you can see in the result, like bold text or a pinned panel, not for a setting whose effect is out of sight.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/toggle",
       "dependencies": [
         "class-variance-authority@0.7.1",
@@ -1571,7 +1571,7 @@
       "name": "toggle-group",
       "type": "registry:ui",
       "title": "Toggle Group",
-      "description": "",
+      "description": "Toggles that belong together. With type single it's a segmented control; with type multiple, a row of independent toggles.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/toggle-group",
       "dependencies": [
         "class-variance-authority@0.7.1",

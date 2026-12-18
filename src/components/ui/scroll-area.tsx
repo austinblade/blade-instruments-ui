@@ -3,14 +3,14 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 import { ScrollArea as ScrollAreaPrimitive } from 'radix-ui'
 
-// Whether a scroll region is framed is the page's decision, but it is always
-// the same frame, so the system holds it rather than each caller. The radius
-// has to sit on the root: the viewport below clips to `rounded-[inherit]`.
+// Native scrolling with one scrollbar everywhere: a square thumb in a hairline
+// gutter. Whether the region is framed is the page's call, but it is always
+// the same frame. Docs: ui.bladeinstruments.com/components/scroll-area
 const scrollAreaVariants = cva('relative', {
   variants: {
     variant: {
       default: '',
-      outline: 'rounded-md border',
+      outline: 'border',
     },
   },
   defaultVariants: {
@@ -31,9 +31,10 @@ function ScrollArea({
       className={cn(scrollAreaVariants({ variant, className }))}
       {...props}
     >
+      {/* The root clips, so the focus ring is drawn just inside the edge. */}
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
-        className="size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1"
+        className="size-full focus-visible:outline focus-visible:-outline-offset-1 focus-visible:outline-ring"
       >
         {children}
       </ScrollAreaPrimitive.Viewport>
@@ -54,14 +55,16 @@ function ScrollBar({
       data-orientation={orientation}
       orientation={orientation}
       className={cn(
-        'flex touch-none p-px transition-colors select-none data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent',
+        'flex touch-none p-px select-none',
+        'data-[orientation=horizontal]:h-2 data-[orientation=horizontal]:flex-col data-[orientation=horizontal]:border-t data-[orientation=horizontal]:border-t-transparent',
+        'data-[orientation=vertical]:h-full data-[orientation=vertical]:w-2 data-[orientation=vertical]:border-l data-[orientation=vertical]:border-l-transparent',
         className,
       )}
       {...props}
     >
       <ScrollAreaPrimitive.ScrollAreaThumb
         data-slot="scroll-area-thumb"
-        className="relative flex-1 rounded-full bg-border"
+        className="relative flex-1 bg-rule hover:bg-graphite"
       />
     </ScrollAreaPrimitive.ScrollAreaScrollbar>
   )

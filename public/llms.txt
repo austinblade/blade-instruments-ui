@@ -217,9 +217,15 @@ The cast is open-ended: characters get created, some come back often, and some a
 
 ## Accordion
 
-Collapsible sections that hide detail until it is asked for. Good for FAQs and long settings pages; bad for content people need to compare, since only one part is visible at a time.
+Sections that hide detail until it is asked for. Good for FAQs and long settings pages, bad for anything people need to compare, since only one part shows at a time.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+With `type="single"` and `collapsible`, opening one section closes the others, and the open one can be closed again.
+
+```tsx example
+
+Each part passes its props to the Radix Accordion part it wraps.
 
 ## Activity bar
 
@@ -265,9 +271,23 @@ Porting from driver-ds. Examples coming.
 
 ## Breadcrumb
 
-Shows where the current page sits in the hierarchy. The last crumb is the page itself and is not a link - `BreadcrumbPage` marks it `aria-current`.
+Shows where the current page sits in the hierarchy. The last crumb is the page itself, so it isn't a link.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Ancestors are links. `BreadcrumbPage` is the current page and is marked `aria-current`.
+
+```tsx example
+
+    
+    </BreadcrumbSeparator>
+    </BreadcrumbSeparator>
+    
+    </DropdownMenuTrigger>
+        
+    
+
+Every part passes the props of the element it renders: `nav`, `ol`, `li`, `a` or `span`.
 
 ## Bubble
 
@@ -311,9 +331,30 @@ Native `<button>` props pass through.
 
 ## Button Group
 
-Joins buttons into one control, squaring off the inner corners. Use it for actions on the same object - a split button, a toolbar cluster, an input with an attached action.
+Joins buttons into one control. Use it for actions on the same thing: a split button, a cluster in a toolbar, an input with an action attached.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Neighbours share a border, so outline buttons read as one control.
+
+```tsx example
+Copy</Button>
+  Archive</Button>
+  Delete</Button>
+</ButtonGroup>
+```
+
+`orientation="vertical"` stacks them.
+
+```tsx example
+</Button>
+    </DropdownMenuTrigger>
+    
+  </ButtonGroup>
+  
+  
+
+ButtonGroup and ButtonGroupText pass `div` props through. ButtonGroupSeparator takes Separator's, and is vertical unless told otherwise, for a row.
 
 ## Calendar
 
@@ -329,9 +370,44 @@ Porting from driver-ds. Examples coming.
 
 ## Carousel
 
-A horizontal or vertical slider built on Embla. Embla's own options go through `opts` - loop, alignment and drag-free scrolling are its settings, not ours.
+Slides that move one view at a time, built on Embla. Embla's own options, like loop and alignment, go through opts.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Previous and next sit 48px outside the frame, so leave room for them on either side.
+
+```tsx example
+
+  
+</Carousel>
+```
+
+There's no items-per-view prop: give each item a basis instead. `align: 'start'` keeps the first one flush.
+
+```tsx example
+
+  
+</Carousel>
+```
+
+With `orientation="vertical"` the slides move up and down, and the buttons sit above and below. Give the content a height.
+
+```tsx example
+
+  
+</Carousel>
+```
+
+## Accessibility
+
+- The carousel is a region with `aria-roledescription="carousel"`, and each slide a group described as a slide. Give the carousel an `aria-label`.
+- With focus inside, the arrow keys along its axis move between slides.
+- Previous and next are labelled buttons, disabled at either end unless it loops.
+- Nothing moves on its own. If you add an autoplay plugin, add a way to pause it.
+
+## API
+
+Carousel, CarouselContent and CarouselItem pass `div` props through. CarouselPrevious and CarouselNext are Buttons (outline, `icon-sm`) and take Button's props. `useCarousel` reads the context from inside.
 
 ## Chart
 
@@ -347,9 +423,22 @@ Porting from driver-ds. Examples coming.
 
 ## Collapsible
 
-One section that opens and closes. It is the unstyled half of Accordion - reach for it when you need the behaviour but your own chrome.
+One section that opens and closes. It's the unstyled half of Accordion: use it when you want the behaviour with your own chrome.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The trigger is usually a Button, with `asChild`. Collapsible draws nothing of its own.
+
+```tsx example
+</Button>
+  </CollapsibleTrigger>
+  </Button>
+    </CollapsibleTrigger>
+  </div>
+  <div className="border px-4 py-2 font-mono text-code">radix-ui/primitives</div>
+  
+
+Each part passes its props to the Radix Collapsible part it wraps. `CollapsibleTrigger` and `CollapsibleContent` take `asChild`.
 
 ## Combobox
 
@@ -389,9 +478,14 @@ Porting from driver-ds. Examples coming.
 
 ## Direction
 
+Tells the components inside it which way text runs. Set it once at the root of a right-to-left app.
 
+## Examples
 
-Porting from driver-ds. Examples coming.
+`DirectionProvider` sets the reading direction for every Radix part inside it: the arrow keys in tabs and toggle groups, and which side menus open on. It doesn't flip the layout, so set `dir` on the HTML too.
+
+```tsx example
+<div dir="rtl">
 
 ## Drawer
 
@@ -497,15 +591,47 @@ Porting from driver-ds. Examples coming.
 
 ## Navigation Menu
 
-A site-level menu bar whose items open panels of links. Everything inside is a link to somewhere else - for a menu of commands, use Dropdown Menu.
+A site's menu bar, whose items open panels of links. Everything inside goes somewhere else; for a menu of commands, use Dropdown Menu.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Triggers open panels of links in one shared viewport under the bar.
+
+```tsx example
+
+Each part passes its props to the Radix Navigation Menu part it wraps. `navigationMenuTriggerStyle()` gives a plain link the trigger's look.
 
 ## Pagination
 
-Page-by-page navigation through a long list. These are real links, so give each page a URL - that is what makes a result shareable and the back button work.
+Page-by-page navigation through a long list. These are real links, so give each page a URL: that's what makes a result shareable and the back button work.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The current page is outlined and marked `aria-current`. Previous and Next drop their words below `sm`, keeping the arrows.
+
+```tsx example
+</PaginationItem>
+    </PaginationItem>
+    </PaginationItem>
+  </PaginationContent>
+</Pagination>
+```
+
+Wired to state, it shows the current page and its neighbours. At either end, the arrow is marked `aria-disabled`.
+
+```tsx example
+
+```
+
+## Accessibility
+
+- The list is a `nav` labelled Pagination. Previous and Next are labelled "Go to previous page" and "Go to next page", which still holds when their words are hidden.
+- Each page is a link of at least 40px square.
+- The ellipsis is hidden from screen readers. It stands for pages that aren't listed, so nothing is lost.
+
+## API
+
+PaginationLink, PaginationPrevious and PaginationNext are links styled with Button, and pass `a` props through. The rest pass the props of the element they render.
 
 ## Popover
 
@@ -533,15 +659,42 @@ Porting from driver-ds. Examples coming.
 
 ## Resizable
 
-Draggable split panes. Sizes are percentages, the handles are keyboard operable with the arrow keys, and layouts can be persisted with `autoSaveId`.
+Panes split by a handle you can drag. The handles work with the arrow keys too, and a layout can be saved with useDefaultLayout.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A group fills its parent, so size the parent. It lays its panels out along `orientation`, with a handle between each pair. Sizes are strings: `"35%"` is a percentage, while a bare number is pixels. `withHandle` adds a grip.
+
+```tsx example
+<div className="h-48 w-full sm:w-96">
+  
+    
+    
+        
+
+Each part passes its props to the react-resizable-panels part it wraps: `Group`, `Panel` and `Separator`.
 
 ## Scroll Area
 
-A scroll container with a consistent, styled scrollbar across platforms. Native scrolling is kept underneath, so momentum, keyboard and trackpad behaviour are unchanged.
+A scroll container with the same scrollbar on every platform. Native scrolling stays underneath, so momentum, keyboard and trackpad all behave as usual.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Give it a height and it scrolls what doesn't fit. `variant="outline"` frames it.
+
+```tsx example
+
+</ScrollArea>
+```
+
+## Accessibility
+
+- Scrolling is native, so current browsers let the keyboard reach a scrolling region even with nothing focusable in it. Its 1px ring is drawn just inside the edge, since the frame clips.
+- Name the region with `aria-label` when its contents don't make clear what it is.
+
+## API
+
+ScrollArea passes its props to the Radix Scroll Area root.
 
 ## Select
 
@@ -623,9 +776,15 @@ Porting from driver-ds. Examples coming.
 
 ## Tabs
 
-Switches between panels that are peers of one another. All the content stays on the same page - if a tab changes the URL to a different page, you want links.
+Switches between panels that are peers. Everything stays on the same page; if a tab would go to another page, use links.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The default list is a track in the well, with the active tab in paper.
+
+```tsx example
+
+Each part passes its props to the Radix Tabs part it wraps. `tabsListVariants` is exported for lists you build yourself.
 
 ## Textarea
 
@@ -635,15 +794,72 @@ Porting from driver-ds. Examples coming.
 
 ## Toggle
 
-A button that stays pressed. Use it for a state that is visible in the result - bold text, a pinned panel - not for a setting the user cannot see the effect of.
+A button that stays pressed. Use it for a state you can see in the result, like bold text or a pinned panel, not for a setting whose effect is out of sight.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Pressed is the well with a line round it, so it reads apart from a hover. An icon-only toggle is square and needs an `aria-label`.
+
+```tsx example
+</Toggle>
+</Toggle>
+</Toggle>
+```
+
+`outline` has a border at rest, for a toggle that stands on its own.
+
+```tsx example
+</Toggle>
+Bold</Toggle>
+```
+
+Three sizes: 32, 40 and 48px tall, like Button.
+
+```tsx example
+</Toggle>
+</Toggle>
+</Toggle>
+```
+
+## Accessibility
+
+- It's a button with `aria-pressed`, so screen readers announce it as a toggle button, pressed or not.
+- The label names the thing, not the action: "Bold", not "Make bold". The pressed state says whether it's on.
+- Disabled is graphite text, never opacity.
+
+## API
+
+Toggle passes its props to the Radix Toggle root, a `button`. `toggleVariants` is exported for Toggle Group and your own controls.
 
 ## Toggle Group
 
+Toggles that belong together. With type single it's a segmented control; with type multiple, a row of independent toggles.
 
+## Examples
 
-Porting from driver-ds. Examples coming.
+`type="single"` keeps one item pressed at a time, like a set of radio buttons.
+
+```tsx example
+</ToggleGroupItem>
+  </ToggleGroupItem>
+  </ToggleGroupItem>
+</ToggleGroup>
+```
+
+`type="multiple"` lets each item be pressed on its own.
+
+```tsx example
+</ToggleGroupItem>
+  </ToggleGroupItem>
+  </ToggleGroupItem>
+</ToggleGroup>
+```
+
+At `spacing={0}` the items join into one control and share their borders.
+
+```tsx example
+
+ToggleGroup passes its props to the Radix Toggle Group root, and ToggleGroupItem to its item.
 
 ## Tooltip
 

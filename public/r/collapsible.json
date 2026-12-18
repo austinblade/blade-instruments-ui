@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "collapsible",
   "title": "Collapsible",
-  "description": "One section that opens and closes. It is the unstyled half of Accordion - reach for it when you need the behaviour but your own chrome.",
+  "description": "One section that opens and closes. It's the unstyled half of Accordion: use it when you want the behaviour with your own chrome.",
   "dependencies": [
     "radix-ui@1.9.1"
   ],

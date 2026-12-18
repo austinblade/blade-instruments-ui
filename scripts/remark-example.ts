@@ -8,10 +8,14 @@ type Processor = { parse: (source: string) => MdNode }
 
 // JSX on consecutive lines parses as one paragraph of inline elements. Lift
 // them out (dropping the whitespace between) so each is its own flex item.
-const unwrap = (nodes: MdNode[]) =>
-  nodes.flatMap((n) =>
-    n.type === 'paragraph' ? (n.children ?? []).filter((c) => c.type !== 'text' || c.value?.trim()) : [n],
-  )
+// The same goes inside nested JSX: a fence is JSX, not prose, so a paragraph
+// anywhere in it is an artefact (and a <p> inside an <h3> or a <button>).
+const unwrap = (nodes: MdNode[]): MdNode[] =>
+  nodes.flatMap((n) => {
+    if (n.type === 'paragraph') return (n.children ?? []).filter((c) => c.type !== 'text' || c.value?.trim())
+    if (n.type === 'mdxJsxFlowElement' && n.children) return [{ ...n, children: unwrap(n.children) }]
+    return [n]
+  })
 
 // Typed loosely so this file needs no unified or mdast types of its own: `this`
 // is the MDX processor, so parse() understands JSX.

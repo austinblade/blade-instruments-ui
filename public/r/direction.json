@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "direction",
   "title": "Direction",
-  "description": "",
+  "description": "Tells the components inside it which way text runs. Set it once at the root of a right-to-left app.",
   "dependencies": [
     "radix-ui@1.9.1"
   ],

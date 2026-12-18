@@ -1,8 +1,85 @@
 ---
 title: "Button Group"
-description: "Joins buttons into one control, squaring off the inner corners. Use it for actions on the same object - a split button, a toolbar cluster, an input with an attached action."
+description: "Joins buttons into one control. Use it for actions on the same thing: a split button, a cluster in a toolbar, an input with an action attached."
 ---
 
 <Install item="button-group" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Neighbours share a border, so outline buttons read as one control.
+
+```tsx example
+<ButtonGroup aria-label="File actions">
+  <Button variant="outline"><CopyIcon />Copy</Button>
+  <Button variant="outline"><ArchiveIcon />Archive</Button>
+  <Button variant="outline"><TrashIcon />Delete</Button>
+</ButtonGroup>
+```
+
+`orientation="vertical"` stacks them.
+
+```tsx example
+<ButtonGroup orientation="vertical" aria-label="Zoom">
+  <Button variant="outline" size="sm">Zoom in</Button>
+  <Button variant="outline" size="sm">Fit</Button>
+  <Button variant="outline" size="sm">Zoom out</Button>
+</ButtonGroup>
+```
+
+A split button puts the main action beside a menu of its variants. A filled button keeps its notch, so if one is filled, it goes last.
+
+```tsx example
+<ButtonGroup>
+  <Button variant="outline">Deploy</Button>
+  <DropdownMenu>
+    <DropdownMenuTrigger asChild>
+      <Button variant="outline" size="icon" aria-label="More deploy options"><ChevronDownIcon /></Button>
+    </DropdownMenuTrigger>
+    <DropdownMenuContent align="end">
+      <DropdownMenuItem>Deploy to preview</DropdownMenuItem>
+      <DropdownMenuItem>Deploy to production</DropdownMenuItem>
+    </DropdownMenuContent>
+  </DropdownMenu>
+</ButtonGroup>
+```
+
+`ButtonGroupText` attaches a label to an input, and groups nest with a gap between them.
+
+```tsx example
+<ButtonGroup>
+  <ButtonGroup>
+    <ButtonGroupText>https://</ButtonGroupText>
+    <Input placeholder="example.com" aria-label="Domain" className="w-32 sm:w-48" />
+  </ButtonGroup>
+  <ButtonGroup>
+    <Button variant="outline">Verify</Button>
+  </ButtonGroup>
+</ButtonGroup>
+```
+
+Between buttons without borders of their own, `ButtonGroupSeparator` draws the rule.
+
+```tsx example
+<ButtonGroup>
+  <Button variant="ghost">Undo</Button>
+  <ButtonGroupSeparator />
+  <Button variant="ghost">Redo</Button>
+</ButtonGroup>
+```
+
+## Accessibility
+
+- The group has `role="group"`. Give it an `aria-label` when the buttons' shared purpose isn't plain from them.
+- Each button stays its own tab stop. The focused one is raised so its ring isn't covered by a neighbour.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'orientation', options: ['horizontal', 'vertical'], default: 'horizontal', description: 'On ButtonGroup. A row or a column.' },
+    { name: 'asChild', options: ['boolean'], default: 'false', description: 'On ButtonGroupText. Styles its child instead, such as a label.' },
+  ]}
+/>
+
+ButtonGroup and ButtonGroupText pass `div` props through. ButtonGroupSeparator takes Separator's, and is vertical unless told otherwise, for a row.

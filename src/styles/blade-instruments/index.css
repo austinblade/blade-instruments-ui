@@ -134,36 +134,41 @@
   .doc > * + * {
     margin-top: var(--space-4);
   }
-  .doc h2 {
+  /* Prose headings only: a component's own heading (anything with a data-slot,
+     like an accordion's) sets itself. */
+  .doc h2:not([data-slot]) {
     @apply text-heading scroll-mt-24;
     margin-top: var(--space-8);
     padding-top: var(--space-6);
     border-top: 1px solid var(--rule);
   }
-  .doc h3 {
+  .doc h3:not([data-slot]) {
     @apply text-subhead scroll-mt-24;
     margin-top: var(--space-7);
   }
-  .doc h2 + *,
-  .doc h3 + * {
+  .doc h2:not([data-slot]) + *,
+  .doc h3:not([data-slot]) + * {
     margin-top: var(--space-3);
   }
   .doc p,
   .doc li {
     max-width: 68ch;
   }
-  .doc ul {
+  /* Prose lists only, like prose links below: a list that is a component
+     (anything with a data-slot: breadcrumb, pagination) or sits inside one
+     (a navigation menu's panel) styles itself. */
+  .doc ul:not([data-slot], [data-slot] *) {
     list-style: none;
     padding: 0;
   }
-  .doc ul > li {
+  .doc ul:not([data-slot], [data-slot] *) > li {
     position: relative;
     padding-left: var(--space-5);
   }
-  .doc ul > li + li {
+  .doc ul:not([data-slot], [data-slot] *) > li + li {
     margin-top: var(--space-2);
   }
-  .doc ul > li::before {
+  .doc ul:not([data-slot], [data-slot] *) > li::before {
     content: '';
     position: absolute;
     left: 4px;
@@ -172,14 +177,14 @@
     height: 4px;
     background: var(--graphite);
   }
-  .doc ol {
+  .doc ol:not([data-slot], [data-slot] *) {
     list-style: decimal;
     padding-left: var(--space-5);
   }
-  .doc ol > li + li {
+  .doc ol:not([data-slot], [data-slot] *) > li + li {
     margin-top: var(--space-2);
   }
-  .doc ol > li::marker {
+  .doc ol:not([data-slot], [data-slot] *) > li::marker {
     font-family: var(--font-pixel);
     color: var(--graphite);
   }

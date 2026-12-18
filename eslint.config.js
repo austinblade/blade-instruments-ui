@@ -66,21 +66,6 @@ export default defineConfig([
     'src/components/ui/sparkline.tsx',
     'src/components/ui/chart.tsx',
 
-    // navigation
-    'src/components/ui/accordion.tsx',
-    'src/components/ui/collapsible.tsx',
-    'src/components/ui/tabs.tsx',
-    'src/components/ui/breadcrumb.tsx',
-    'src/components/ui/pagination.tsx',
-    'src/components/ui/navigation-menu.tsx',
-    'src/components/ui/scroll-area.tsx',
-    'src/components/ui/resizable.tsx',
-    'src/components/ui/toggle.tsx',
-    'src/components/ui/toggle-group.tsx',
-    'src/components/ui/button-group.tsx',
-    'src/components/ui/carousel.tsx',
-    'src/components/ui/direction.tsx',
-
     // conversation
     'src/components/ui/data-table.tsx',
     'src/components/ui/attachment.tsx',

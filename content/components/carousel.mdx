@@ -1,8 +1,72 @@
 ---
 title: "Carousel"
-description: "A horizontal or vertical slider built on Embla. Embla's own options go through `opts` - loop, alignment and drag-free scrolling are its settings, not ours."
+description: "Slides that move one view at a time, built on Embla. Embla's own options, like loop and alignment, go through opts."
 ---
 
 <Install item="carousel" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Previous and next sit 48px outside the frame, so leave room for them on either side.
+
+```tsx example
+<Carousel aria-label="Gallery" className="mx-12 w-32 sm:w-48">
+  <CarouselContent>
+    <CarouselItem><div className="flex aspect-square items-center justify-center border text-heading">1</div></CarouselItem>
+    <CarouselItem><div className="flex aspect-square items-center justify-center border text-heading">2</div></CarouselItem>
+    <CarouselItem><div className="flex aspect-square items-center justify-center border text-heading">3</div></CarouselItem>
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+</Carousel>
+```
+
+There's no items-per-view prop: give each item a basis instead. `align: 'start'` keeps the first one flush.
+
+```tsx example
+<Carousel aria-label="Gallery" opts={{ align: 'start' }} className="mx-12 w-32 sm:w-96">
+  <CarouselContent>
+    <CarouselItem className="sm:basis-1/3"><div className="flex aspect-square items-center justify-center border text-heading">1</div></CarouselItem>
+    <CarouselItem className="sm:basis-1/3"><div className="flex aspect-square items-center justify-center border text-heading">2</div></CarouselItem>
+    <CarouselItem className="sm:basis-1/3"><div className="flex aspect-square items-center justify-center border text-heading">3</div></CarouselItem>
+    <CarouselItem className="sm:basis-1/3"><div className="flex aspect-square items-center justify-center border text-heading">4</div></CarouselItem>
+    <CarouselItem className="sm:basis-1/3"><div className="flex aspect-square items-center justify-center border text-heading">5</div></CarouselItem>
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+</Carousel>
+```
+
+With `orientation="vertical"` the slides move up and down, and the buttons sit above and below. Give the content a height.
+
+```tsx example
+<Carousel aria-label="Gallery" orientation="vertical" opts={{ align: 'start' }} className="my-12 w-48">
+  <CarouselContent className="h-32">
+    <CarouselItem><div className="flex h-full items-center justify-center border text-heading">1</div></CarouselItem>
+    <CarouselItem><div className="flex h-full items-center justify-center border text-heading">2</div></CarouselItem>
+    <CarouselItem><div className="flex h-full items-center justify-center border text-heading">3</div></CarouselItem>
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+</Carousel>
+```
+
+## Accessibility
+
+- The carousel is a region with `aria-roledescription="carousel"`, and each slide a group described as a slide. Give the carousel an `aria-label`.
+- With focus inside, the arrow keys along its axis move between slides.
+- Previous and next are labelled buttons, disabled at either end unless it loops.
+- Nothing moves on its own. If you add an autoplay plugin, add a way to pause it.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'orientation', options: ['horizontal', 'vertical'], default: 'horizontal', description: 'The axis slides move along, and which arrow keys move them.' },
+    { name: 'opts', options: ['EmblaOptionsType'], description: "Embla's options: loop, align, dragFree and the rest." },
+    { name: 'plugins', options: ['EmblaPluginType[]'], description: 'Embla plugins, such as autoplay.' },
+    { name: 'setApi', options: ['(api) => void'], description: "Hands up Embla's API, to drive the carousel or follow its position." },
+  ]}
+/>
+
+Carousel, CarouselContent and CarouselItem pass `div` props through. CarouselPrevious and CarouselNext are Buttons (outline, `icon-sm`) and take Button's props. `useCarousel` reads the context from inside.

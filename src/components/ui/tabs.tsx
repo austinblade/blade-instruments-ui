@@ -5,34 +5,31 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 import { Tabs as TabsPrimitive } from 'radix-ui'
 
+// Peers on one page. Three looks: a track (default), a ruled line, and pills
+// over a list. The gap between the list and its panel is the component's.
+// Docs: ui.bladeinstruments.com/components/tabs
 function Tabs({ className, orientation = 'horizontal', ...props }: React.ComponentProps<typeof TabsPrimitive.Root>) {
   return (
     <TabsPrimitive.Root
       data-slot="tabs"
-      data-orientation={orientation}
-      className={cn(
-        // gap-5, not gap-2: every caller was adding `pt-3` to the panel on top
-        // of the old gap. The line variant needs the room — its active underline
-        // hangs 5px below the trigger — and the distance between a tab list and
-        // its panel is the component's to decide, not each page's.
-        'group/tabs flex gap-5 data-horizontal:flex-col',
-        className,
-      )}
+      orientation={orientation}
+      className={cn('group/tabs flex gap-4 data-[orientation=horizontal]:flex-col', className)}
       {...props}
     />
   )
 }
 
 const tabsListVariants = cva(
-  'group/tabs-list inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground group-data-horizontal/tabs:h-8 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none',
+  'group/tabs-list inline-flex w-fit items-center justify-center text-graphite group-data-[orientation=vertical]/tabs:h-fit group-data-[orientation=vertical]/tabs:flex-col group-data-[orientation=vertical]/tabs:items-stretch',
   {
     variants: {
       variant: {
-        default: 'bg-muted',
-        line: 'gap-1 bg-transparent',
-        // A row of views over a list, as GitHub draws them: no track, and the
-        // active tab a muted wash. It scrolls sideways rather than wrapping.
-        pill: 'w-auto max-w-full [scrollbar-width:none] justify-start gap-0.5 overflow-x-auto bg-transparent p-0',
+        default: 'bg-paper-well p-1',
+        // The list's own rule, with the active tab's line drawn over it.
+        line: 'gap-4 group-data-[orientation=horizontal]/tabs:border-b group-data-[orientation=vertical]/tabs:gap-0 group-data-[orientation=vertical]/tabs:border-r',
+        // Views over one list: no track, the active tab a well. A row too long
+        // for its space scrolls sideways rather than wrapping.
+        pill: 'w-auto max-w-full justify-start gap-1 overflow-x-auto',
       },
     },
     defaultVariants: {
@@ -61,11 +58,21 @@ function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPr
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 dark:text-muted-foreground dark:hover:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        'group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent',
-        'data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground',
-        'group-data-[variant=pill]/tabs-list:h-7 group-data-[variant=pill]/tabs-list:flex-none group-data-[variant=pill]/tabs-list:px-2 group-data-[variant=pill]/tabs-list:font-normal group-data-[variant=pill]/tabs-list:data-active:bg-muted dark:group-data-[variant=pill]/tabs-list:data-active:border-transparent dark:group-data-[variant=pill]/tabs-list:data-active:bg-muted',
-        'after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100',
+        'relative inline-flex h-8 flex-1 items-center justify-center gap-2 px-3 text-small font-medium whitespace-nowrap text-graphite',
+        'outline-offset-2 hover:text-ink focus-visible:outline focus-visible:outline-ring',
+        'disabled:cursor-not-allowed disabled:hover:text-graphite data-[state=active]:text-ink',
+        'group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start',
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        // default: the active tab is paper in the well.
+        'group-data-[variant=default]/tabs-list:data-[state=active]:bg-paper',
+        // line: a 1px ink line over the list's rule.
+        'group-data-[variant=line]/tabs-list:h-10 group-data-[variant=line]/tabs-list:flex-none group-data-[variant=line]/tabs-list:px-0',
+        'group-data-[orientation=vertical]/tabs:group-data-[variant=line]/tabs-list:pr-4',
+        'after:absolute after:hidden after:bg-ink group-data-[variant=line]/tabs-list:data-[state=active]:after:block',
+        'group-data-[orientation=horizontal]/tabs:after:inset-x-0 group-data-[orientation=horizontal]/tabs:after:-bottom-px group-data-[orientation=horizontal]/tabs:after:h-px',
+        'group-data-[orientation=vertical]/tabs:after:inset-y-0 group-data-[orientation=vertical]/tabs:after:-right-px group-data-[orientation=vertical]/tabs:after:w-px',
+        // pill: the active tab is a well, the rest sit on the page.
+        'group-data-[variant=pill]/tabs-list:flex-none group-data-[variant=pill]/tabs-list:font-normal group-data-[variant=pill]/tabs-list:data-[state=active]:bg-paper-well',
         className,
       )}
       {...props}
@@ -77,7 +84,7 @@ function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPr
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
-      className={cn('flex-1 text-sm outline-none', className)}
+      className={cn('flex-1 text-body outline-offset-2', className)}
       {...props}
     />
   )

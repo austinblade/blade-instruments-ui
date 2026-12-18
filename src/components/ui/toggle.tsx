@@ -3,18 +3,29 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 import { Toggle as TogglePrimitive } from 'radix-ui'
 
+// A button that stays pressed. On is the well with a line round it, so it
+// reads apart from a hover; disabled is graphite text, never opacity. An
+// icon-only toggle is square. Docs: ui.bladeinstruments.com/components/toggle
 const toggleVariants = cva(
-  "group/toggle inline-flex items-center justify-center gap-1 rounded-lg text-sm font-medium whitespace-nowrap transition-all outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 aria-pressed:bg-muted data-[state=on]:bg-muted dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  [
+    'group/toggle inline-flex shrink-0 items-center justify-center gap-2 border border-transparent font-medium whitespace-nowrap text-ink',
+    'outline-offset-2 focus-visible:outline focus-visible:outline-ring',
+    'enabled:hover:bg-paper-well data-[state=on]:bg-paper-well',
+    'disabled:cursor-not-allowed disabled:text-graphite',
+    'aria-invalid:border-destructive',
+    'has-[>svg:only-child]:aspect-square has-[>svg:only-child]:px-0',
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  ],
   {
     variants: {
       variant: {
-        default: 'bg-transparent',
-        outline: 'border border-input bg-transparent hover:bg-muted',
+        default: 'data-[state=on]:border-graphite',
+        outline: 'border-graphite enabled:hover:border-ink disabled:border-rule data-[state=on]:border-ink',
       },
       size: {
-        default: 'h-8 min-w-8 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
-        sm: "h-7 min-w-7 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        lg: 'h-9 min-w-9 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
+        sm: 'h-8 px-2 text-small',
+        default: 'h-10 px-3 text-body',
+        lg: 'h-12 px-4 text-body',
       },
     },
     defaultVariants: {
@@ -31,7 +42,13 @@ function Toggle({
   ...props
 }: React.ComponentProps<typeof TogglePrimitive.Root> & VariantProps<typeof toggleVariants>) {
   return (
-    <TogglePrimitive.Root data-slot="toggle" className={cn(toggleVariants({ variant, size, className }))} {...props} />
+    <TogglePrimitive.Root
+      data-slot="toggle"
+      data-variant={variant}
+      data-size={size}
+      className={cn(toggleVariants({ variant, size, className }))}
+      {...props}
+    />
   )
 }
 

@@ -1,8 +1,51 @@
 ---
 title: "Scroll Area"
-description: "A scroll container with a consistent, styled scrollbar across platforms. Native scrolling is kept underneath, so momentum, keyboard and trackpad behaviour are unchanged."
+description: "A scroll container with the same scrollbar on every platform. Native scrolling stays underneath, so momentum, keyboard and trackpad all behave as usual."
 ---
 
 <Install item="scroll-area" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Give it a height and it scrolls what doesn't fit. `variant="outline"` frames it.
+
+```tsx example
+<ScrollArea variant="outline" className="h-56 w-48">
+  <div className="p-3">
+    <p className="mb-2 text-small font-medium">Tags</p>
+    {Array.from({ length: 30 }, (_, i) => (
+      <div key={i} className="border-b py-1 font-mono text-code">v1.2.0-beta.{30 - i}</div>
+    ))}
+  </div>
+</ScrollArea>
+```
+
+For a row, add a `ScrollBar` with `orientation="horizontal"`.
+
+```tsx example
+<ScrollArea variant="outline" className="w-full whitespace-nowrap sm:w-96">
+  <div className="flex w-max gap-3 p-3">
+    {Array.from({ length: 12 }, (_, i) => (
+      <div key={i} className="flex size-24 shrink-0 items-center justify-center bg-paper-well text-small">{i + 1}</div>
+    ))}
+  </div>
+  <ScrollBar orientation="horizontal" />
+</ScrollArea>
+```
+
+## Accessibility
+
+- Scrolling is native, so current browsers let the keyboard reach a scrolling region even with nothing focusable in it. Its 1px ring is drawn just inside the edge, since the frame clips.
+- Name the region with `aria-label` when its contents don't make clear what it is.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'variant', options: ['default', 'outline'], default: 'default', description: 'On ScrollArea. Bare, or framed by the 1px rule.' },
+    { name: 'type', options: ['hover', 'scroll', 'auto', 'always'], default: 'hover', description: 'On ScrollArea. When the scrollbars show.' },
+    { name: 'orientation', options: ['vertical', 'horizontal'], default: 'vertical', description: 'On ScrollBar. ScrollArea includes a vertical one.' },
+  ]}
+/>
+
+ScrollArea passes its props to the Radix Scroll Area root.
