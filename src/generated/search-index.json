@@ -117,15 +117,11 @@
   {
     "slug": "mark",
     "title": "Mark",
-    "description": "The wordmark and the BI plate.",
+    "description": "The wordmark.",
     "headings": [
       {
         "id": "wordmark",
         "text": "Wordmark"
-      },
-      {
-        "id": "plate",
-        "text": "Plate"
       },
       {
         "id": "rules",

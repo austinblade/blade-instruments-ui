@@ -29,22 +29,22 @@ export function Search() {
       <Dialog.Trigger asChild>
         <button
           type="button"
-          className="flex h-8 w-44 items-center justify-between border border-rule px-3 text-small text-graphite hover:border-graphite"
+          className="flex h-8 w-24 items-center justify-between sm:w-44 border border-rule px-3 text-small text-graphite hover:border-graphite"
         >
           Search
-          <span className="font-pixel text-pixel-label">⌘K</span>
+          <span className="hidden font-pixel text-pixel-label sm:inline">⌘K</span>
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/20 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
-        <Dialog.Content className="fixed top-[20vh] left-1/2 z-50 w-[min(560px,calc(100vw-32px))] -translate-x-1/2 border border-rule bg-paper">
+        <Dialog.Content className="fixed inset-x-4 top-1/5 z-50 mx-auto max-w-dialog border border-rule bg-paper">
           <Dialog.Title className="sr-only">Search the design system</Dialog.Title>
           <Command label="Search" loop>
             <Command.Input
               placeholder="Color, notch, voice…"
               className="h-12 w-full border-b border-rule bg-transparent px-4 text-body outline-none placeholder:text-graphite"
             />
-            <Command.List className="max-h-[50vh] overflow-y-auto p-2">
+            <Command.List className="max-h-96 overflow-y-auto p-2">
               <Command.Empty className="px-3 py-6 text-center text-small text-graphite">Nothing matches.</Command.Empty>
               {index.map((page) => (
                 <Command.Group

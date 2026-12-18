@@ -31,14 +31,14 @@ function FoundationPage() {
   const next = foundations[i + 1]
 
   return (
-    <div className="mx-auto grid max-w-[1280px] gap-10 px-4 md:grid-cols-[180px_minmax(0,1fr)] md:px-6 xl:grid-cols-[180px_minmax(0,1fr)_180px]">
+    <div className="mx-auto grid max-w-page gap-12 px-4 md:grid-cols-[180px_minmax(0,1fr)] md:px-6 xl:grid-cols-[180px_minmax(0,1fr)_180px]">
       <aside className="hidden md:block">
-        <div className="sticky top-14 py-10">
+        <div className="sticky top-header py-16">
           <Sidebar current={slug} />
         </div>
       </aside>
 
-      <main className="min-w-0 py-10 md:py-16">
+      <main className="min-w-0 py-12 md:py-16">
         <nav aria-label="Foundations" className="-mx-4 mb-8 flex gap-4 overflow-x-auto border-b border-rule px-4 pb-3 text-small md:hidden">
           {foundations.map((x) => (
             <Link
@@ -52,15 +52,15 @@ function FoundationPage() {
             </Link>
           ))}
         </nav>
-        <header className="max-w-[68ch]">
-          <span className="font-pixel text-pixel-label text-graphite">
+        <header className="max-w-measure">
+          <div className="font-pixel text-pixel-label text-graphite">
             FOUNDATIONS · {String(i + 1).padStart(2, '0')}
-          </span>
+          </div>
           <h1 className="text-display mt-2">{f.title}</h1>
           <p className="mt-3 text-subhead font-normal text-graphite">{f.description}</p>
         </header>
 
-        <article className="doc mt-10">
+        <article className="doc mt-12">
           <Content />
         </article>
 
@@ -83,7 +83,7 @@ function FoundationPage() {
       </main>
 
       <aside className="hidden xl:block">
-        <div className="sticky top-14 py-16">
+        <div className="sticky top-header py-16">
           <Toc headings={headings} />
         </div>
       </aside>

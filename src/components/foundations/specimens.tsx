@@ -20,11 +20,11 @@ export function Principles() {
   return (
     <ol className="!mt-6 !list-none !p-0 border-t border-rule">
       {principles.map(([title, body], i) => (
-        <li key={title} className="!mt-0 grid grid-cols-[48px_1fr] gap-4 border-b border-rule py-5 !max-w-none">
+        <li key={title} className="!mt-0 grid grid-cols-[48px_1fr] gap-4 border-b border-rule py-6 !max-w-none">
           <span className="font-pixel text-pixel-large text-graphite">{String(i + 1).padStart(2, '0')}</span>
           <div>
             <div className="text-subhead">{title}</div>
-            <p className="mt-1 text-graphite max-w-[60ch]">{body}</p>
+            <p className="mt-1 max-w-measure text-graphite">{body}</p>
           </div>
         </li>
       ))}
@@ -42,7 +42,7 @@ export function CatalogExample() {
       </div>
       <div className="notch border border-rule bg-paper p-4">
         <PixelLabel>N-007 · 2026-12-18</PixelLabel>
-        <div className="font-serif text-[23px] leading-7 mt-1">I was wrong about SQLite</div>
+        <div className="mt-1 font-serif text-heading font-normal">I was wrong about SQLite</div>
         <p className="text-small text-graphite mt-1">I spent a week assuming I’d outgrow it. I didn’t.</p>
       </div>
     </div>
@@ -64,7 +64,7 @@ export function VoiceExamples() {
       </figure>
       <figure className="border border-rule p-4">
         <PixelLabel>NOTE</PixelLabel>
-        <div className="mt-3 font-serif text-[19px] leading-7">
+        <div className="mt-3 font-serif text-prose">
           <div className="font-medium">N-007: I was wrong about SQLite</div>
           <p>I spent a week assuming I’d outgrow it. I didn’t. Here’s what I measured.</p>
         </div>
@@ -104,7 +104,7 @@ function Swatch({ t }: { t: ColorToken }) {
         <span className="font-medium">{t.name}</span>
         <PixelLabel className={cn(copied === v && 'text-ink')}>{copied === v ? 'COPIED' : 'COPY'}</PixelLabel>
       </div>
-      <div className="font-mono text-[12px] leading-4 text-graphite">
+      <div className="font-mono text-code text-graphite">
         {t.value.light} · {t.value.dark}
       </div>
       <p className="mt-1 text-small text-graphite">{t.usage.split('. ')[0].replace(/\.$/, '')}.</p>
@@ -224,14 +224,14 @@ export function FontFamilies() {
   return (
     <div className="!mt-6 border-t border-rule">
       {families.map(([key, name, job, sample]) => (
-        <div key={key} className="grid gap-2 border-b border-rule py-5 md:grid-cols-[200px_1fr]">
+        <div key={key} className="grid gap-2 border-b border-rule py-6 md:grid-cols-[200px_1fr]">
           <div>
             <div className="font-medium">{name}</div>
-            <div className="font-mono text-[12px] text-graphite">--font-{key}</div>
+            <div className="font-mono text-code text-graphite">--font-{key}</div>
             <p className="mt-1 text-small text-graphite">{job}</p>
           </div>
           <div
-            className={cn('self-center', key === 'pixel' ? 'text-pixel-large' : 'text-[32px] leading-10')}
+            className={cn('self-center', key === 'pixel' ? 'text-pixel-large' : 'text-note-title')}
             style={{ fontFamily: `var(--font-${key})` }}
           >
             {sample}
@@ -249,8 +249,8 @@ export function TypeScale() {
         g.styles.map((s) => (
           <div key={s.name} className="grid items-baseline gap-2 border-b border-rule py-4 md:grid-cols-[200px_1fr]">
             <div>
-              <div className="font-mono text-[12px] text-ink">text-{s.name}</div>
-              <div className="font-mono text-[12px] text-graphite">
+              <div className="font-mono text-code text-ink">text-{s.name}</div>
+              <div className="font-mono text-code text-graphite">
                 {parseInt(s.fontSize)}/{parseInt(s.lineHeight)} · {s.fontWeight}
                 {s.letterSpacing ? ` · ${s.letterSpacing}` : ''}
               </div>
@@ -280,9 +280,11 @@ export function SpacingScale() {
   return (
     <div className="!mt-6 border-t border-rule">
       {tokens.spacing.tokens.map((t) => (
-        <div key={t.name} className="grid grid-cols-[96px_64px_1fr] items-center gap-4 border-b border-rule py-3 md:grid-cols-[96px_64px_120px_1fr]">
-          <span className="font-mono text-[12px]">{t.name}</span>
-          <span className="font-mono text-[12px] text-graphite">{t.value}</span>
+        <div key={t.name} className="grid grid-cols-[96px_96px_1fr] items-center gap-4 border-b border-rule py-3 md:grid-cols-[96px_96px_120px_1fr]">
+          <span className="font-mono text-code">{t.name}</span>
+          <span className="font-mono text-code text-graphite">
+            {t.value} · {parseInt(t.value) / 4}
+          </span>
           <span className="block h-4 bg-ink" style={{ width: t.value }} />
           <span className="hidden text-small text-graphite md:block">{t.usage}</span>
         </div>
@@ -330,26 +332,21 @@ const markFiles = {
     ['wordmark-ink.svg', 'For light grounds', 'light'],
     ['wordmark-paper.svg', 'For dark grounds', 'dark'],
   ],
-  plate: [
-    ['bi-plate-ink.svg', 'Default avatar and favicon', 'light'],
-    ['bi-plate-paper.svg', 'For dark grounds', 'dark'],
-    ['bi-plate-vermilion.svg', 'Rare, loud moments', 'light'],
-  ],
 } as const
 
 export function MarkGallery({ kind }: { kind: keyof typeof markFiles }) {
   return (
-    <div className={cn('!mt-6 grid gap-4', kind === 'plate' ? 'sm:grid-cols-3' : 'md:grid-cols-2')}>
+    <div className="!mt-6 grid gap-4 md:grid-cols-2">
       {markFiles[kind].map(([file, note, ground]) => (
         <div key={file}>
           <div
             className="flex h-40 items-center justify-center border border-rule"
             style={{ background: ground === 'light' ? paper.light : paper.dark }}
           >
-            <img src={`/brand/${file}`} alt="Blade Instruments" className={kind === 'plate' ? 'h-24 w-24 pixelated' : 'w-3/4 max-w-[320px]'} />
+            <img src={`/brand/${file}`} alt="Blade Instruments" className="w-3/4 max-w-mark" />
           </div>
           <div className="mt-2 flex items-baseline justify-between gap-2">
-            <span className="font-mono text-[12px]">{file}</span>
+            <span className="font-mono text-code">{file}</span>
             <a href={`/brand/${file}`} download className="font-pixel text-pixel-label text-indigo underline underline-offset-2">
               SVG
             </a>
@@ -368,10 +365,10 @@ export function CastGrid() {
     <div className="!mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
       {cast.map((m) => (
         <figure key={m.name}>
-          <div className="flex h-44 flex-col items-center justify-center gap-4 border border-rule bg-[#F3EEE2]">
+          <div className="flex h-44 flex-col items-center justify-center gap-4 border border-rule" style={{ background: paper.light }}>
             <Sprite rows={m.sprite} scale={8} label={m.name} />
           </div>
-          <div className="flex h-16 items-center justify-center gap-4 bg-[#1B1C19]">
+          <div className="flex h-16 items-center justify-center gap-4" style={{ background: paper.dark }}>
             <span className="dark contents">
               <Sprite rows={m.sprite} scale={4} />
             </span>

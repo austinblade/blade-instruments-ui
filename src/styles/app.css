@@ -17,8 +17,14 @@
   );
 }
 
-@utility pixelated {
-  image-rendering: pixelated;
+/* The wordmark's full stop: one vermilion square, sized in em so it follows
+   whatever size the wordmark is set at. */
+@utility maker-pixel {
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.1em;
+  background: var(--vermilion);
 }
 
 :root {

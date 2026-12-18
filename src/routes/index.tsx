@@ -38,23 +38,23 @@ function Cover() {
 
 function Home() {
   return (
-    <main className="mx-auto max-w-[1280px] px-4 md:px-6">
-      <section className="grid items-end gap-10 border-b border-rule py-12 md:grid-cols-2 md:py-20">
+    <main className="mx-auto max-w-page px-4 md:px-6">
+      <section className="grid items-end gap-12 border-b border-rule py-12 md:grid-cols-2 md:py-24">
         <div>
           <span className="font-pixel text-pixel-label text-graphite">DESIGN SYSTEM</span>
-          <h1 className="mt-3 text-[56px] leading-[52px] font-medium tracking-[-0.02em] md:text-[80px] md:leading-[76px]">
+          <h1 className="mt-3 text-hero md:text-hero-large">
             Blade
             <br />
             Instruments
           </h1>
-          <p className="mt-5 max-w-[44ch] text-subhead font-normal text-graphite">
+          <p className="mt-4 max-w-lede text-subhead font-normal text-graphite">
             Small, sharp tools and notes from the workbench.
           </p>
         </div>
         <Cover />
       </section>
 
-      <section className="grid gap-10 border-b border-rule py-12 md:grid-cols-[240px_1fr] md:py-16">
+      <section className="grid gap-12 border-b border-rule py-12 md:grid-cols-[240px_1fr] md:py-16">
         <div>
           <span className="font-pixel text-pixel-label text-graphite">FOUNDATIONS</span>
           <p className="mt-2 text-small text-graphite">Everything else is built from these.</p>
@@ -76,12 +76,12 @@ function Home() {
         </ol>
       </section>
 
-      <section className="grid gap-10 border-b border-rule py-12 md:grid-cols-[240px_1fr] md:py-16">
+      <section className="grid gap-12 border-b border-rule py-12 md:grid-cols-[240px_1fr] md:py-16">
         <div>
           <span className="font-pixel text-pixel-label text-graphite">USE IT</span>
           <p className="mt-2 text-small text-graphite">In any shadcn project.</p>
         </div>
-        <div className="max-w-[720px]">
+        <div className="max-w-column">
           <p>Install the theme to give every shadcn component the Blade Instruments palette, type stacks and square corners, in light and dark.</p>
           <Command className="mt-4">{`npx shadcn@latest add ${SITE_URL}/r/theme.json`}</Command>
           <p className="mt-4 text-small text-graphite">
@@ -94,7 +94,7 @@ function Home() {
         </div>
       </section>
 
-      <footer className="flex flex-wrap items-baseline justify-between gap-4 py-10 text-small text-graphite">
+      <footer className="flex flex-wrap items-baseline justify-between gap-4 py-12 text-small text-graphite">
         <Wordmark className="text-ink" />
         <span>
           Open source.{' '}

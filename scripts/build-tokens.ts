@@ -23,6 +23,8 @@ type Tokens = {
     groups: { name: string; family: string; styles: Style[] }[]
   }
   spacing: { tokens: Token[] }
+  tracking: { tokens: Token[] }
+  layout: { maxSize: number; bars: Token[]; measures: Token[] }
   radius: { tokens: Token[] }
   shape: { tokens: Token[] }
 }
@@ -82,8 +84,29 @@ const fontFaces = tokens.type.fonts
   )
   .join('\n')
 
-const themeLines: string[] = []
+// The theme is the standard. Tailwind's default scales are reset, so a class
+// outside tokens.json (p-10, text-xl, rounded-md, bg-red-500) generates no CSS,
+// and `no-unknown-classes` in eslint.config.js fails on it.
+const themeLines: string[] = [
+  '  --spacing: initial;',
+  '  --spacing-*: initial;',
+  '  --color-*: initial;',
+  '  --text-*: initial;',
+  '  --font-weight-*: initial;',
+  '  --tracking-*: initial;',
+  '  --leading-*: initial;',
+  '  --radius-*: initial;',
+  '  --shadow-*: initial;',
+  '  --inset-shadow-*: initial;',
+  '  --drop-shadow-*: initial;',
+  '  --text-shadow-*: initial;',
+  '  --container-*: initial;',
+  '',
+]
 for (const [key, stack] of Object.entries(tokens.type.families)) themeLines.push(`  --font-${key}: ${stack};`)
+// Weights: 400 and 500 only (see the Type page).
+themeLines.push('  --font-weight-normal: 400;', '  --font-weight-medium: 500;')
+for (const t of tokens.tracking.tokens) themeLines.push(`  --tracking-${t.name}: ${t.value};`)
 for (const g of tokens.type.groups) {
   for (const s of g.styles) {
     themeLines.push(`  --text-${s.name}: ${s.fontSize};`)
@@ -93,7 +116,28 @@ for (const g of tokens.type.groups) {
   }
 }
 themeLines.push('  --radius: 0px;')
-themeLines.push('  --spacing: 4px;')
+
+// Spacing: only the scale, keyed the way Tailwind numbers it (px / 4), so p-4 is
+// still 16px and p-16 still 64px, but p-5 and p-10 do not exist. 0 and the
+// hairline are always available.
+const unit = 4
+const step = (px: string) => {
+  const n = parseFloat(px)
+  if (n % unit) throw new Error(`spacing ${px} is off the ${unit}px grid`)
+  return n / unit
+}
+themeLines.push('  --spacing-0: 0px;', '  --spacing-px: 1px;')
+for (const t of tokens.spacing.tokens) themeLines.push(`  --spacing-${step(t.value)}: ${t.value};`)
+
+// Sizes: any whole step of the 4px grid, kept in their own namespaces so they
+// never widen the spacing scale.
+for (let n = 1; n <= tokens.layout.maxSize; n++) {
+  const px = `${n * unit}px`
+  themeLines.push(`  --width-${n}: ${px}; --height-${n}: ${px}; --size-${n}: ${px};`)
+}
+// Bars: fixed chrome whose height other things offset from (h-header, top-header).
+for (const b of tokens.layout.bars) themeLines.push(`  --height-${b.name}: ${b.value}; --inset-${b.name}: ${b.value};`)
+for (const m of tokens.layout.measures) themeLines.push(`  --container-${m.name}: ${m.value};`)
 for (const name of Object.keys(color)) themeLines.push(`  --color-${name}: var(--${name});`)
 for (const name of Object.keys(shadcnMap)) themeLines.push(`  --color-${name}: var(--${name});`)
 

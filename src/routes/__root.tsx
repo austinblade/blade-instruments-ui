@@ -6,6 +6,9 @@ import { Header } from '@/components/site/header'
 import { themeScript } from '@/components/site/theme-toggle'
 import { Sprite } from '@/components/site/sprite'
 import { cast } from '@/lib/cast'
+import { colorByName } from '@/lib/tokens'
+
+const paper = colorByName['paper'].value
 
 export const Route = createRootRoute({
   head: () => ({
@@ -14,12 +17,11 @@ export const Route = createRootRoute({
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { title: 'Blade Instruments UI' },
       { name: 'description', content: 'The Blade Instruments design system. Small, sharp tools and notes from the workbench.' },
-      { name: 'theme-color', content: '#F3EEE2', media: '(prefers-color-scheme: light)' },
-      { name: 'theme-color', content: '#1B1C19', media: '(prefers-color-scheme: dark)' },
+      { name: 'theme-color', content: paper.light, media: '(prefers-color-scheme: light)' },
+      { name: 'theme-color', content: paper.dark, media: '(prefers-color-scheme: dark)' },
     ],
     links: [
       { rel: 'stylesheet', href: appCss },
-      { rel: 'icon', href: '/brand/bi-plate-ink.svg', type: 'image/svg+xml' },
       { rel: 'preload', href: '/fonts/instrument-sans-latin-400-normal.woff2', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
       { rel: 'preload', href: '/fonts/departure-mono-latin-400-normal.woff2', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
     ],
@@ -51,7 +53,7 @@ function RootDocument({ children }: { children: ReactNode }) {
 
 function NotFound() {
   return (
-    <main className="mx-auto flex max-w-[640px] flex-col items-start gap-4 px-6 py-24">
+    <main className="mx-auto flex max-w-column flex-col items-start gap-4 px-6 py-24">
       <Sprite rows={cast[1].sprite} scale={6} label="Cat" />
       <span className="font-pixel text-pixel-label text-graphite">404</span>
       <h1 className="text-display">Nothing here</h1>
