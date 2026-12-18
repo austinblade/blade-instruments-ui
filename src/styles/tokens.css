@@ -1,0 +1,255 @@
+/* Blade Instruments — generated from tokens/tokens.json by scripts/build-tokens.ts. Do not edit. */
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Departure Mono";
+  src: url("/fonts/departure-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-serif: Newsreader, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-pixel: "Departure Mono", "JetBrains Mono", monospace;
+  --text-display: 40px;
+  --text-display--line-height: 44px;
+  --text-display--font-weight: 500;
+  --text-display--letter-spacing: -0.02em;
+  --text-heading: 24px;
+  --text-heading--line-height: 32px;
+  --text-heading--font-weight: 500;
+  --text-heading--letter-spacing: -0.01em;
+  --text-subhead: 20px;
+  --text-subhead--line-height: 28px;
+  --text-subhead--font-weight: 500;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-body--font-weight: 400;
+  --text-small: 14px;
+  --text-small--line-height: 20px;
+  --text-small--font-weight: 400;
+  --text-note-title: 32px;
+  --text-note-title--line-height: 36px;
+  --text-note-title--font-weight: 400;
+  --text-prose: 19px;
+  --text-prose--line-height: 32px;
+  --text-prose--font-weight: 400;
+  --text-code: 14px;
+  --text-code--line-height: 20px;
+  --text-code--font-weight: 400;
+  --text-pixel-label: 11px;
+  --text-pixel-label--line-height: 16px;
+  --text-pixel-label--font-weight: 400;
+  --text-pixel-large: 22px;
+  --text-pixel-large--line-height: 24px;
+  --text-pixel-large--font-weight: 400;
+  --radius: 0px;
+  --spacing: 4px;
+  --color-paper: var(--paper);
+  --color-paper-well: var(--paper-well);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-rule: var(--rule);
+  --color-vermilion: var(--vermilion);
+  --color-celadon: var(--celadon);
+  --color-straw: var(--straw);
+  --color-highlight: var(--highlight);
+  --color-indigo: var(--indigo);
+  --color-rose: var(--rose);
+  --color-pixel-outline: var(--pixel-outline);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  color-scheme: light;
+  --paper: #F3EEE2;
+  --paper-well: #E9E2D2;
+  --ink: #2A2B38;
+  --graphite: #66646C;
+  --rule: #DCD5C5;
+  --vermilion: #AD4137;
+  --celadon: #6F9A8D;
+  --straw: #E9CF95;
+  --highlight: #E9CF95;
+  --indigo: #4F6286;
+  --rose: #C99AA0;
+  --pixel-outline: #2A2B38;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper-well);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-well);
+  --muted-foreground: var(--graphite);
+  --accent: var(--paper-well);
+  --accent-foreground: var(--ink);
+  --destructive: var(--vermilion);
+  --signal: var(--vermilion);
+  --signal-foreground: var(--paper);
+  --border: var(--rule);
+  --input: var(--rule);
+  --ring: var(--indigo);
+  --chart-1: var(--celadon);
+  --chart-2: var(--straw);
+  --chart-3: var(--vermilion);
+  --chart-4: var(--indigo);
+  --chart-5: var(--rose);
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: var(--paper-well);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--rule);
+  --sidebar-ring: var(--indigo);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --notch: 4px;
+  --hairline: 1px;
+  --pixel-unit: 4px;
+  --measure-notes: 66ch;
+}
+
+.dark {
+  color-scheme: dark;
+  --paper: #1B1C19;
+  --paper-well: #252621;
+  --ink: #ECE7D9;
+  --graphite: #9A9A90;
+  --rule: #32332E;
+  --vermilion: #E06A5C;
+  --celadon: #9CC2B6;
+  --straw: #C9A85A;
+  --highlight: #5E5238;
+  --indigo: #9AAAD0;
+  --rose: #D8AEB3;
+  --pixel-outline: #0F100E;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper-well);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-well);
+  --muted-foreground: var(--graphite);
+  --accent: var(--paper-well);
+  --accent-foreground: var(--ink);
+  --destructive: var(--vermilion);
+  --signal: var(--vermilion);
+  --signal-foreground: var(--paper);
+  --border: var(--rule);
+  --input: var(--rule);
+  --ring: var(--indigo);
+  --chart-1: var(--celadon);
+  --chart-2: var(--straw);
+  --chart-3: var(--vermilion);
+  --chart-4: var(--indigo);
+  --chart-5: var(--rose);
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: var(--paper-well);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--rule);
+  --sidebar-ring: var(--indigo);
+}

@@ -1,0 +1,155 @@
+[
+  {
+    "slug": "principles",
+    "title": "Principles",
+    "description": "The five checks every decision passes.",
+    "headings": [
+      {
+        "id": "the-five",
+        "text": "The five"
+      },
+      {
+        "id": "play",
+        "text": "Play"
+      },
+      {
+        "id": "the-catalog",
+        "text": "The catalog"
+      }
+    ]
+  },
+  {
+    "slug": "voice",
+    "title": "Voice",
+    "description": "How Blade Instruments writes.",
+    "headings": [
+      {
+        "id": "four-traits",
+        "text": "Four traits"
+      },
+      {
+        "id": "two-registers",
+        "text": "Two registers"
+      },
+      {
+        "id": "examples",
+        "text": "Examples"
+      },
+      {
+        "id": "mechanics",
+        "text": "Mechanics"
+      },
+      {
+        "id": "words-to-avoid",
+        "text": "Words to avoid"
+      },
+      {
+        "id": "before-publishing",
+        "text": "Before publishing"
+      }
+    ]
+  },
+  {
+    "slug": "color",
+    "title": "Color",
+    "description": "Paper, ink, and a few calm accents.",
+    "headings": [
+      {
+        "id": "interface",
+        "text": "Interface"
+      },
+      {
+        "id": "accents",
+        "text": "Accents"
+      },
+      {
+        "id": "rules",
+        "text": "Rules"
+      },
+      {
+        "id": "contrast",
+        "text": "Contrast"
+      },
+      {
+        "id": "with-shadcn",
+        "text": "With shadcn"
+      }
+    ]
+  },
+  {
+    "slug": "type",
+    "title": "Type",
+    "description": "Four faces, one job each.",
+    "headings": [
+      {
+        "id": "families",
+        "text": "Families"
+      },
+      {
+        "id": "scale",
+        "text": "Scale"
+      },
+      {
+        "id": "rules",
+        "text": "Rules"
+      }
+    ]
+  },
+  {
+    "slug": "space-and-shape",
+    "title": "Space and shape",
+    "description": "The 4px grid, hairlines, and the notch.",
+    "headings": [
+      {
+        "id": "spacing",
+        "text": "Spacing"
+      },
+      {
+        "id": "corners-borders-depth",
+        "text": "Corners, borders, depth"
+      },
+      {
+        "id": "the-notch",
+        "text": "The notch"
+      }
+    ]
+  },
+  {
+    "slug": "mark",
+    "title": "Mark",
+    "description": "The wordmark and the BI plate.",
+    "headings": [
+      {
+        "id": "wordmark",
+        "text": "Wordmark"
+      },
+      {
+        "id": "plate",
+        "text": "Plate"
+      },
+      {
+        "id": "rules",
+        "text": "Rules"
+      }
+    ]
+  },
+  {
+    "slug": "cast",
+    "title": "Cast",
+    "description": "Pixel animals who work in the workshop.",
+    "headings": [
+      {
+        "id": "members",
+        "text": "Members"
+      },
+      {
+        "id": "rules",
+        "text": "Rules"
+      },
+      {
+        "id": "adding-a-character",
+        "text": "Adding a character"
+      }
+    ]
+  }
+]

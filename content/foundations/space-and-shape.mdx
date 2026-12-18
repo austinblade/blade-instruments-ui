@@ -1,0 +1,37 @@
+---
+title: Space and shape
+description: The 4px grid, hairlines, and the notch.
+---
+
+The unit is 4px, and it is also one art pixel at 1×. Spacing, type, layout and character art share one grid.
+
+## Spacing
+
+<SpacingScale />
+
+## Corners, borders, depth
+
+- **No rounded corners.** Radius is 0 everywhere.
+- **Borders are always 1px**, in rule.
+- **No shadows.** Depth comes from paper-well going in, never from cards lifting out.
+
+<DepthExample />
+
+## The notch
+
+A single 4px step cut from the top-right corner of objects you can pick up: instrument cards, note cards, and the one primary action in a view. Nothing else gets it. The notch says "this is a thing," like the corner of an index card.
+
+<NotchDemo />
+
+In CSS, as the `notch` utility in this system:
+
+```css
+clip-path: polygon(
+  0 0,
+  calc(100% - 4px) 0,
+  calc(100% - 4px) 4px,
+  100% 4px,
+  100% 100%,
+  0 100%
+);
+```

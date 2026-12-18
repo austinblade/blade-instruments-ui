@@ -1,0 +1,209 @@
+# Blade Instruments
+
+> Small, sharp tools and notes from the workbench. The Blade Instruments design system: principles, voice, color, type, space and shape, mark, and cast.
+
+## Principles
+
+The five checks every decision passes.
+
+Blade Instruments is a one-person workshop. It makes small, sharp tools, open source and built by hand, and keeps notes on what it learns along the way. Each piece does one job well, says honestly what it is, and is made to last.
+
+## The five
+
+## Play
+
+Play stays restrained. Teenage Engineering discipline, with Playdate-style pixel charm in small, deliberate doses. If something feels louder than that, it is.
+
+## The catalog
+
+Everything Blade Instruments puts out gets a catalog number.
+
+| Kind | Format | Example | What it is |
+|---|---|---|---|
+| Instrument | `BI-NN` | `BI-03 tally` | A tool. Open source, does one job. |
+| Note | `N-NNN` | `N-007 I was wrong about SQLite` | Research, opinions, learnings. |
+
+- Numbers are assigned in order and never reused, including for retired work.
+- The number always comes before the name, set in the pixel face at 11px in graphite. On a catalog card it can take vermilion.
+- Instrument names are lowercase, because they are usually also the command. Note titles are in sentence case.
+
+## Voice
+
+How Blade Instruments writes.
+
+READMEs, notes, posts, release notes and error messages all come from the same voice.
+
+## Four traits
+
+- **Plain.** Short words and short sentences. Jargon only when the reader already uses it.
+- **Precise.** Specifics instead of adjectives. "Parses 2 GB in 4 seconds," not "blazingly fast."
+- **Honest.** Say what it doesn't do. Known limits get their own section.
+- **Dry warmth.** Humor is an understated aside, never a set-up joke. The written equivalent of one pixel out of place.
+
+## Two registers
+
+| | Instruments | Notes |
+|---|---|---|
+| Feels like | A good manual | A lab notebook |
+| Person | Imperative ("Run it.") | First person ("I tried…") |
+| Certainty | Definite | Allowed to be unsure or wrong |
+| Structure | What it does, how to use it, specs, known limits | Question, what I tried, what I learned |
+
+## Examples
+
+## Mechanics
+
+- Sentence case for every heading, button and post.
+- Numbers as numerals: "3 files," not "three files."
+- ISO dates: 2026-12-18.
+- Catalog number before the name: `BI-03 tally`, `N-007`.
+- No exclamation marks.
+- No emoji. The pixel cast is the only "emoji."
+- Contractions are fine: "it's," "doesn't," "I'd."
+
+## Words to avoid
+
+| Skip | Instead |
+|---|---|
+| revolutionary, game-changing, next-gen | Say what changed |
+| seamless, effortless | Say what it does |
+| blazingly fast, lightweight | Give the number |
+| simply, just, easy | Cut it |
+| powerful, robust | Name the capability |
+| Emoji | A cast member, or nothing |
+
+## Before publishing
+
+1. Could a stranger tell what it does from the first line?
+2. Is there a number where there's an adjective?
+3. Does it say what it doesn't do?
+4. Would it still be fine to read in ten years?
+
+## Color
+
+Paper, ink, and a few calm accents.
+
+The interface is nearly monochrome. A small shared set of calm accents, in the spirit of Sanzo Wada's *A Dictionary of Color Combinations*, is available to any piece wherever a color means something. Click any swatch to copy its variable.
+
+## Interface
+
+## Accents
+
+## Rules
+
+- **Dark mode** uses graphite paper with a faint green cast and cream ink. Accents are lifted to hold up on the dark ground.
+- **Vermilion is the loudest color, so it stays rare.** At most one action per view, plus the maker's pixel and real errors.
+- **Text colors are ink, graphite, vermilion and indigo.** In light mode, celadon, straw and rose are fills and marks only, never text on paper.
+- **Links are indigo with a 1px underline**, so they never depend on color alone.
+- **Data runs celadon → straw → vermilion** for good → caution → bad. They also differ in lightness, so the scale still reads without color.
+
+## Contrast
+
+Every text pair passes WCAG AA (4.5:1) in both themes. Ratios are measured against paper and are calculated live from the tokens.
+
+## With shadcn
+
+The brand maps onto shadcn's theme variables, so every shadcn component inherits it. Primary is ink. Vermilion is the separate `signal` role for the single loudest action on a page.
+
+## Type
+
+Four faces, one job each.
+
+Four free, open-source (OFL) faces. Two weights only, 400 and 500: hierarchy comes from size and space, not boldness.
+
+## Families
+
+## Scale
+
+A 1.25 ratio. Every line height snaps to the 4px grid.
+
+## Rules
+
+- **Departure Mono is only set at 11px or 22px**, its native pixel grid. At any other size it blurs.
+- **Notes are set in prose** (Newsreader 19/32) at a maximum of 66 characters per line. Instrument pages can run wider.
+- **Sentence case everywhere.** Departure Mono labels may be uppercase when they act as tags: `NEW`, `KNOWN LIMITS`.
+- **Numbers in tables and specs** use JetBrains Mono so columns line up.
+
+## Space and shape
+
+The 4px grid, hairlines, and the notch.
+
+The unit is 4px, and it is also one art pixel at 1×. Spacing, type, layout and character art share one grid.
+
+## Spacing
+
+## Corners, borders, depth
+
+- **No rounded corners.** Radius is 0 everywhere.
+- **Borders are always 1px**, in rule.
+- **No shadows.** Depth comes from paper-well going in, never from cards lifting out.
+
+## The notch
+
+A single 4px step cut from the top-right corner of objects you can pick up: instrument cards, note cards, and the one primary action in a view. Nothing else gets it. The notch says "this is a thing," like the corner of an index card.
+
+In CSS, as the `notch` utility in this system:
+
+```css
+clip-path: polygon(
+  0 0,
+  calc(100% - 4px) 0,
+  calc(100% - 4px) 4px,
+  100% 4px,
+  100% 100%,
+  0 100%
+);
+```
+
+## Mark
+
+The wordmark and the BI plate.
+
+Two marks. Both are type only, outlined as SVG, and need no fonts installed.
+
+## Wordmark
+
+The maker's pixel: "Blade Instruments" in Instrument Sans 500 at -0.02em, followed by one vermilion square as the full stop. Use it wherever the full name appears: site header, README footers, post signatures.
+
+## Plate
+
+The BI monogram: a notched square with "BI" in Departure Mono, like the model plate on a product. Use it for avatars, the favicon, and anywhere the wordmark won't fit. It ties to the catalog, since `BI-03` is set in the same face.
+
+## Rules
+
+- Keep clear space around the wordmark equal to twice the height of the maker's pixel.
+- Use the files as they are. Don't redraw, recolor, stretch, or add effects.
+- The vermilion plate is for rare, loud moments, such as a launch post.
+- No characters on or beside the mark as part of it.
+
+## Cast
+
+Pixel animals who work in the workshop.
+
+The cast is open-ended: characters get created, some come back often, and some appear only once. These rules make any new one look like it came from the same bench.
+
+## Members
+
+## Rules
+
+1. **Animals with a workshop job.** Each one has a job and, where it fits, an instrument it's known for.
+2. **A dry one-line job description.** The voice in character form: "Breaks things on purpose. QA."
+3. **12×12 grid.** 16×16 for hero moments only.
+4. **One art pixel is one 4px unit at 1×.** Scale only by whole multiples. Never scale by fractions and never smooth.
+5. **1px outline** in pixel-outline. It darkens in dark mode so the silhouette holds.
+6. **Palette only:** outline, paper, and up to two accents from celadon, straw, vermilion and rose.
+7. **Eyes are a single pixel**, or a pupil inside a ring for animals that need one.
+8. **Two-pixel feet**, the one trait every member shares.
+9. **Not on the logo.** Characters live in tools, posts, notes, and empty or error states.
+
+## Adding a character
+
+1. Pick an animal and a job in the workshop. Write the job line before drawing.
+2. Draw on 12×12 with the outline, paper, and at most two accents.
+3. Check it at 1× (48px) and 2×. If it doesn't read at 1×, simplify.
+4. Check it on dark paper.
+5. Add it to `src/lib/cast.ts` and this page.
+
+## Tokens
+
+The full token set is in tokens/tokens.json in the repository.
