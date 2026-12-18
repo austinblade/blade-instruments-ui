@@ -245,7 +245,7 @@
       "name": "activity-bar",
       "type": "registry:ui",
       "title": "Activity bar",
-      "description": "",
+      "description": "The icon-only rail beside a side panel, one icon per view, with tooltips, badges and drag to reorder. Workbench builds one from its views; use the parts directly for a shell it can't describe.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/activity-bar",
       "dependencies": [
         "radix-ui@1.9.1"
@@ -696,8 +696,8 @@
     {
       "name": "diff-view",
       "type": "registry:ui",
-      "title": "Diff View",
-      "description": "Two versions of a file, side by side or unified: syntax highlighting, changes down to the word, moved blocks linked to where they went, folded context, and a ruler of every change. `J`/`K` step between changes.\\n\\n`DiffView` takes the two texts and owns the diff; `DiffViewHeader` and `DiffViewContent` are what it shows, and the header is built from parts - `DiffViewTitle`, `DiffViewStat`, `DiffViewNavigation`, the toggles, or `DiffViewControls` for all of them. `useDiffView` reads the same state for controls of your own.\\n\\nPass `onNewTextChange` to let a reader revert a change or edit it in place; the view keeps no history, so undo is the caller's. For review, `changeActions` renders above each change and `applyChange` returns both texts with the change accepted or rejected.\\n\\nHighlighting needs the optional peer `shiki`, so it is imported by subpath, not from the barrel.",
+      "title": "Diff view",
+      "description": "Two versions of a file, side by side or unified, with syntax highlighting, changes down to the word, moved blocks linked to where they went, and folded context. J and K step between changes.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/diff-view",
       "dependencies": [
         "@radix-ui/react-use-controllable-state@1.2.6",
@@ -1329,7 +1329,7 @@
       "name": "side-panel",
       "type": "registry:ui",
       "title": "Side panel",
-      "description": "",
+      "description": "The wide half of a workbench side: a title row over the selected view, which scrolls. Workbench renders one for each side; use it directly in a shell of your own.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/side-panel",
       "dependencies": [],
       "registryDependencies": [
@@ -1347,7 +1347,7 @@
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "A complete application shell: a collapsible sidebar, a rail, a trigger and an inset for the page. It remembers its open state in a cookie and turns into a Sheet below the mobile breakpoint - narrow the canvas with the viewport control to see that happen.",
+      "description": "A complete application shell: a collapsible sidebar, a rail, a trigger and an inset for the page. It remembers whether it's open in a cookie, and becomes a sheet on narrow screens.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/sidebar",
       "dependencies": [
         "class-variance-authority@0.7.1",
@@ -1608,7 +1608,7 @@
       "name": "workbench",
       "type": "registry:ui",
       "title": "Workbench",
-      "description": "An editor shell's two sides, as in VS Code: on each, an icon-only activity bar and a resizable panel showing the view it has selected. Click the selected icon to collapse its panel, or drag the panel under its minimum. Icons drag within a rail to reorder and onto the other rail to change sides; right-click one for the same moves from the keyboard. Views are data - an id, a label, an icon and the panel's content - and `WorkbenchProvider` owns which side each is on and whether it is open, either of which a page can control and save. ⌘B and ⌥⌘B toggle the sides in the playground, except while typing.",
+      "description": "An editor shell's two sides, as in VS Code: on each, an activity bar and a resizable panel showing the view it has selected. Views are data, and the provider owns which side each is on and whether it's open.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/workbench",
       "dependencies": [
         "@radix-ui/react-use-controllable-state@1.2.6",

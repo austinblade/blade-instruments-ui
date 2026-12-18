@@ -6,6 +6,16 @@ import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/component
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
 type Side = 'left' | 'right'
+
+/**
+ * Places an element measured at runtime (a drop line between two items) by
+ * writing its style through a ref, since its position is not a class.
+ */
+function place(style: Partial<Pick<CSSStyleDeclaration, 'top' | 'left' | 'height'>>) {
+  return (element: HTMLElement | null) => {
+    if (element) Object.assign(element.style, style)
+  }
+}
 type Orientation = 'vertical' | 'horizontal'
 
 const ActivityBarContext = React.createContext<{
@@ -43,7 +53,7 @@ function ActivityBar({
         className={cn(
           orientation === 'vertical'
             ? 'flex h-full w-12 shrink-0 flex-col bg-sidebar py-1 text-sidebar-foreground'
-            : 'relative grid shrink-0 grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-1.5 bg-sidebar px-2 py-1 text-sidebar-foreground',
+            : 'relative grid shrink-0 grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2 bg-sidebar px-2 py-1 text-sidebar-foreground',
           className,
         )}
         {...props}
@@ -134,7 +144,7 @@ function ActivityBarViews({
       const at = items[gap] ?? last
       if (!at) return { index, top: 0, left: 0, height: 0 }
       // Half the grid's gap before a tile, or after the last one.
-      const left = items[gap] ? at.offsetLeft - 3 : at.offsetLeft + at.offsetWidth + 3
+      const left = items[gap] ? at.offsetLeft - 4 : at.offsetLeft + at.offsetWidth + 4
       return { index, top: at.offsetTop, left, height: at.offsetHeight }
     }
     const top = gap < items.length ? items[gap].offsetTop : last ? last.offsetTop + last.offsetHeight : 0
@@ -181,15 +191,15 @@ function ActivityBarViews({
           (horizontal ? (
             <div
               aria-hidden
-              style={{ top: drop.top, left: drop.left, height: drop.height }}
-              className="pointer-events-none absolute w-0.5 -translate-x-1/2 rounded-full bg-primary"
+              ref={place({ top: `${drop.top}px`, left: `${drop.left}px`, height: `${drop.height}px` })}
+              className="pointer-events-none absolute w-px -translate-x-1/2 bg-primary"
             />
           ) : (
             <div
               aria-hidden
               // The line sits between two icons, so it is placed by measurement.
-              style={{ top: drop.top }}
-              className="pointer-events-none absolute inset-x-2 h-0.5 -translate-y-1/2 rounded-full bg-primary"
+              ref={place({ top: `${drop.top}px` })}
+              className="pointer-events-none absolute inset-x-2 h-px -translate-y-1/2 bg-primary"
             />
           ))}
       </ToggleGroupPrimitive.Root>
@@ -201,16 +211,16 @@ function ActivityBarViews({
 // rail sits on the same grid as the views above it. Selection is read from
 // `aria-checked`, not `data-state=on`: the tooltip trigger wrapping each item
 // writes its own `data-state` over the toggle's.
+// The focus outline is drawn inside the button: the rail is exactly as wide as
+// its buttons, and the shell around it usually clips at its edge.
 const activityBarButtonClass =
-  "relative flex size-12 items-center justify-center text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:after:absolute focus-visible:after:inset-1.5 focus-visible:after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-ring/50 aria-checked:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5"
+  "relative flex size-12 items-center justify-center text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline focus-visible:outline-ring focus-visible:-outline-offset-4 aria-checked:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5"
 
-// A tile in the horizontal grid. Every tile sits on a faint wash of the
-// sidebar's accent, and the selected view — or an action that is the current
-// page — takes the full tint, as Arc's pinned tabs do, rather than a bar on an
-// edge it has no longer. Tint rather than a lifted surface: a white tile with a
-// shadow read as a button pressed out of the sidebar, not a place in it.
+// A tile in the horizontal grid. Every tile sits in the well, and the selected
+// view (or an action that is the current page) is ruled round in graphite on
+// the panel's own paper, rather than a bar on an edge it no longer has.
 const activityBarTileClass =
-  "relative flex h-9 min-w-0 items-center justify-center rounded-md bg-sidebar-accent/40 text-muted-foreground outline-none transition-colors hover:bg-sidebar-accent/70 hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 aria-checked:bg-sidebar-accent aria-checked:text-sidebar-accent-foreground aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground data-dragging:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+  "relative flex h-9 min-w-0 items-center justify-center border border-transparent bg-sidebar-accent text-muted-foreground transition-colors outline-offset-2 hover:border-rule hover:text-foreground focus-visible:text-foreground focus-visible:outline focus-visible:outline-ring aria-checked:border-graphite aria-checked:bg-sidebar aria-checked:text-sidebar-accent-foreground aria-[current=page]:border-graphite aria-[current=page]:bg-sidebar aria-[current=page]:text-sidebar-accent-foreground data-dragging:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
 
 type BadgeProps = {
   /**
@@ -237,9 +247,9 @@ function badgedLabel(label: string, { badge, badgeLabel }: BadgeProps) {
 }
 
 // Bottom-right of the icon on either rail, as in VS Code: it is where the
-// eye looks for a count, not a hint at which side the panel is on. The ring
-// is the rail's own colour, so the badge reads as cut out of the icon rather
-// than stuck on it.
+// eye looks for a count, not a hint at which side the panel is on. The
+// outline is the rail's own colour, so the badge reads as cut out of the icon
+// rather than stuck on it.
 // On a tile it is the top-right corner instead, which a wide, short tile
 // has room for without covering the icon.
 function ActivityBarBadge({ badge }: Pick<BadgeProps, 'badge'>) {
@@ -251,16 +261,16 @@ function ActivityBarBadge({ badge }: Pick<BadgeProps, 'badge'>) {
       aria-hidden
       data-slot="activity-bar-badge"
       className={cn(
-        'pointer-events-none absolute rounded-full bg-primary ring-2 ring-sidebar',
+        'pointer-events-none absolute bg-primary outline outline-sidebar',
         count &&
-          'flex h-4 min-w-4 items-center justify-center px-1 text-[0.625rem] leading-none font-medium text-primary-foreground tabular-nums',
+          'flex h-4 items-center justify-center px-1 font-pixel text-pixel-label text-primary-foreground tabular-nums',
         orientation === 'horizontal'
           ? count
-            ? '-top-1 -right-1'
+            ? '-top-2 -right-2'
             : 'top-1 right-1 size-2'
           : count
-            ? 'right-1.5 bottom-1.5'
-            : 'right-2.5 bottom-2.5 size-2',
+            ? 'right-1 bottom-2'
+            : 'right-3 bottom-3 size-2',
       )}
     >
       {typeof badge === 'number' && (badge > 99 ? '99+' : badge)}
@@ -342,7 +352,7 @@ function ActivityBarItem({
               activityBarButtonClass,
               // The marker sits on the edge facing away from the panel, as in
               // VS Code, so it reads as "this is the one open over there".
-              'before:absolute before:inset-y-2 before:w-0.5 before:rounded-full before:bg-primary before:opacity-0 before:transition-opacity aria-checked:before:opacity-100 data-dragging:opacity-40',
+              'before:absolute before:inset-y-2 before:w-px before:bg-primary before:opacity-0 before:transition-opacity aria-checked:before:opacity-100 data-dragging:opacity-40',
               side === 'left' ? 'before:left-0' : 'before:right-0',
             ],
         className,

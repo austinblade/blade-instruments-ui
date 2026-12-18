@@ -24,7 +24,7 @@ import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
 import { Toggle } from '@/components/ui/toggle'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 
 import {
   applyChange,
@@ -38,6 +38,7 @@ import {
   type Range,
 } from '@/lib/diff'
 import { grammarStateAfter, languageFromPath, tokenize, useHighlighter } from '@/lib/highlight'
+import { syntaxClass } from '@/lib/syntax-theme'
 
 // ---------------------------------------------------------------------------
 // Rows: the diff model flattened into what is on screen, after folding.
@@ -89,21 +90,26 @@ const MIN_FOLD = 4
  * "Show the whole file" on something long — and those are a choice.
  */
 const LARGE_DIFF = 3000
-/** Matches `leading-5`; what keeps the two halves of an edit level. */
+/** The line height of `text-code`; what keeps the two halves of an edit level. */
 const LINE_HEIGHT = 20
 
 const indentOf = (line: string) => line.length - line.trimStart().length
 const isBlank = (line: string | undefined) => !line?.trim()
 
-/** A token's colour (a `--syntax-*` var) and shiki's FontStyle bits. */
-function tokenStyle(token: ThemedToken): React.CSSProperties | undefined {
-  if (!token.color && !token.fontStyle) return undefined
-  const bits = token.fontStyle ?? 0
-  return {
-    color: token.color,
-    fontStyle: bits & 1 ? 'italic' : undefined,
-    fontWeight: bits & 2 ? 600 : undefined,
-    textDecoration: bits & 4 ? 'underline' : undefined,
+/**
+ * Line numbers are as wide as the longest one, in whole 4px steps: about
+ * `digits` characters of `text-code`'s mono. Literal strings, so Tailwind
+ * generates each.
+ */
+const DIGITS_WIDTH: Record<number, string> = { 2: 'w-5', 3: 'w-7', 4: 'w-9', 5: 'w-11', 6: 'w-13', 7: 'w-15' }
+
+/**
+ * Places an element measured at runtime (a ruler mark, the edit's height) by
+ * writing its style through a ref, since the value is not a class.
+ */
+function place(style: Partial<Pick<CSSStyleDeclaration, 'top' | 'height' | 'width' | 'minHeight' | 'gridTemplateRows'>>) {
+  return (element: HTMLElement | null) => {
+    if (element) Object.assign(element.style, style)
   }
 }
 
@@ -331,6 +337,8 @@ type DiffViewContextValue = {
   draftTokens: ThemedToken[][] | null
   /** What Tab inserts: the file's own indentation. */
   indentUnit: string
+  /** The width class for a line number column. */
+  digitsWidth: string
   startEdit: (change: Change) => void
   setDraft: (draft: string) => void
   saveEdit: () => void
@@ -385,7 +393,7 @@ const diffViewVariants = cva('flex min-h-0 flex-col overflow-clip bg-background 
   variants: {
     variant: {
       default: '',
-      outline: 'rounded-xl border',
+      outline: 'border',
     },
   },
   defaultVariants: { variant: 'default' },
@@ -577,6 +585,9 @@ function DiffView({
     [highlighter, language, draft, editState],
   )
   const indentUnit = React.useMemo(() => indentUnitOf(diff.new), [diff])
+  // Two digits at least: the quick actions sit over the numbers and need it.
+  const digits = Math.min(7, Math.max(2, String(Math.max(diff.old.length, diff.new.length)).length))
+  const digitsWidth = DIGITS_WIDTH[digits]
 
   const scrollTo = React.useCallback((selector: string) => {
     const scroller = scrollerRef.current
@@ -645,6 +656,7 @@ function DiffView({
     tokens: { old: oldTokens, new: newTokens },
     draftTokens,
     indentUnit,
+    digitsWidth,
     oldPath,
     path,
     changeActions,
@@ -722,7 +734,8 @@ function DiffView({
         onKeyDown={handleKeyDown}
         {...props}
       >
-        {children}
+        {/* The controls' tooltips need a provider; the view brings its own. */}
+        <TooltipProvider delayDuration={400}>{children}</TooltipProvider>
       </div>
     </DiffViewContext.Provider>
   )
@@ -749,10 +762,11 @@ function DiffStat({
   return (
     <span
       data-slot="diff-stat"
-      className={cn('inline-flex shrink-0 items-center gap-1.5 font-mono text-xs tabular-nums', className)}
+      className={cn('inline-flex shrink-0 items-center gap-2 font-mono text-small tabular-nums', className)}
       {...props}
     >
-      <span className="text-success">+{additions}</span>
+      {/* Ink rather than celadon: celadon is too light to read as text on paper. */}
+      <span className="text-foreground">+{additions}</span>
       <span className="text-destructive">−{deletions}</span>
       {blocks > 0 && (
         <span className="flex gap-px" aria-hidden>
@@ -760,8 +774,8 @@ function DiffStat({
             <span
               key={k}
               className={cn(
-                'size-2 rounded-[2px]',
-                k < added ? 'bg-success' : k < added + removed ? 'bg-destructive' : 'bg-muted',
+                'size-2',
+                k < added ? 'bg-celadon' : k < added + removed ? 'bg-destructive' : 'bg-rule',
               )}
             />
           ))}
@@ -799,7 +813,7 @@ function DiffViewHeader({ className, ...props }: React.ComponentProps<'div'>) {
         // Its own background, though the root has one: a header made sticky
         // over a page of files would otherwise show the code beneath it. With
         // the content collapsed away, the frame's edge is the divider.
-        'flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1.5 border-b bg-background px-3 py-1.5 last:border-b-0',
+        'flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b bg-background px-3 py-1 last:border-b-0',
         className,
       )}
       {...props}
@@ -814,7 +828,7 @@ function DiffViewTitle({ className, children, ...props }: React.ComponentProps<'
   return (
     <div data-slot="diff-view-title" className={cn('flex min-w-0 items-center gap-2', className)} {...props}>
       <FileDiffIcon className="size-4 shrink-0 text-muted-foreground" />
-      <span className="truncate font-mono text-xs">
+      <span className="truncate font-mono text-small">
         {children ??
           (renamed ? (
             <>
@@ -837,7 +851,7 @@ function DiffViewStat({ className, ...props }: Omit<React.ComponentProps<'span'>
     <span data-slot="diff-view-stat" className={cn('inline-flex shrink-0 items-center gap-2', className)} {...props}>
       <DiffStat additions={diff.additions} deletions={diff.deletions} />
       {diff.moves.length > 0 && (
-        <span className="inline-flex items-center gap-1 text-xs text-info">
+        <span className="inline-flex items-center gap-1 text-small text-indigo">
           <ArrowRightLeftIcon className="size-3" />
           {diff.moves.length} moved
         </span>
@@ -862,7 +876,7 @@ function DiffViewNavigation({ className, ...props }: Omit<React.ComponentProps<'
           <ChevronUpIcon />
         </Button>
       </HeaderButton>
-      <span className="min-w-12 text-center text-xs text-muted-foreground tabular-nums" aria-live="polite">
+      <span className="w-24 text-center text-small text-muted-foreground tabular-nums" aria-live="polite">
         {count === 0 ? 'No changes' : active < 0 ? plural(count, 'change') : `${active + 1} of ${count}`}
       </span>
       <HeaderButton label="Next change" shortcut="J">
@@ -983,28 +997,31 @@ function DiffViewControls() {
 // ---------------------------------------------------------------------------
 // Cells
 
-// Opaque mixes rather than `/10` alphas: the gutter is sticky, and code
-// scrolled under a translucent one would show through.
+// Added is celadon, removed vermilion, moved indigo, each as a tint of the
+// paper; the side with no line is the well.
 const CODE_TONE: Record<Tone, string> = {
   context: '',
-  add: 'bg-[color-mix(in_oklab,var(--color-success)_10%,var(--color-background))] dark:bg-[color-mix(in_oklab,var(--color-success)_15%,var(--color-background))]',
-  del: 'bg-[color-mix(in_oklab,var(--color-destructive)_9%,var(--color-background))] dark:bg-[color-mix(in_oklab,var(--color-destructive)_14%,var(--color-background))]',
-  move: 'bg-[color-mix(in_oklab,var(--color-info)_9%,var(--color-background))] dark:bg-[color-mix(in_oklab,var(--color-info)_14%,var(--color-background))]',
-  empty: 'bg-[repeating-linear-gradient(-45deg,transparent_0_6px,var(--color-border)_6px_7px)]',
+  add: 'bg-celadon/15',
+  del: 'bg-vermilion/10',
+  move: 'bg-indigo/10',
+  empty: 'bg-paper-well',
 }
 
+// The gutter is sticky, and code scrolled under a translucent one would show
+// through. So its tint is a flat gradient laid over a solid paper fill, which
+// comes out opaque.
 const GUTTER_TONE: Record<Tone, string> = {
   context: 'bg-background text-muted-foreground',
-  add: 'bg-[color-mix(in_oklab,var(--color-success)_18%,var(--color-background))] text-success dark:bg-[color-mix(in_oklab,var(--color-success)_24%,var(--color-background))]',
-  del: 'bg-[color-mix(in_oklab,var(--color-destructive)_16%,var(--color-background))] text-destructive dark:bg-[color-mix(in_oklab,var(--color-destructive)_22%,var(--color-background))]',
-  move: 'bg-[color-mix(in_oklab,var(--color-info)_16%,var(--color-background))] text-info dark:bg-[color-mix(in_oklab,var(--color-info)_22%,var(--color-background))]',
-  empty: '',
+  add: 'bg-background bg-linear-to-r from-celadon/25 to-celadon/25 text-foreground',
+  del: 'bg-background bg-linear-to-r from-vermilion/20 to-vermilion/20 text-destructive',
+  move: 'bg-background bg-linear-to-r from-indigo/20 to-indigo/20 text-indigo',
+  empty: 'bg-paper-well',
 }
 
 const MARK_TONE: Record<Tone, string> = {
   context: '',
-  add: 'bg-success/25 dark:bg-success/30',
-  del: 'bg-destructive/20 dark:bg-destructive/30',
+  add: 'bg-celadon/40',
+  del: 'bg-vermilion/25',
   move: '',
   empty: '',
 }
@@ -1032,7 +1049,7 @@ function paint(text: string, tokens: ThemedToken[] | undefined, ranges: Range[] 
       const inside = current !== undefined && current[0] <= start
       const stop = current ? Math.min(end, inside ? current[1] : current[0]) : end
       pieces.push(
-        <span key={start} style={tokenStyle(token)} className={cn(inside && mark)}>
+        <span key={start} className={cn(syntaxClass(token.color, token.fontStyle), inside && mark)}>
           {text.slice(start, stop)}
         </span>,
       )
@@ -1065,7 +1082,7 @@ function MoveButton({ side, move }: { side: Side; move: MoveBlock }) {
           type="button"
           aria-label={label}
           onClick={() => jumpToMove(move, to)}
-          className="flex h-5 items-center rounded-sm text-info outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex h-5 items-center text-indigo hover:text-foreground focus-visible:-outline-offset-1"
         >
           <ArrowRightLeftIcon className="size-3" />
         </button>
@@ -1080,22 +1097,22 @@ function MoveButton({ side, move }: { side: Side; move: MoveBlock }) {
  * Shown while the pointer is on the change, or while it is the current one so
  * that `J` then a click (or `E`) reaches them without the mouse.
  */
-function QuickActions({ change }: { change: number }) {
+function QuickActions({ change, tone }: { change: number; tone: Tone }) {
   const { diff, active, hover, revert, startEdit, editing } = useDiffViewContext()
   const hovered = React.useSyncExternalStore(hover.subscribe, hover.get, hover.get)
   const target = diff.changes[change]
   if (!target || editing?.change === change) return null
   if (hovered !== change && active !== change) return null
   return (
-    <span className="absolute inset-y-0 right-0 z-10 flex items-start gap-0.5 bg-inherit pr-1">
+    <span className={cn('absolute inset-y-0 right-0 z-10 flex items-start gap-px pr-1', GUTTER_TONE[tone])}>
       <HeaderButton label="Revert change">
         <button
           type="button"
           aria-label="Revert change"
           onClick={() => revert(target)}
-          className="flex size-5 items-center justify-center rounded-sm text-muted-foreground outline-none hover:bg-foreground/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex size-5 items-center justify-center text-muted-foreground hover:bg-paper-well hover:text-foreground focus-visible:-outline-offset-1"
         >
-          <Undo2Icon className="size-3.5" />
+          <Undo2Icon className="size-4" />
         </button>
       </HeaderButton>
       <HeaderButton label="Edit change" shortcut="E">
@@ -1103,9 +1120,9 @@ function QuickActions({ change }: { change: number }) {
           type="button"
           aria-label="Edit change"
           onClick={() => startEdit(target)}
-          className="flex size-5 items-center justify-center rounded-sm text-muted-foreground outline-none hover:bg-foreground/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex size-5 items-center justify-center text-muted-foreground hover:bg-paper-well hover:text-foreground focus-visible:-outline-offset-1"
         >
-          <PencilIcon className="size-3.5" />
+          <PencilIcon className="size-4" />
         </button>
       </HeaderButton>
     </span>
@@ -1132,7 +1149,7 @@ function Gutter({
   actions?: number
   className?: string
 }) {
-  const { diff } = useDiffViewContext()
+  const { diff, digitsWidth } = useDiffViewContext()
   const meta = index === undefined ? undefined : side === 'old' ? diff.oldMeta[index] : diff.newMeta[index]
   const move = meta?.move === undefined ? undefined : diff.moves[meta.move]
   const firstOfMove = move && index === (side === 'old' ? move.oldStart : move.newStart)
@@ -1141,15 +1158,16 @@ function Gutter({
     <div
       data-active={active || undefined}
       className={cn(
-        'flex shrink-0 items-start justify-end gap-1.5 pr-2 pl-2 tabular-nums select-none data-active:shadow-[inset_3px_0_0_var(--color-primary)]',
+        // The current change is marked by a 4px ink bar down the gutter's edge.
+        'flex shrink-0 items-start justify-end gap-2 pr-2 pl-2 tabular-nums select-none data-active:before:absolute data-active:before:inset-y-0 data-active:before:left-0 data-active:before:w-1 data-active:before:bg-primary',
         sticky ? 'sticky left-0 z-10' : 'relative',
         GUTTER_TONE[tone],
         className,
       )}
     >
-      {actions !== undefined && <QuickActions change={actions} />}
+      {actions !== undefined && <QuickActions change={actions} tone={tone} />}
       {numbers.map((number, k) => (
-        <span key={k} className="w-[calc(var(--diff-digits)*1ch)] text-right opacity-70">
+        <span key={k} className={cn('text-right opacity-70', digitsWidth)}>
           {number === undefined ? '' : number + 1}
         </span>
       ))}
@@ -1184,7 +1202,7 @@ function Code({ side, index, tone, className }: { side: Side; index?: number; to
       data-line={index === undefined ? undefined : `${side}:${index}`}
       data-flash={flashing || undefined}
       className={cn(
-        'min-w-0 flex-1 px-3 transition-shadow duration-500 data-[flash]:shadow-[inset_0_0_0_2px_var(--color-info)]',
+        'min-w-0 flex-1 px-3 data-flash:outline data-flash:-outline-offset-1 data-flash:outline-indigo',
         wrap ? 'wrap-anywhere whitespace-pre-wrap' : 'whitespace-pre',
         CODE_TONE[tone],
         className,
@@ -1192,7 +1210,7 @@ function Code({ side, index, tone, className }: { side: Side; index?: number; to
     >
       {content}
       {noNewline && (
-        <span className="ml-2 rounded-sm bg-muted px-1 font-sans text-xs text-muted-foreground">
+        <span className="ml-2 bg-paper-well px-1 font-sans text-small text-muted-foreground">
           No newline at end of file
         </span>
       )}
@@ -1214,16 +1232,16 @@ function FoldCell({
     <button
       type="button"
       onClick={() => expandFold(row.fold, 'all')}
-      className="flex min-w-0 items-center gap-3 truncate rounded-sm px-2 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+      className="flex min-w-0 items-center gap-3 truncate px-2 hover:text-foreground focus-visible:-outline-offset-1"
     >
       {part !== 'end' && <span className="shrink-0 font-sans">{plural(row.count, 'unchanged line')}</span>}
       {row.scope && part !== 'start' && <span className="truncate opacity-80">{row.scope}</span>}
     </button>
   )
   return (
-    <div className="flex h-8 items-center bg-muted/60 text-xs text-muted-foreground">
+    <div className="flex h-8 items-center bg-paper-well text-small text-muted-foreground">
       {part !== 'end' && (
-        <div className="sticky left-0 flex h-full shrink-0 items-center gap-0.5 px-1.5">
+        <div className="sticky left-0 flex h-full shrink-0 items-center gap-px px-1">
           {small ? (
             <Button
               variant="ghost"
@@ -1272,7 +1290,7 @@ function BarCell({ change, part }: { change: Change; part: 'whole' | 'start' | '
     <div
       data-change-start={part === 'end' ? undefined : change.id}
       data-active={active === change.id || undefined}
-      className="flex h-8 items-center justify-between gap-3 border-y bg-muted/40 px-3 font-sans text-xs text-muted-foreground data-active:bg-muted"
+      className="flex h-10 items-center justify-between gap-3 border-y bg-background px-3 font-sans text-small text-muted-foreground data-active:bg-paper-well"
     >
       {part !== 'end' ? (
         <span className="sticky left-3 flex items-center gap-2">
@@ -1297,9 +1315,9 @@ function BarCell({ change, part }: { change: Change; part: 'whole' | 'start' | '
 }
 
 /**
- * An annotation, as wide as the view rather than the code: `100cqw` against
- * the scroller, which is a size container, so prose wraps at what is visible
- * and stays in place while long lines scroll sideways.
+ * An annotation, as wide as the view rather than the code: as wide as the
+ * scroller it sits in (`data-note-box`), measured, so prose wraps at what is
+ * visible and stays in place while long lines scroll sideways.
  *
  * In split without wrapping the halves are separate scrollers kept level by
  * row height, and prose has no fixed height. The note sits beside the new
@@ -1309,6 +1327,17 @@ function BarCell({ change, part }: { change: Change; part: 'whole' | 'start' | '
 function NoteCell({ row, part }: { row: Extract<Row, { type: 'note' }>; part: 'whole' | 'start' | 'end' }) {
   const { active } = useDiffViewContext()
   const twin = part === 'start'
+  const boxRef = React.useRef<HTMLDivElement>(null)
+  React.useLayoutEffect(() => {
+    const element = boxRef.current
+    const box = element?.closest<HTMLElement>('[data-note-box]')
+    if (!element || !box) return
+    const observer = new ResizeObserver(() => {
+      element.style.width = `${box.clientWidth}px`
+    })
+    observer.observe(box)
+    return () => observer.disconnect()
+  }, [])
   return (
     <div
       data-slot={twin ? undefined : 'diff-view-annotation'}
@@ -1316,9 +1345,11 @@ function NoteCell({ row, part }: { row: Extract<Row, { type: 'note' }>; part: 'w
       data-active={active === row.change.id || undefined}
       aria-hidden={twin || undefined}
       inert={twin || undefined}
-      className="border-y bg-muted/40 font-sans text-[0.8125rem] leading-5 whitespace-normal data-active:bg-muted"
+      className="border-y bg-background font-sans text-small whitespace-normal data-active:bg-paper-well"
     >
-      <div className={cn('sticky left-0 w-[100cqw] px-3 py-2', twin && 'invisible')}>{row.content}</div>
+      <div ref={boxRef} className={cn('sticky left-0 px-3 py-2', twin && 'invisible')}>
+        {row.content}
+      </div>
     </div>
   )
 }
@@ -1346,11 +1377,11 @@ function EditOld({ change }: { change: Change }) {
   const { diff, wrap } = useDiffViewContext()
   const height = useEditHeight(change)
   return (
-    <div className="flex flex-col" style={{ minHeight: height }}>
+    <div className="flex flex-col" ref={place({ minHeight: `${height}px` })}>
       {range(change.oldStart, change.oldEnd).map((index) => {
         const tone = toneOf(diff, 'old', index, true)
         return (
-          <div key={index} className={cn('flex', wrap ? 'min-h-5' : 'h-5')}>
+          <div key={index} className={cn('flex', !wrap && 'h-5')}>
             <Gutter numbers={[index]} tone={tone} side="old" index={index} sticky={!wrap} />
             <Code side="old" index={index} tone={tone} />
           </div>
@@ -1433,7 +1464,7 @@ function editorKey(event: React.KeyboardEvent<HTMLTextAreaElement>, unit: string
  * and wrapping, set on both below.
  */
 function EditNew({ change, unified = false }: { change: Change; unified?: boolean }) {
-  const { editing, setDraft, saveEdit, cancelEdit, wrap, draftTokens, indentUnit } = useDiffViewContext()
+  const { editing, setDraft, saveEdit, cancelEdit, wrap, draftTokens, indentUnit, digitsWidth } = useDiffViewContext()
   const height = useEditHeight(change)
   const ref = React.useRef<HTMLTextAreaElement>(null)
   const draft = editing?.draft ?? ''
@@ -1449,37 +1480,34 @@ function EditNew({ change, unified = false }: { change: Change; unified?: boolea
   const text = wrap ? 'wrap-anywhere whitespace-pre-wrap' : 'whitespace-pre'
   return (
     <div
-      className={cn('grid flex-1 grid-cols-[auto_minmax(0,1fr)]', CODE_TONE.add)}
-      // Explicit rows, so the textarea's `row-span-full` reaches the last.
-      style={{
-        minHeight: height,
-        gridTemplateRows: `repeat(${lines.length}, auto) 1fr`,
-      }}
+      className={cn('relative grid flex-1 grid-cols-[auto_minmax(0,1fr)]', CODE_TONE.add)}
+      // Explicit rows: one per line, then the rest of the height for the
+      // gutter's filler. Each gutter and its line auto-place into one row.
+      ref={place({ minHeight: `${height}px`, gridTemplateRows: `repeat(${lines.length}, auto) 1fr` })}
     >
       {lines.map((line, k) => (
         <React.Fragment key={k}>
           <div
             className={cn(
-              'col-start-1 flex justify-end gap-1.5 pr-2 pl-2 tabular-nums select-none',
+              'col-start-1 flex justify-end gap-2 pr-2 pl-2 tabular-nums select-none',
               GUTTER_TONE.add,
               !wrap && 'sticky left-0 z-10',
             )}
-            style={{ gridRow: k + 1 }}
           >
-            {unified && <span className="w-[calc(var(--diff-digits)*1ch)]" />}
-            <span className="w-[calc(var(--diff-digits)*1ch)] text-right opacity-70">{change.newStart + k + 1}</span>
+            {unified && <span className={digitsWidth} />}
+            <span className={cn('text-right opacity-70', digitsWidth)}>{change.newStart + k + 1}</span>
             <span className="flex w-3 justify-center">+</span>
           </div>
-          <div aria-hidden className={cn('col-start-2 min-h-5 pr-4 pl-3', text)} style={{ gridRow: k + 1 }}>
-            {paint(line, draftTokens?.[k], undefined, '')}
+          {/* A zero-width space keeps an empty line a line tall. */}
+          <div aria-hidden className={cn('col-start-2 pr-4 pl-3', text)}>
+            {line === '' ? '\u200b' : paint(line, draftTokens?.[k], undefined, '')}
           </div>
         </React.Fragment>
       ))}
-      <div
-        className={cn('col-start-1', GUTTER_TONE.add, !wrap && 'sticky left-0 z-10')}
-        style={{ gridRow: lines.length + 1 }}
-      />
-      <div className="relative col-start-2 row-span-full">
+      <div className={cn('col-start-1', GUTTER_TONE.add, !wrap && 'sticky left-0 z-10')} />
+      {/* Out of the flow, so it takes no row: a positioned grid child with no
+          row of its own spans the grid's full height, in the code column. */}
+      <div className="absolute inset-y-0 col-start-2 w-full">
         <textarea
           ref={ref}
           aria-label={`Edit change ${change.id + 1}`}
@@ -1505,7 +1533,7 @@ function EditNew({ change, unified = false }: { change: Change; unified?: boolea
             }
           }}
           className={cn(
-            'absolute inset-0 block size-full resize-none overflow-hidden bg-transparent pr-4 pl-3 leading-5 [tab-size:4] text-transparent caret-foreground outline-none selection:bg-info/25 placeholder:font-sans placeholder:text-muted-foreground',
+            'absolute inset-0 block size-full resize-none overflow-hidden bg-transparent pr-4 pl-3 text-code text-transparent caret-foreground outline-none selection:bg-highlight placeholder:font-sans placeholder:text-muted-foreground',
             text,
           )}
         />
@@ -1517,7 +1545,7 @@ function EditNew({ change, unified = false }: { change: Change; unified?: boolea
 function EditFooter({ filler = false }: { filler?: boolean }) {
   const { saveEdit, cancelEdit, saveEditLabel } = useDiffViewContext()
   return (
-    <div className="flex h-9 items-center border-b bg-muted/40 px-3 font-sans text-xs text-muted-foreground">
+    <div className="flex h-12 items-center border-b bg-paper-well px-3 font-sans text-small text-muted-foreground">
       {!filler && (
         <div className="sticky left-3 flex items-center gap-2">
           <Button size="sm" onClick={saveEdit}>
@@ -1571,7 +1599,7 @@ function SplitWrapped() {
             key={row.key}
             data-change={row.change}
             data-change-start={row.start ? row.change : undefined}
-            className="grid min-h-5 grid-cols-[auto_minmax(0,1fr)_auto_minmax(0,1fr)]"
+            className="grid grid-cols-[auto_minmax(0,1fr)_auto_minmax(0,1fr)]"
           >
             <Gutter numbers={[row.old]} tone={oldTone} side="old" index={row.old} active={isActive} />
             <Code side="old" index={row.old} tone={oldTone} />
@@ -1599,7 +1627,7 @@ function SplitWrapped() {
 function SplitColumns() {
   const { rows, diff, active, quickActions } = useDiffViewContext()
   const side = (which: Side) => (
-    <div className={cn('@container min-w-0 flex-1 overflow-x-auto overflow-y-hidden', which === 'new' && 'border-l')}>
+    <div data-note-box className={cn('min-w-0 flex-1 overflow-x-auto overflow-y-hidden', which === 'new' && 'border-l')}>
       <div className="w-max min-w-full">
         {rows.map((row) => {
           if (row.type === 'fold') return <FoldCell key={row.key} row={row} part={which === 'old' ? 'start' : 'end'} />
@@ -1670,7 +1698,7 @@ function Unified() {
             key={row.key}
             data-change={row.change}
             data-change-start={row.start ? row.change : undefined}
-            className="flex min-h-5"
+            className="flex"
           >
             <Gutter
               numbers={[
@@ -1698,9 +1726,9 @@ function Unified() {
 type Mark = { id: number; top: number; height: number; kind: string }
 
 const RULER_TONE: Record<string, string> = {
-  add: 'bg-success',
+  add: 'bg-celadon',
   del: 'bg-destructive',
-  move: 'bg-info',
+  move: 'bg-indigo',
 }
 
 /**
@@ -1773,7 +1801,7 @@ function DiffRuler() {
     <div
       aria-hidden
       data-slot="diff-ruler"
-      className="relative w-3.5 shrink-0 cursor-pointer border-l bg-muted/30"
+      className="relative w-4 shrink-0 cursor-pointer border-l bg-background"
       onPointerDown={(event) => {
         dragging.current = true
         event.currentTarget.setPointerCapture(event.pointerId)
@@ -1786,24 +1814,22 @@ function DiffRuler() {
     >
       {thumb.height < 1 && (
         <div
-          className="pointer-events-none absolute inset-x-0 bg-foreground/10"
-          style={{
-            top: `${thumb.top * 100}%`,
-            height: `${thumb.height * 100}%`,
-          }}
+          className="pointer-events-none absolute inset-x-0 bg-rule"
+          ref={place({ top: `${thumb.top * 100}%`, height: `${thumb.height * 100}%` })}
         />
       )}
       {marks.map((mark) => (
         <div
           key={mark.id}
           data-active={mark.id === active || undefined}
-          className="pointer-events-none absolute inset-x-0.5 flex min-h-0.5 overflow-hidden rounded-[1px] data-active:inset-x-0 data-active:ring-1 data-active:ring-foreground"
-          style={{ top: `${mark.top * 100}%`, height: `${mark.height * 100}%` }}
+          className="pointer-events-none absolute inset-x-1 flex overflow-hidden data-active:inset-x-0 data-active:outline data-active:outline-foreground"
+          // At least 2px, so a one-line change in a long file still shows.
+          ref={place({ top: `${mark.top * 100}%`, height: `max(2px, ${mark.height * 100}%)` })}
         >
           {mark.kind === 'mod' ? (
             <>
               <span className="flex-1 bg-destructive" />
-              <span className="flex-1 bg-success" />
+              <span className="flex-1 bg-celadon" />
             </>
           ) : (
             <span className={cn('flex-1', RULER_TONE[mark.kind])} />
@@ -1817,7 +1843,7 @@ function DiffRuler() {
 // ---------------------------------------------------------------------------
 // Content
 
-function DiffViewContent({ className, style, ...props }: React.ComponentProps<'div'>) {
+function DiffViewContent({ className, ...props }: React.ComponentProps<'div'>) {
   const {
     diff,
     rows,
@@ -1832,8 +1858,6 @@ function DiffViewContent({ className, style, ...props }: React.ComponentProps<'d
     expanded,
     setExpanded,
   } = useDiffViewContext()
-  // Two digits at least: the quick actions sit over the numbers and need it.
-  const digits = Math.max(2, String(Math.max(diff.old.length, diff.new.length)).length)
   const columns = view === 'split' && !wrap
   const lines = rows.filter((row) => row.type === 'line').length
   const large = lines > LARGE_DIFF && !allowLarge
@@ -1844,11 +1868,11 @@ function DiffViewContent({ className, style, ...props }: React.ComponentProps<'d
         ref={scrollerRef}
         tabIndex={0}
         aria-label="Diff"
+        data-note-box
         className={cn(
-          '@container min-h-0 min-w-0 flex-1 font-mono text-[0.8125rem] leading-5 [tab-size:4] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
+          'min-h-0 min-w-0 flex-1 font-mono text-code focus-visible:-outline-offset-1',
           columns ? 'overflow-x-hidden overflow-y-auto' : 'overflow-auto',
         )}
-        style={{ '--diff-digits': digits, ...style } as React.CSSProperties}
         onPointerOver={(event) => {
           const row = (event.target as Element).closest<HTMLElement>('[data-change]')
           hover.set(row ? Number(row.dataset.change) : null)
@@ -1856,7 +1880,7 @@ function DiffViewContent({ className, style, ...props }: React.ComponentProps<'d
         onPointerLeave={() => hover.set(null)}
       >
         {diff.changes.length === 0 && (
-          <div className="sticky left-0 flex h-10 items-center gap-2 border-b px-4 font-sans text-xs text-muted-foreground">
+          <div className="sticky left-0 flex h-10 items-center gap-2 border-b px-4 font-sans text-small text-muted-foreground">
             {whitespaceOnly ? (
               <>
                 Only whitespace changed.
@@ -1870,9 +1894,9 @@ function DiffViewContent({ className, style, ...props }: React.ComponentProps<'d
           </div>
         )}
         {large ? (
-          <div className="sticky left-0 flex flex-col items-center gap-3 px-6 py-16 text-center font-sans text-sm">
+          <div className="sticky left-0 flex flex-col items-center gap-3 px-6 py-16 text-center font-sans text-small">
             <p className="font-medium">{lines.toLocaleString()} lines to show</p>
-            <p className="max-w-sm text-muted-foreground">
+            <p className="max-w-lede text-muted-foreground">
               Rendering this many at once is slow, and the page can stall while it happens.
             </p>
             <div className="flex gap-2">

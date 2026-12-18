@@ -1,8 +1,100 @@
 ---
 title: "Activity bar"
-description: ""
+description: "The icon-only rail beside a side panel, one icon per view, with tooltips, badges and drag to reorder. Workbench builds one from its views; use the parts directly for a shell it can't describe."
 ---
 
 <Install item="activity-bar" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A rail of views with a settings action at its foot. The views are a single-select toggle group, so selecting nothing (clicking the open view again) is how the rail says its panel is folded. It's always controlled, and its tooltips need a `TooltipProvider`.
+
+```tsx example
+<ActivityBarState initial="files">
+  {([value, setValue]) => (
+    <TooltipProvider>
+      <div className="flex h-72 border bg-background">
+        <ActivityBar aria-label="Views">
+          <ActivityBarViews value={value} onValueChange={setValue}>
+            <ActivityBarItem value="files" label="Files" shortcut={<Kbd>⇧⌘E</Kbd>}>
+              <FilesIcon />
+            </ActivityBarItem>
+            <ActivityBarItem value="search" label="Search">
+              <SearchIcon />
+            </ActivityBarItem>
+            <ActivityBarItem value="changes" label="Changes" badge={3} badgeLabel="3 changed files">
+              <GitBranchIcon />
+            </ActivityBarItem>
+          </ActivityBarViews>
+          <ActivityBarFooter>
+            <ActivityBarAction label="Settings">
+              <SettingsIcon />
+            </ActivityBarAction>
+          </ActivityBarFooter>
+        </ActivityBar>
+        <p className="w-40 border-l p-4 text-small text-muted-foreground">{value || 'Folded'}</p>
+      </div>
+    </TooltipProvider>
+  )}
+</ActivityBarState>
+```
+
+`orientation="horizontal"` lays the same parts out as a grid of tiles across the top of a side panel. The footer's actions join the grid, and the tiles wrap as the panel narrows.
+
+```tsx example
+<ActivityBarState initial="search">
+  {([value, setValue]) => (
+    <TooltipProvider>
+      <div className="w-64 border bg-background py-2">
+        <ActivityBar orientation="horizontal" aria-label="Views">
+          <ActivityBarViews value={value} onValueChange={(next) => next && setValue(next)}>
+            <ActivityBarItem value="files" label="Files">
+              <FilesIcon />
+            </ActivityBarItem>
+            <ActivityBarItem value="search" label="Search">
+              <SearchIcon />
+            </ActivityBarItem>
+            <ActivityBarItem value="changes" label="Changes" badge>
+              <GitBranchIcon />
+            </ActivityBarItem>
+          </ActivityBarViews>
+          <ActivityBarFooter>
+            <ActivityBarAction label="Settings">
+              <SettingsIcon />
+            </ActivityBarAction>
+          </ActivityBarFooter>
+        </ActivityBar>
+      </div>
+    </TooltipProvider>
+  )}
+</ActivityBarState>
+```
+
+With `onMove` on `ActivityBarViews`, items drag to reorder, or onto another rail with the same `group` to change sides. The rail reports where a view was dropped and the caller moves it. [Workbench](/components/workbench) does all of this for you.
+
+## Accessibility
+
+- Each icon is named by its `label`, which is also its tooltip. A badge adds its `badgeLabel` to the name, so a screen reader hears "Changes, 3 changed files" rather than a bare number.
+- Dragging has no keyboard path, so give a draggable item a `menu` of `ContextMenuItem`s that make the same moves.
+- Selection is `aria-checked` on a toggle group, and arrow keys move between views.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'side', options: ['left', 'right'], default: 'left', description: 'Which side of the window the rail is on. Sets the selected marker and tooltip side. On ActivityBar.' },
+    { name: 'orientation', options: ['vertical', 'horizontal'], default: 'vertical', description: 'A 48px rail of icons, or a grid of tiles across the top of a panel. On ActivityBar.' },
+    { name: 'value', options: ['string'], description: 'The selected view, or an empty string when its panel is folded. Required on ActivityBarViews.' },
+    { name: 'onValueChange', options: ['(value: string) => void'], description: 'A view was chosen, or the open one clicked again. Required on ActivityBarViews.' },
+    { name: 'onMove', options: ['(id: string, index: number) => void'], description: 'Makes items draggable. Reports the view dropped here and the index it now sits at. On ActivityBarViews.' },
+    { name: 'group', options: ['string'], description: 'Rails that trade views share a group. On ActivityBarViews.' },
+    { name: 'label', options: ['string'], description: 'Names the icon and is its tooltip. Required on ActivityBarItem and ActivityBarAction.' },
+    { name: 'badge', options: ['number', 'boolean'], description: 'A count, or true for a dot. 0 and false show nothing.' },
+    { name: 'badgeLabel', options: ['string'], description: 'What the badge means, for the tooltip and the accessible name.' },
+    { name: 'shortcut', options: ['ReactNode'], description: 'Shown in the tooltip, usually a Kbd. Display only. On ActivityBarItem.' },
+    { name: 'menu', options: ['ReactNode'], description: 'ContextMenuItems for a right-click menu. On ActivityBarItem.' },
+    { name: 'asChild', options: ['boolean'], default: 'false', description: 'Renders ActivityBarAction as its child, such as a router link.' },
+  ]}
+/>
+
+`ActivityBar` passes `<nav>` props through, `ActivityBarItem` Radix's toggle group item props, and `ActivityBarAction` `<button>` props.

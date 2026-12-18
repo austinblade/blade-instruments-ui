@@ -14,8 +14,9 @@ import { syntaxTheme } from './syntax-theme'
 // accepted, whitespace toggled) re-highlights in the same render instead of
 // flashing plain text for a frame.
 //
-// One theme, made of `--syntax-*` tokens, so a token's colour is a `var()` the
-// page resolves: light, dark and every palette from the same tokens.
+// One theme, shiki's css-variables theme over the standards' `--code-*`
+// variables, so a token's colour is a `var()` the page resolves: light and dark
+// from the same tokens. `syntaxClass` turns it into a class.
 
 let loading: Promise<Highlighter> | null = null
 let highlighter: Highlighter | null = null

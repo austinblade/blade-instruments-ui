@@ -68,7 +68,17 @@ type WorkbenchView = {
 }
 
 const OTHER_SIDE = { left: 'right', right: 'left' } as const
-const SIDE_NAME = { left: 'Primary Side Bar', right: 'Secondary Side Bar' }
+const SIDE_NAME = { left: 'primary side bar', right: 'secondary side bar' }
+
+/**
+ * Places an element measured at runtime (a drop line between two tabs) by
+ * writing its style through a ref, since its position is not a class.
+ */
+function place(style: Partial<Pick<CSSStyleDeclaration, 'left'>>) {
+  return (element: HTMLElement | null) => {
+    if (element) Object.assign(element.style, style)
+  }
+}
 
 /**
  * The stored layout with every present view in it. An id the layout has never
@@ -669,10 +679,10 @@ function WorkbenchRail({
                   </ContextMenuItem>
                   <ContextMenuSeparator />
                   <ContextMenuItem disabled={index === 0} onSelect={() => move(id, side, index - 1)}>
-                    Move Up
+                    Move up
                   </ContextMenuItem>
                   <ContextMenuItem disabled={index === ids.length - 1} onSelect={() => move(id, side, index + 1)}>
-                    Move Down
+                    Move down
                   </ContextMenuItem>
                   {extra && (
                     <>
@@ -907,7 +917,7 @@ function WorkbenchSheet({ side, children }: { side: WorkbenchSide; children: Rea
   return (
     <Sheet open={open[side]} onOpenChange={(next) => setOpen(side, next)}>
       <SheetContent side={side} showCloseButton={false} aria-describedby={undefined} className="gap-0 bg-sidebar">
-        <SheetTitle className="sr-only">{current?.label ?? SIDE_NAME[side]}</SheetTitle>
+        <SheetTitle className="sr-only">{current?.label ?? (side === 'left' ? 'Primary side bar' : 'Secondary side bar')}</SheetTitle>
         <SidePanel side={side} className="border-0">
           {children}
         </SidePanel>
@@ -975,10 +985,10 @@ function ViewBadge({ badge }: Pick<WorkbenchView, 'badge'>) {
       aria-hidden
       data-slot="workbench-badge"
       className={cn(
-        'shrink-0 rounded-full bg-primary',
+        'shrink-0 bg-primary',
         typeof badge === 'number'
-          ? 'flex h-4 min-w-4 items-center justify-center px-1 text-[0.625rem] leading-none font-medium text-primary-foreground tabular-nums'
-          : 'size-1.5',
+          ? 'flex h-4 items-center justify-center px-1 font-pixel text-pixel-label text-primary-foreground tabular-nums'
+          : 'size-2',
       )}
     >
       {typeof badge === 'number' && (badge > 99 ? '99+' : badge)}
@@ -1053,7 +1063,7 @@ function WorkbenchTabStrip({ side, actions }: { side: WorkbenchSide; actions?: R
         role="tablist"
         aria-label={side === 'left' ? 'Primary views' : 'Secondary views'}
         data-drop-target={drop ? '' : undefined}
-        className="relative no-scrollbar flex min-w-0 flex-1 overflow-x-auto"
+        className="relative flex min-w-0 flex-1 overflow-x-auto"
         onKeyDown={(event) => {
           const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key]
           if (!step || !view[side]) return
@@ -1103,7 +1113,7 @@ function WorkbenchTabStrip({ side, actions }: { side: WorkbenchSide; actions?: R
                   onAuxClick={(event) => {
                     if (event.button === 1) closeTab(id)
                   }}
-                  className="group/tab relative flex max-w-48 shrink-0 items-center text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-primary after:opacity-0 hover:text-foreground data-dragging:opacity-40 data-[state=active]:text-foreground data-[state=active]:after:opacity-100"
+                  className="group/tab relative flex shrink-0 items-center text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-primary after:opacity-0 hover:text-foreground data-dragging:opacity-40 data-[state=active]:text-foreground data-[state=active]:after:opacity-100"
                 >
                   <button
                     type="button"
@@ -1113,7 +1123,8 @@ function WorkbenchTabStrip({ side, actions }: { side: WorkbenchSide; actions?: R
                     aria-label={badgedLabel(item)}
                     tabIndex={selected ? 0 : -1}
                     onClick={() => show(id)}
-                    className="flex h-full min-w-0 items-center gap-1.5 pr-1 pl-3 text-xs font-medium outline-none focus-visible:underline [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5"
+                    // Inside the strip, which scrolls and so clips an outline drawn outside.
+                    className="flex h-full min-w-0 items-center gap-2 pr-1 pl-3 text-small font-medium focus-visible:-outline-offset-1 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
                   >
                     {item.icon}
                     <span className="truncate">{item.label}</span>
@@ -1124,7 +1135,7 @@ function WorkbenchTabStrip({ side, actions }: { side: WorkbenchSide; actions?: R
                     aria-label={`Close ${item.label}`}
                     tabIndex={-1}
                     onClick={() => closeTab(id)}
-                    className="mr-1.5 flex size-5 shrink-0 items-center justify-center rounded-sm opacity-0 outline-none group-hover/tab:opacity-100 group-data-[state=active]/tab:opacity-100 hover:bg-sidebar-accent focus-visible:opacity-100 [&_svg]:size-3"
+                    className="mr-2 flex size-6 shrink-0 items-center justify-center opacity-0 group-hover/tab:opacity-100 group-data-[state=active]/tab:opacity-100 hover:bg-sidebar-accent [&_svg]:size-3"
                   >
                     <XIcon />
                   </button>
@@ -1133,14 +1144,14 @@ function WorkbenchTabStrip({ side, actions }: { side: WorkbenchSide; actions?: R
               <ContextMenuContent>
                 <ContextMenuItem onSelect={() => closeTab(id)}>Close</ContextMenuItem>
                 <ContextMenuItem disabled={ids.length === 1} onSelect={() => closeOtherTabs(id)}>
-                  Close Others
+                  Close others
                 </ContextMenuItem>
                 <ContextMenuSeparator />
                 <ContextMenuItem disabled={index === 0} onSelect={() => moveTab(id, index - 1)}>
-                  Move Left
+                  Move left
                 </ContextMenuItem>
                 <ContextMenuItem disabled={index === ids.length - 1} onSelect={() => moveTab(id, index + 1)}>
-                  Move Right
+                  Move right
                 </ContextMenuItem>
                 <ContextMenuSeparator />
                 <ContextMenuItem onSelect={() => move(id, other, Infinity)}>Move to {SIDE_NAME[other]}</ContextMenuItem>
@@ -1152,12 +1163,12 @@ function WorkbenchTabStrip({ side, actions }: { side: WorkbenchSide; actions?: R
           <div
             aria-hidden
             // The line sits between two tabs, so it is placed by measurement.
-            style={{ left: drop.left }}
-            className="pointer-events-none absolute inset-y-2 w-0.5 -translate-x-1/2 rounded-full bg-primary"
+            ref={place({ left: `${drop.left}px` })}
+            className="pointer-events-none absolute inset-y-2 w-px -translate-x-1/2 bg-primary"
           />
         )}
       </div>
-      <div className="flex shrink-0 items-center gap-0.5 px-1.5">
+      <div className="flex shrink-0 items-center gap-px px-2">
         <DropdownMenu>
           <Tooltip>
             <TooltipTrigger asChild>
@@ -1169,7 +1180,7 @@ function WorkbenchTabStrip({ side, actions }: { side: WorkbenchSide; actions?: R
             </TooltipTrigger>
             <TooltipContent>Open a view</TooltipContent>
           </Tooltip>
-          <DropdownMenuContent align="end" className="min-w-48">
+          <DropdownMenuContent align="end" className="w-56">
             {launcherItems}
           </DropdownMenuContent>
         </DropdownMenu>
@@ -1210,7 +1221,7 @@ function WorkbenchLauncher({ side }: { side: WorkbenchSide }) {
     <nav
       data-slot="workbench-launcher"
       aria-label="Open a view"
-      className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto p-2"
+      className="flex min-h-0 flex-1 flex-col gap-px overflow-y-auto p-2"
     >
       {layout[side].map((id) => {
         const item = views.find((candidate) => candidate.id === id)
@@ -1222,7 +1233,7 @@ function WorkbenchLauncher({ side }: { side: WorkbenchSide }) {
             data-view={id}
             aria-label={badgedLabel(item)}
             onClick={() => show(id)}
-            className="flex h-8 w-full shrink-0 items-center gap-2.5 rounded-md px-2 text-sm outline-none hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&>svg]:text-muted-foreground"
+            className="flex h-8 w-full shrink-0 items-center gap-3 px-2 text-small hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:-outline-offset-1 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&>svg]:text-muted-foreground"
           >
             {item.icon}
             <span className="flex-1 truncate text-left">{item.label}</span>

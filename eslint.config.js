@@ -12,15 +12,4 @@ export default defineConfig([
     files: ['src/components/foundations/specimens.tsx'],
     rules: { 'shadcn/no-inline-styles': 'off' },
   },
-  // PORTING: driver-ds components copied in but not yet held to the standards.
-  // Each group's files leave this list as they're ported; when it's empty,
-  // delete this block. Nothing here ships until then.
-  globalIgnores([
-    // shell
-    'src/components/ui/sidebar.tsx',
-    'src/components/ui/activity-bar.tsx',
-    'src/components/ui/side-panel.tsx',
-    'src/components/ui/workbench.tsx',
-    'src/components/ui/diff-view.tsx',
-  ]),
 ])

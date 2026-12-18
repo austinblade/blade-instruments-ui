@@ -197,11 +197,11 @@ export function SizeCards({ sizes }: { sizes: { name: string; tokens: string; us
 /** Numbered rules, each with a live example. */
 export function Rules({ rules }: { rules: { text: string; example: ReactNode }[] }) {
   return (
-    <ol className="!list-none !p-0 border-t">
+    <ol className="border-t">
       {rules.map((r, i) => (
         <li
           key={r.text}
-          className="!mt-0 grid grid-cols-[24px_minmax(0,1fr)] items-center gap-x-4 gap-y-3 border-b py-4 sm:grid-cols-[24px_minmax(0,1fr)_auto]"
+          className="grid grid-cols-[24px_minmax(0,1fr)] items-center gap-x-4 gap-y-3 border-b py-4 sm:grid-cols-[24px_minmax(0,1fr)_auto]"
         >
           <span className="font-pixel text-pixel-label text-vermilion">{String(i + 1).padStart(2, '0')}</span>
           <span>{r.text}</span>

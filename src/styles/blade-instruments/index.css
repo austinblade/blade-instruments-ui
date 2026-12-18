@@ -134,41 +134,40 @@
   .doc > * + * {
     margin-top: var(--space-4);
   }
-  /* Prose headings only: a component's own heading (anything with a data-slot,
-     like an accordion's) sets itself. */
-  .doc h2:not([data-slot]) {
+  /* Prose is what markdown writes, and markdown writes no classes. So the
+     headings, lists and links below skip any element with a class: a
+     component's (an accordion's heading, a sidebar's menu, a Button asChild
+     link) or an example's own markup styles itself. */
+  .doc h2:not([class]) {
     @apply text-heading scroll-mt-24;
     margin-top: var(--space-8);
     padding-top: var(--space-6);
     border-top: 1px solid var(--rule);
   }
-  .doc h3:not([data-slot]) {
+  .doc h3:not([class]) {
     @apply text-subhead scroll-mt-24;
     margin-top: var(--space-7);
   }
-  .doc h2:not([data-slot]) + *,
-  .doc h3:not([data-slot]) + * {
+  .doc h2:not([class]) + *,
+  .doc h3:not([class]) + * {
     margin-top: var(--space-3);
   }
   .doc p,
   .doc li {
     max-width: 68ch;
   }
-  /* Prose lists only, like prose links below: a list that is a component
-     (anything with a data-slot: breadcrumb, pagination) or sits inside one
-     (a navigation menu's panel) styles itself. */
-  .doc ul:not([data-slot], [data-slot] *) {
+  .doc ul:not([class]) {
     list-style: none;
     padding: 0;
   }
-  .doc ul:not([data-slot], [data-slot] *) > li {
+  .doc ul:not([class]) > li {
     position: relative;
     padding-left: var(--space-5);
   }
-  .doc ul:not([data-slot], [data-slot] *) > li + li {
+  .doc ul:not([class]) > li + li {
     margin-top: var(--space-2);
   }
-  .doc ul:not([data-slot], [data-slot] *) > li::before {
+  .doc ul:not([class]) > li::before {
     content: '';
     position: absolute;
     left: 4px;
@@ -177,23 +176,21 @@
     height: 4px;
     background: var(--graphite);
   }
-  .doc ol:not([data-slot], [data-slot] *) {
+  .doc ol:not([class]) {
     list-style: decimal;
     padding-left: var(--space-5);
   }
-  .doc ol:not([data-slot], [data-slot] *) > li + li {
+  .doc ol:not([class]) > li + li {
     margin-top: var(--space-2);
   }
-  .doc ol:not([data-slot], [data-slot] *) > li::marker {
+  .doc ol:not([class]) > li::marker {
     font-family: var(--font-pixel);
     color: var(--graphite);
   }
   .doc strong {
     font-weight: 500;
   }
-  /* Prose links only. A component that renders an <a> (anything with a
-     data-slot: Button asChild, breadcrumb and pagination links) styles itself. */
-  .doc a:not([data-slot]) {
+  .doc a:not([class]) {
     color: var(--indigo);
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -265,4 +262,18 @@
     calc(var(--space-1) * 72),
     var(--radix-select-content-available-height, var(--radix-popper-available-height, var(--available-height, 100vh)))
   );
+}
+
+/* The --code-* roles as colours, so a component can highlight code with
+   classes (text-code-keyword) rather than inline styles: Diff View's tokens. */
+@theme inline {
+  --color-code-comment: var(--code-token-comment);
+  --color-code-keyword: var(--code-token-keyword);
+  --color-code-string: var(--code-token-string);
+  --color-code-string-expression: var(--code-token-string-expression);
+  --color-code-constant: var(--code-token-constant);
+  --color-code-function: var(--code-token-function);
+  --color-code-parameter: var(--code-token-parameter);
+  --color-code-punctuation: var(--code-token-punctuation);
+  --color-code-link: var(--code-token-link);
 }

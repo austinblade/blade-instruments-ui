@@ -229,9 +229,62 @@ Each part passes its props to the Radix Accordion part it wraps.
 
 ## Activity bar
 
+The icon-only rail beside a side panel, one icon per view, with tooltips, badges and drag to reorder. Workbench builds one from its views; use the parts directly for a shell it can't describe.
 
+## Examples
 
-Porting from driver-ds. Examples coming.
+A rail of views with a settings action at its foot. The views are a single-select toggle group, so selecting nothing (clicking the open view again) is how the rail says its panel is folded. It's always controlled, and its tooltips need a `TooltipProvider`.
+
+```tsx example
+
+            </ActivityBarItem>
+            
+            </ActivityBarItem>
+            
+            </ActivityBarItem>
+          </ActivityBarViews>
+          
+            </ActivityBarAction>
+          </ActivityBarFooter>
+        </ActivityBar>
+        <p className="w-40 border-l p-4 text-small text-muted-foreground">{value || 'Folded'}</p>
+      </div>
+    </TooltipProvider>
+  )}
+</ActivityBarState>
+```
+
+`orientation="horizontal"` lays the same parts out as a grid of tiles across the top of a side panel. The footer's actions join the grid, and the tiles wrap as the panel narrows.
+
+```tsx example
+
+            </ActivityBarItem>
+            
+            </ActivityBarItem>
+            
+            </ActivityBarItem>
+          </ActivityBarViews>
+          
+            </ActivityBarAction>
+          </ActivityBarFooter>
+        </ActivityBar>
+      </div>
+    </TooltipProvider>
+  )}
+</ActivityBarState>
+```
+
+With `onMove` on `ActivityBarViews`, items drag to reorder, or onto another rail with the same `group` to change sides. The rail reports where a view was dropped and the caller moves it. [Workbench](/components/workbench) does all of this for you.
+
+## Accessibility
+
+- Each icon is named by its `label`, which is also its tooltip. A badge adds its `badgeLabel` to the name, so a screen reader hears "Changes, 3 changed files" rather than a bare number.
+- Dragging has no keyboard path, so give a draggable item a `menu` of `ContextMenuItem`s that make the same moves.
+- Selection is `aria-checked` on a toggle group, and arrow keys move between views.
+
+## API
+
+`ActivityBar` passes `<nav>` props through, `ActivityBarItem` Radix's toggle group item props, and `ActivityBarAction` `<button>` props.
 
 ## Alert
 
@@ -862,11 +915,65 @@ A dialog opens from a trigger and closes with its close button, Escape, a click 
 
 Each part wraps the Radix Dialog part of the same name, and its props pass through: `open`, `onOpenChange` and `modal` on `Dialog`, `onEscapeKeyDown` and `onInteractOutside` on `DialogContent`.
 
-## Diff View
+## Diff view
 
-Two versions of a file, side by side or unified: syntax highlighting, changes down to the word, moved blocks linked to where they went, folded context, and a ruler of every change. `J`/`K` step between changes.\\n\\n`DiffView` takes the two texts and owns the diff; `DiffViewHeader` and `DiffViewContent` are what it shows, and the header is built from parts - `DiffViewTitle`, `DiffViewStat`, `DiffViewNavigation`, the toggles, or `DiffViewControls` for all of them. `useDiffView` reads the same state for controls of your own.\\n\\nPass `onNewTextChange` to let a reader revert a change or edit it in place; the view keeps no history, so undo is the caller's. For review, `changeActions` renders above each change and `applyChange` returns both texts with the change accepted or rejected.\\n\\nHighlighting needs the optional peer `shiki`, so it is imported by subpath, not from the barrel.
+Two versions of a file, side by side or unified, with syntax highlighting, changes down to the word, moved blocks linked to where they went, and folded context. J and K step between changes.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+`DiffView` takes the two texts and owns the diff. `DiffViewHeader` and `DiffViewContent` are what it shows, and `DiffViewControls` fills the header with every control. The language comes from `path`; pass `language` for a path without an extension. Below 720px wide, side by side gives way to unified. These examples take their texts from a small wrapper, `DiffViewExample`; in your page it's `
+    
+    
+    </DiffViewToolbar>
+  </DiffViewHeader>
+  
+</DiffViewExample>
+```
+
+A header of your own: only the parts you want, in any order, beside a control built on `useDiffView`. Step to a change with `J`, then edit it from the toolbar.
+
+```tsx example
+
+```
+
+With `onNewTextChange`, hovering a change offers revert and edit, and `E` edits the change navigation is on. The editor highlights as you type and indents with Tab; ⌘↵ saves and Esc cancels. The view keeps no history, so undo is a stack of texts the caller keeps.
+
+```tsx example
+
+```
+
+For review, `changeActions` puts accept, reject and edit above each change. Accepting writes the change into the old text, rejecting writes the old text back, and either way it leaves the diff. `onEdit` with `applyEdit(…, { accept: true })` makes saving an edit accept it.
+
+```tsx example
+
+```
+
+A new or deleted file has nothing to put beside it, so it's unified whatever `view` asks for. A view with no height of its own grows to fit.
+
+```tsx example
+<div className="flex w-full flex-col gap-4">
+  {['new-file', 'deleted', 'unchanged'].map((file) => (
+    
+        
+      </DiffViewHeader>
+      
+    </DiffViewExample>
+  ))}
+</div>
+```
+
+Highlighting uses [shiki](https://shiki.style) with the same `--code-*` colours as every code block here, so it follows light and dark. Each language loads the first time a view needs it.
+
+## Accessibility
+
+- The view is a region named for its file, and its body is focusable, so the keys work once it has focus: `J` or `]` for the next change, `K` or `[` for the previous, `E` to edit, F7 and Shift+F7 as in VS Code.
+- The change counter is a live region, so stepping through changes is announced.
+- Every icon button has a name and a tooltip, and a disabled side-by-side toggle says why in its tooltip.
+- The editor is a real textarea: caret, selection, undo and input methods are the browser's own.
+
+## API
+
+`DiffView` passes `<div>` props through. The module also exports the engine, `computeDiff`, `applyChange` and `applyEdit`, for callers that act on a change, and `DiffStat` for a stat outside a view.
 
 ## Direction
 
@@ -1785,15 +1892,119 @@ Each part wraps the Radix Dialog part of the same name, and its props pass throu
 
 ## Side panel
 
+The wide half of a workbench side: a title row over the selected view, which scrolls. Workbench renders one for each side; use it directly in a shell of your own.
 
+## Examples
 
-Porting from driver-ds. Examples coming.
+A title, a subtitle after a dot for its scope or filter, and icon buttons at the end of the row. The content takes the height the header leaves and scrolls.
+
+```tsx example
+<div className="flex h-72 w-full border bg-background sm:w-80">
+  
+      </Button>
+    </SidePanelHeader>
+    
+            {file}
+          </li>
+        ))}
+      </ul>
+    </SidePanelContent>
+  </SidePanel>
+</div>
+```
+
+The panel draws one rule, on the edge that faces its rail: `side="left"` rules its left edge, `side="right"` its right. The resize handle beside it draws the other.
+
+## API
+
+`SidePanel` passes `<aside>` props through, `SidePanelHeader` `<header>` props (its children go after the title), and `SidePanelContent` Scroll area props.
 
 ## Sidebar
 
-A complete application shell: a collapsible sidebar, a rail, a trigger and an inset for the page. It remembers its open state in a cookie and turns into a Sheet below the mobile breakpoint - narrow the canvas with the viewport control to see that happen.
+A complete application shell: a collapsible sidebar, a rail, a trigger and an inset for the page. It remembers whether it's open in a cookie, and becomes a sheet on narrow screens.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The sidebar positions itself `fixed`, which is right for a real app shell. Here `transform-gpu` makes the frame its containing block, so the demo stays inside the frame. Fold it with the trigger, the rail at its edge or ⌘B; folded to icons, each item's label becomes its tooltip. Below 768px it opens as a sheet instead.
+
+```tsx example
+<div className="h-96 w-full transform-gpu overflow-hidden border bg-background">
+  {
+    
+            </SidebarGroupAction>
+            
+                    <span>Home</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                
+                    <span>Inbox</span>
+                  </SidebarMenuButton>
+                  
+                    <span>Calendar</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                
+                    <span>Search</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        </SidebarContent>
+        
+                <span>Settings</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarFooter>
+        
+      </Sidebar>
+      
+          <span className="text-small font-medium">Inbox</span>
+        </header>
+        <p className="p-4 text-small text-muted-foreground">Fold the sidebar with the trigger, or click the rail at its edge.</p>
+      </SidebarInset>
+    </SidebarProvider>
+  }
+</div>
+```
+
+`variant="floating"` frames the sidebar and sets it in from the edge; `variant="inset"` frames the page instead. Sub-menus nest under an item with a rule down their left side, and a skeleton stands in for items that are loading.
+
+```tsx example
+<div className="h-96 w-full transform-gpu overflow-hidden border bg-background">
+  {
+    
+                    <span>Design system</span>
+                  </SidebarMenuButton>
+                  
+                </SidebarMenuItem>
+                
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+      
+          <span className="text-small font-medium">Foundations</span>
+        </header>
+      </SidebarInset>
+    </SidebarProvider>
+  }
+</div>
+```
+
+## Accessibility
+
+- The trigger is labelled "Toggle sidebar". The rail does the same with a pointer but is out of the tab order, since the trigger already covers it.
+- ⌘B (Ctrl+B) toggles the sidebar from anywhere on the page.
+- Folded to icons, a `SidebarMenuButton` with a `tooltip` shows its label on hover and focus. Give every item one when using `collapsible="icon"`.
+- On narrow screens the sidebar is a sheet, so focus moves into it and Esc closes it.
+
+## API
+
+The sidebar is 256px open (288px as a sheet) and 48px folded to icons. `useSidebar()` reads and drives the state from anywhere inside the provider. Every part passes its element's props through.
 
 ## Skeleton
 
@@ -2212,9 +2423,95 @@ Each `Tooltip` brings its own provider, so it works without setup. Wrap a toolba
 
 ## Workbench
 
-An editor shell's two sides, as in VS Code: on each, an icon-only activity bar and a resizable panel showing the view it has selected. Click the selected icon to collapse its panel, or drag the panel under its minimum. Icons drag within a rail to reorder and onto the other rail to change sides; right-click one for the same moves from the keyboard. Views are data - an id, a label, an icon and the panel's content - and `WorkbenchProvider` owns which side each is on and whether it is open, either of which a page can control and save. \u2318B and \u2325\u2318B toggle the sides in the playground, except while typing.
+An editor shell's two sides, as in VS Code: on each, an activity bar and a resizable panel showing the view it has selected. Views are data, and the provider owns which side each is on and whether it's open.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Views are data: an id, a label, an icon and the panel's content. These examples share five.
+
+```tsx
+const views: WorkbenchView[] = [
+  {
+    id: 'files',
+    label: 'Files',
+    icon: ,
+    shortcut: '⇧⌘E',
+    content: (
+      <>
+        
+        
+    ),
+  },
+  { id: 'changes', label: 'Changes', icon: , badge: 2, badgeLabel: '2 changed files', content: … },
+  // search, assistant, outline
+]
+```
+
+The page places a rail, a panel and a handle for each side, around its own column. Click the selected icon to fold its panel, or drag the panel under its minimum. Icons drag within a rail to reorder and onto the other rail to change sides; right-click one for the same moves from the keyboard. Below `overlayBelow` the panels open as sheets over the page instead, so narrow the window to see the rails stay and the panels go.
+
+```tsx example
+
+          </ActivityBarAction>
+        </ActivityBarFooter>
+      }
+    />
+    
+      
+      
+      </ResizablePanel>
+      
+      
+    </ResizablePanelGroup>
+    
+  </div>
+</WorkbenchExample>
+```
+
+`mode={{ right: 'tabs' }}` draws a side as a strip of open tabs instead of a rail. Tabs drag to reorder, close with their × or a middle click, and right-click for the same from the keyboard. The + lists every view on the side, and with no tab open the panel lists them too. With `WorkbenchMain` as the column between, ⤢ maximizes the tabs over it, and ⤢ again or Esc gives it back.
+
+```tsx example
+
+    
+      
+      
+      </WorkbenchMain>
+      
+      
+    </ResizablePanelGroup>
+  </div>
+</WorkbenchExample>
+```
+
+`orientation="horizontal"` puts a side's rail in its panel's `header` as a grid of tiles, so the side is one wide column with its views pinned on top. The footer's actions join the grid. Clicking the selected tile does nothing here, because the panel folds from elsewhere: a toggle, or `toggle('left')` from `useWorkbench`. `hideEmpty` draws nothing for the right side, which has no views.
+
+```tsx example
+
+                </ActivityBarAction>
+              </ActivityBarFooter>
+            }
+          />
+        }
+      />
+      
+      
+      </WorkbenchMain>
+    </ResizablePanelGroup>
+  </div>
+</WorkbenchExample>
+```
+
+To remember a layout, control `layout` and `open` and save what `onLayoutChange` and `onOpenChange` report. `onSizeChange` on a panel reports its width in pixels, and `defaultSize` takes it back on the next mount.
+
+## Accessibility
+
+- Each rail is a `nav` labelled "Primary views" or "Secondary views", and each icon is named by its view's `label` and badge.
+- Dragging has no keyboard path, so every icon and tab has a right-click menu (Shift+F10 or the context menu key) that makes the same moves.
+- A tabs side is a `tablist`: arrow keys move between tabs, and each panel is labelled by its tab.
+- ⌘B toggles the left side and ⌥⌘B the right, as in VS Code, except while typing in a field. Pass `shortcuts={false}` when the page already uses them.
+
+## API
+
+`WorkbenchPanel` and `WorkbenchMain` pass Resizable panel props through, and `WorkbenchRail` passes Activity bar props. `useWorkbench()` reads and drives the state from inside the provider: `open`, `view`, `toggle`, `show`, `move`, `setMaximized` and the rest.
 
 ## Tokens
 

@@ -1,108 +1,45 @@
-import type { ThemeRegistration } from 'shiki'
+import { createCssVariablesTheme } from 'shiki'
 
-// The one shiki theme, and it holds no colours: every value is a `--syntax-*`
-// token from driver-ds.css, so highlighted code follows the light/dark mode and
-// the palette the way the rest of the page does, from a single render. Shiki
-// passes a `var()` through untouched (its own css-variables theme relies on
-// it); what it cannot do is mix or dim one, so nothing here asks it to.
-//
-// Scopes after the One themes, so a palette's swatches land on the roles its
-// own editor theme gives them.
+// The one shiki theme, and it holds no colours: it is shiki's own
+// css-variables theme over the `--code-*` variables the standards declare
+// (src/styles/blade-instruments/index.css), the same one the docs' code blocks
+// use. Every token's colour comes back as `var(--code-token-…)`, which
+// `syntaxClass` turns into a `text-code-*` class, so highlighted code follows
+// light and dark from a single render.
+export const syntaxTheme = createCssVariablesTheme({
+  name: 'blade',
+  variablePrefix: '--code-',
+  variableDefaults: {},
+  fontStyle: true,
+})
 
-const v = (token: string) => `var(--syntax-${token})`
+// Literal strings, so Tailwind sees every class it has to generate.
+const ROLE_CLASS: Record<string, string> = {
+  comment: 'text-code-comment',
+  keyword: 'text-code-keyword',
+  string: 'text-code-string',
+  'string-expression': 'text-code-string-expression',
+  constant: 'text-code-constant',
+  function: 'text-code-function',
+  parameter: 'text-code-parameter',
+  punctuation: 'text-code-punctuation',
+  link: 'text-code-link',
+}
 
-export const syntaxTheme: ThemeRegistration = {
-  name: 'driver-ds',
-  type: 'dark',
-  colors: {
-    'editor.foreground': 'var(--foreground)',
-    'editor.background': 'var(--background)',
-  },
-  fg: 'var(--foreground)',
-  bg: 'var(--background)',
-  tokenColors: [
-    {
-      scope: ['comment', 'punctuation.definition.comment', 'string.quoted.docstring'],
-      settings: { foreground: v('comment'), fontStyle: 'italic' },
-    },
-    {
-      scope: [
-        'keyword',
-        'storage.type',
-        'storage.modifier',
-        'keyword.control',
-        'keyword.operator.new',
-        'keyword.operator.expression',
-        'keyword.operator.logical.python',
-        'variable.language',
-      ],
-      settings: { foreground: v('keyword') },
-    },
-    {
-      scope: ['keyword.operator', 'punctuation'],
-      settings: { foreground: 'var(--foreground)' },
-    },
-    {
-      scope: [
-        'entity.name.function',
-        'support.function',
-        'meta.function-call entity.name.function',
-        'variable.function',
-        'markup.underline.link',
-        'string.other.link',
-      ],
-      settings: { foreground: v('function') },
-    },
-    {
-      scope: [
-        'entity.name.type',
-        'entity.name.class',
-        'entity.name.namespace',
-        'entity.other.inherited-class',
-        'support.type',
-        'support.class',
-        'storage.type.primitive',
-        'storage.type.built-in',
-      ],
-      settings: { foreground: v('type') },
-    },
-    {
-      scope: ['string', 'markup.inline.raw', 'markup.fenced_code', 'punctuation.definition.string'],
-      settings: { foreground: v('string') },
-    },
-    {
-      scope: ['string.regexp', 'constant.character.escape', 'punctuation.definition.template-expression'],
-      settings: { foreground: v('type') },
-    },
-    {
-      scope: [
-        'constant',
-        'constant.numeric',
-        'constant.language',
-        'support.constant',
-        'variable.other.constant',
-        'entity.other.attribute-name',
-        'variable.parameter',
-      ],
-      settings: { foreground: v('constant') },
-    },
-    {
-      scope: [
-        'entity.name.tag',
-        'support.type.property-name',
-        'meta.object-literal.key',
-        'variable.other.property',
-        'variable.other.object.property',
-        'entity.name.tag.yaml',
-        'markup.heading',
-        'entity.name.section',
-      ],
-      settings: { foreground: v('property') },
-    },
-    { scope: ['markup.heading', 'markup.bold'], settings: { fontStyle: 'bold' } },
-    { scope: 'markup.italic', settings: { fontStyle: 'italic' } },
-    { scope: ['markup.inserted', 'meta.diff.header.to-file'], settings: { foreground: 'var(--success)' } },
-    { scope: ['markup.deleted', 'meta.diff.header.from-file'], settings: { foreground: 'var(--destructive)' } },
-    { scope: 'invalid', settings: { foreground: 'var(--destructive)' } },
-  ],
+/**
+ * The class for a token's colour and font style. Bold is `font-medium`, the
+ * heaviest weight the system has.
+ */
+export function syntaxClass(color: string | undefined, fontStyle: number | undefined) {
+  const role = color && /^var\(--code-token-([a-z-]+)\)$/.exec(color)?.[1]
+  // FontStyle.NotSet is -1, which would read as every bit set.
+  const bits = fontStyle && fontStyle > 0 ? fontStyle : 0
+  return [
+    role ? ROLE_CLASS[role] : undefined,
+    bits & 1 ? 'italic' : undefined,
+    bits & 2 ? 'font-medium' : undefined,
+    bits & 4 ? 'underline' : undefined,
+  ]
+    .filter(Boolean)
+    .join(' ')
 }

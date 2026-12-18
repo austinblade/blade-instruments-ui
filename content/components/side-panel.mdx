@@ -1,8 +1,46 @@
 ---
 title: "Side panel"
-description: ""
+description: "The wide half of a workbench side: a title row over the selected view, which scrolls. Workbench renders one for each side; use it directly in a shell of your own."
 ---
 
 <Install item="side-panel" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A title, a subtitle after a dot for its scope or filter, and icon buttons at the end of the row. The content takes the height the header leaves and scrolls.
+
+```tsx example
+<div className="flex h-72 w-full border bg-background sm:w-80">
+  <SidePanel className="border-l-0">
+    <SidePanelHeader title="Files" subtitle="This project">
+      <Button variant="ghost" size="icon-sm" aria-label="New file">
+        <FilePlusIcon />
+      </Button>
+    </SidePanelHeader>
+    <SidePanelContent>
+      <ul className="flex flex-col px-2 pb-2 text-small">
+        {['app.tsx', 'main.tsx', 'routes.ts', 'styles.css', 'tokens.json', 'vite.config.ts', 'package.json', 'README.md', 'LICENSE'].map((file) => (
+          <li key={file} className="flex h-8 items-center gap-2 px-2">
+            <FileIcon className="size-4 text-muted-foreground" />
+            {file}
+          </li>
+        ))}
+      </ul>
+    </SidePanelContent>
+  </SidePanel>
+</div>
+```
+
+The panel draws one rule, on the edge that faces its rail: `side="left"` rules its left edge, `side="right"` its right. The resize handle beside it draws the other.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'side', options: ['left', 'right'], default: 'left', description: 'Which side of the window the panel is on. On SidePanel.' },
+    { name: 'title', options: ['string'], description: 'The view\'s name, set as a pixel label. Required on SidePanelHeader.' },
+    { name: 'subtitle', options: ['ReactNode'], description: 'Follows the title after a dot: a scope or a filter, often a menu that changes it. On SidePanelHeader.' },
+  ]}
+/>
+
+`SidePanel` passes `<aside>` props through, `SidePanelHeader` `<header>` props (its children go after the title), and `SidePanelContent` Scroll area props.

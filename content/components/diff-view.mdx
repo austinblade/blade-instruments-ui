@@ -1,8 +1,89 @@
 ---
-title: "Diff View"
-description: "Two versions of a file, side by side or unified: syntax highlighting, changes down to the word, moved blocks linked to where they went, folded context, and a ruler of every change. `J`/`K` step between changes.\\n\\n`DiffView` takes the two texts and owns the diff; `DiffViewHeader` and `DiffViewContent` are what it shows, and the header is built from parts - `DiffViewTitle`, `DiffViewStat`, `DiffViewNavigation`, the toggles, or `DiffViewControls` for all of them. `useDiffView` reads the same state for controls of your own.\\n\\nPass `onNewTextChange` to let a reader revert a change or edit it in place; the view keeps no history, so undo is the caller's. For review, `changeActions` renders above each change and `applyChange` returns both texts with the change accepted or rejected.\\n\\nHighlighting needs the optional peer `shiki`, so it is imported by subpath, not from the barrel."
+title: "Diff view"
+description: "Two versions of a file, side by side or unified, with syntax highlighting, changes down to the word, moved blocks linked to where they went, and folded context. J and K step between changes."
 ---
 
 <Install item="diff-view" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+`DiffView` takes the two texts and owns the diff. `DiffViewHeader` and `DiffViewContent` are what it shows, and `DiffViewControls` fills the header with every control. The language comes from `path`; pass `language` for a path without an extension. Below 720px wide, side by side gives way to unified. These examples take their texts from a small wrapper, `DiffViewExample`; in your page it's `<DiffView oldText={…} newText={…} path="src/users.ts">`.
+
+```tsx example
+<DiffViewExample variant="outline" className="h-96 w-full">
+  <DiffViewHeader>
+    <DiffViewTitle />
+    <DiffViewStat />
+    <DiffViewToolbar>
+      <DiffViewControls />
+    </DiffViewToolbar>
+  </DiffViewHeader>
+  <DiffViewContent />
+</DiffViewExample>
+```
+
+A header of your own: only the parts you want, in any order, beside a control built on `useDiffView`. Step to a change with `J`, then edit it from the toolbar.
+
+```tsx example
+<DiffViewCustomHeaderDemo />
+```
+
+With `onNewTextChange`, hovering a change offers revert and edit, and `E` edits the change navigation is on. The editor highlights as you type and indents with Tab; ⌘↵ saves and Esc cancels. The view keeps no history, so undo is a stack of texts the caller keeps.
+
+```tsx example
+<DiffViewEditableDemo />
+```
+
+For review, `changeActions` puts accept, reject and edit above each change. Accepting writes the change into the old text, rejecting writes the old text back, and either way it leaves the diff. `onEdit` with `applyEdit(…, { accept: true })` makes saving an edit accept it.
+
+```tsx example
+<DiffViewReviewDemo />
+```
+
+A new or deleted file has nothing to put beside it, so it's unified whatever `view` asks for. A view with no height of its own grows to fit.
+
+```tsx example
+<div className="flex w-full flex-col gap-4">
+  {['new-file', 'deleted', 'unchanged'].map((file) => (
+    <DiffViewExample key={file} file={file} variant="outline">
+      <DiffViewHeader>
+        <DiffViewTitle />
+        <DiffViewStat />
+      </DiffViewHeader>
+      <DiffViewContent />
+    </DiffViewExample>
+  ))}
+</div>
+```
+
+Highlighting uses [shiki](https://shiki.style) with the same `--code-*` colours as every code block here, so it follows light and dark. Each language loads the first time a view needs it.
+
+## Accessibility
+
+- The view is a region named for its file, and its body is focusable, so the keys work once it has focus: `J` or `]` for the next change, `K` or `[` for the previous, `E` to edit, F7 and Shift+F7 as in VS Code.
+- The change counter is a live region, so stepping through changes is announced.
+- Every icon button has a name and a tooltip, and a disabled side-by-side toggle says why in its tooltip.
+- The editor is a real textarea: caret, selection, undo and input methods are the browser's own.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'oldText', options: ['string'], description: 'The file before. Required on DiffView.' },
+    { name: 'newText', options: ['string'], description: 'The file after. Required on DiffView.' },
+    { name: 'path', options: ['string'], description: 'Shown in the title, and picks the language. A different oldPath reads as a rename.' },
+    { name: 'language', options: ['string'], description: 'A shiki language id, for a path without an extension.' },
+    { name: 'view', options: ['split', 'unified'], default: 'split', description: 'Side by side or unified. defaultView and onViewChange for the usual pair.' },
+    { name: 'wrap', options: ['boolean'], default: 'false', description: 'Wraps long lines. defaultWrap and onWrapChange.' },
+    { name: 'ignoreWhitespace', options: ['boolean'], default: 'false', description: 'Leaves changes that are only whitespace out of the diff. defaultIgnoreWhitespace and onIgnoreWhitespaceChange.' },
+    { name: 'context', options: ['number'], default: '3', description: 'Unchanged lines kept around each change; the rest fold.' },
+    { name: 'variant', options: ['default', 'outline'], default: 'default', description: 'Outline rules a frame round the view.' },
+    { name: 'onNewTextChange', options: ['(newText: string) => void'], description: 'Turns on revert and edit, and the E key.' },
+    { name: 'onEdit', options: ['(change, lines, diff) => void'], description: 'A saved edit, in place of onNewTextChange. applyEdit does the splice.' },
+    { name: 'changeActions', options: ['(change, diff, controls) => ReactNode'], description: 'A bar above each change, for accept and reject. controls.edit opens the editor.' },
+    { name: 'changeAnnotation', options: ['(change, diff) => ReactNode'], description: 'A note across the view above a change, such as a review comment.' },
+    { name: 'saveEditLabel', options: ['string'], default: 'Save', description: 'The editor\'s submit button.' },
+  ]}
+/>
+
+`DiffView` passes `<div>` props through. The module also exports the engine, `computeDiff`, `applyChange` and `applyEdit`, for callers that act on a change, and `DiffStat` for a stat outside a view.

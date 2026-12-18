@@ -45,17 +45,17 @@ function SidePanelHeader({
   return (
     <header
       data-slot="side-panel-header"
-      className={cn('flex h-10 shrink-0 items-center gap-1 pr-1.5 pl-4', className)}
+      className={cn('flex h-10 shrink-0 items-center gap-1 pr-2 pl-4', className)}
       {...props}
     >
-      <div className="flex min-w-0 flex-1 items-center gap-1.5">
-        <h2 className="truncate text-xs font-medium tracking-wide text-muted-foreground uppercase">{title}</h2>
+      <div className="flex min-w-0 flex-1 items-center gap-2">
+        <h2 className="truncate font-pixel text-pixel-label text-muted-foreground uppercase">{title}</h2>
         {subtitle && (
           <>
-            <span aria-hidden className="text-xs text-muted-foreground">
+            <span aria-hidden className="text-small text-muted-foreground">
               ·
             </span>
-            <div data-slot="side-panel-subtitle" className="flex min-w-0 items-center text-xs text-muted-foreground">
+            <div data-slot="side-panel-subtitle" className="flex min-w-0 items-center text-small text-muted-foreground">
               {subtitle}
             </div>
           </>

@@ -1,8 +1,157 @@
 ---
 title: "Workbench"
-description: "An editor shell's two sides, as in VS Code: on each, an icon-only activity bar and a resizable panel showing the view it has selected. Click the selected icon to collapse its panel, or drag the panel under its minimum. Icons drag within a rail to reorder and onto the other rail to change sides; right-click one for the same moves from the keyboard. Views are data - an id, a label, an icon and the panel's content - and `WorkbenchProvider` owns which side each is on and whether it is open, either of which a page can control and save. \u2318B and \u2325\u2318B toggle the sides in the playground, except while typing."
+description: "An editor shell's two sides, as in VS Code: on each, an activity bar and a resizable panel showing the view it has selected. Views are data, and the provider owns which side each is on and whether it's open."
 ---
 
 <Install item="workbench" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Views are data: an id, a label, an icon and the panel's content. These examples share five.
+
+```tsx
+const views: WorkbenchView[] = [
+  {
+    id: 'files',
+    label: 'Files',
+    icon: <FilesIcon />,
+    shortcut: '⇧⌘E',
+    content: (
+      <>
+        <SidePanelHeader title="Files" />
+        <SidePanelContent>{/* the file tree */}</SidePanelContent>
+      </>
+    ),
+  },
+  { id: 'changes', label: 'Changes', icon: <GitBranchIcon />, badge: 2, badgeLabel: '2 changed files', content: … },
+  // search, assistant, outline
+]
+```
+
+The page places a rail, a panel and a handle for each side, around its own column. Click the selected icon to fold its panel, or drag the panel under its minimum. Icons drag within a rail to reorder and onto the other rail to change sides; right-click one for the same moves from the keyboard. Below `overlayBelow` the panels open as sheets over the page instead, so narrow the window to see the rails stay and the panels go.
+
+```tsx example
+<WorkbenchExample
+  defaultLayout={{ left: ['files', 'search', 'changes'], right: ['assistant', 'outline'] }}
+  overlayBelow={1024}
+>
+  <div className="flex h-96 w-full overflow-hidden border bg-background">
+    <WorkbenchRail
+      side="left"
+      footer={
+        <ActivityBarFooter>
+          <ActivityBarAction label="Settings">
+            <SettingsIcon />
+          </ActivityBarAction>
+        </ActivityBarFooter>
+      }
+    />
+    <ResizablePanelGroup className="min-w-0 flex-1">
+      <WorkbenchPanel side="left" defaultSize={200} minSize={160} />
+      <WorkbenchHandle side="left" />
+      <ResizablePanel id="editor" minSize={160}>
+        <WorkbenchExampleEditor />
+      </ResizablePanel>
+      <WorkbenchHandle side="right" />
+      <WorkbenchPanel side="right" defaultSize={200} minSize={160} />
+    </ResizablePanelGroup>
+    <WorkbenchRail side="right" />
+  </div>
+</WorkbenchExample>
+```
+
+`mode={{ right: 'tabs' }}` draws a side as a strip of open tabs instead of a rail. Tabs drag to reorder, close with their × or a middle click, and right-click for the same from the keyboard. The + lists every view on the side, and with no tab open the panel lists them too. With `WorkbenchMain` as the column between, ⤢ maximizes the tabs over it, and ⤢ again or Esc gives it back.
+
+```tsx example
+<WorkbenchExample
+  defaultLayout={{ left: ['files', 'search'], right: ['changes', 'assistant', 'outline'] }}
+  mode={{ right: 'tabs' }}
+  defaultTabs={{ right: { ids: ['changes', 'assistant'], showing: 'changes' } }}
+  overlayBelow={1024}
+>
+  <div className="flex h-96 w-full overflow-hidden border bg-background">
+    <WorkbenchRail side="left" />
+    <ResizablePanelGroup className="min-w-0 flex-1">
+      <WorkbenchPanel side="left" defaultSize={200} minSize={160} />
+      <WorkbenchHandle side="left" />
+      <WorkbenchMain minSize={160}>
+        <WorkbenchExampleEditor />
+      </WorkbenchMain>
+      <WorkbenchHandle side="right" />
+      <WorkbenchPanel side="right" defaultSize={280} minSize={200} />
+    </ResizablePanelGroup>
+  </div>
+</WorkbenchExample>
+```
+
+`orientation="horizontal"` puts a side's rail in its panel's `header` as a grid of tiles, so the side is one wide column with its views pinned on top. The footer's actions join the grid. Clicking the selected tile does nothing here, because the panel folds from elsewhere: a toggle, or `toggle('left')` from `useWorkbench`. `hideEmpty` draws nothing for the right side, which has no views.
+
+```tsx example
+<WorkbenchExample
+  defaultLayout={{ left: ['files', 'search', 'changes', 'assistant', 'outline'], right: [] }}
+  hideEmpty
+  overlayBelow={640}
+>
+  <div className="flex h-96 w-full overflow-hidden border bg-background">
+    <ResizablePanelGroup className="min-w-0 flex-1">
+      <WorkbenchPanel
+        side="left"
+        defaultSize={240}
+        minSize={180}
+        header={
+          <WorkbenchRail
+            side="left"
+            orientation="horizontal"
+            footer={
+              <ActivityBarFooter>
+                <ActivityBarAction label="Pinned page">
+                  <PinIcon />
+                </ActivityBarAction>
+              </ActivityBarFooter>
+            }
+          />
+        }
+      />
+      <WorkbenchHandle side="left" />
+      <WorkbenchMain minSize={80}>
+        <WorkbenchExampleEditor />
+      </WorkbenchMain>
+    </ResizablePanelGroup>
+  </div>
+</WorkbenchExample>
+```
+
+To remember a layout, control `layout` and `open` and save what `onLayoutChange` and `onOpenChange` report. `onSizeChange` on a panel reports its width in pixels, and `defaultSize` takes it back on the next mount.
+
+## Accessibility
+
+- Each rail is a `nav` labelled "Primary views" or "Secondary views", and each icon is named by its view's `label` and badge.
+- Dragging has no keyboard path, so every icon and tab has a right-click menu (Shift+F10 or the context menu key) that makes the same moves.
+- A tabs side is a `tablist`: arrow keys move between tabs, and each panel is labelled by its tab.
+- ⌘B toggles the left side and ⌥⌘B the right, as in VS Code, except while typing in a field. Pass `shortcuts={false}` when the page already uses them.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'views', options: ['WorkbenchView[]'], description: 'Every view present now: id, label, icon, content, and optionally shortcut, badge, badgeLabel and defaultSide. Views may come and go. On WorkbenchProvider.' },
+    { name: 'layout', options: ['{ left: string[]; right: string[] }'], description: 'Which view ids sit on which side, in rail order. Controlled; may name absent views, which keep their place. defaultLayout for uncontrolled. On WorkbenchProvider.' },
+    { name: 'onLayoutChange', options: ['(layout) => void'], description: 'After any move. Save it to remember the arrangement. On WorkbenchProvider.' },
+    { name: 'open', options: ['{ left?: boolean; right?: boolean }'], description: 'Whether each side is open. A side left out is uncontrolled; defaultOpen for that. On WorkbenchProvider.' },
+    { name: 'onOpenChange', options: ['(side, open) => void'], description: 'A side opened or folded, by its rail, a shortcut, toggle or a drag. On WorkbenchProvider.' },
+    { name: 'mode', options: ['{ left?: "rail" | "tabs"; right?: … }'], default: 'rail', description: 'How each side draws its views. On WorkbenchProvider.' },
+    { name: 'tabs', options: ['{ ids: string[]; showing?: string }'], description: 'A tabs side\'s open tabs and the one showing, per side. defaultTabs for uncontrolled, onTabsChange to save. On WorkbenchProvider.' },
+    { name: 'hideEmpty', options: ['boolean'], default: 'false', description: 'A side with no views draws nothing, rather than a "No views" message. On WorkbenchProvider.' },
+    { name: 'overlayBelow', options: ['number'], description: 'Below this viewport width in pixels, panels open as sheets. The rails stay. On WorkbenchProvider.' },
+    { name: 'shortcuts', options: ['boolean'], default: 'true', description: '⌘B and ⌥⌘B toggle the sides. On WorkbenchProvider.' },
+    { name: 'side', options: ['left', 'right'], description: 'Which side the part belongs to. Required on WorkbenchRail, WorkbenchPanel and WorkbenchHandle.' },
+    { name: 'defaultSize', options: ['number'], description: 'Open width in pixels, read when the panel mounts. Required on WorkbenchPanel.' },
+    { name: 'onSizeChange', options: ['(size: number) => void'], description: 'The open width in pixels as it changes. On WorkbenchPanel.' },
+    { name: 'header', options: ['ReactNode'], description: 'Stays above the showing view; a horizontal rail goes here. footer stays below it. On WorkbenchPanel.' },
+    { name: 'keepMounted', options: ['boolean'], default: 'false', description: 'Keeps every view on the side mounted, so switching back finds its scroll. On WorkbenchPanel.' },
+    { name: 'orientation', options: ['vertical', 'horizontal'], default: 'vertical', description: 'A rail beside the panel, or tiles in its header. On WorkbenchRail.' },
+    { name: 'menu', options: ['(view) => ReactNode'], description: 'Extra right-click items for each icon, below the moves. On WorkbenchRail.' },
+  ]}
+/>
+
+`WorkbenchPanel` and `WorkbenchMain` pass Resizable panel props through, and `WorkbenchRail` passes Activity bar props. `useWorkbench()` reads and drives the state from inside the provider: `open`, `view`, `toggle`, `show`, `move`, `setMaximized` and the rest.

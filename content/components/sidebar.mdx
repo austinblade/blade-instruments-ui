@@ -1,8 +1,157 @@
 ---
 title: "Sidebar"
-description: "A complete application shell: a collapsible sidebar, a rail, a trigger and an inset for the page. It remembers its open state in a cookie and turns into a Sheet below the mobile breakpoint - narrow the canvas with the viewport control to see that happen."
+description: "A complete application shell: a collapsible sidebar, a rail, a trigger and an inset for the page. It remembers whether it's open in a cookie, and becomes a sheet on narrow screens."
 ---
 
 <Install item="sidebar" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+The sidebar positions itself `fixed`, which is right for a real app shell. Here `transform-gpu` makes the frame its containing block, so the demo stays inside the frame. Fold it with the trigger, the rail at its edge or ⌘B; folded to icons, each item's label becomes its tooltip. Below 768px it opens as a sheet instead.
+
+```tsx example
+<div className="h-96 w-full transform-gpu overflow-hidden border bg-background">
+  {
+    <SidebarProvider className="h-full min-h-0">
+      <Sidebar collapsible="icon">
+        <SidebarHeader>
+          <span className="truncate px-2 text-small font-medium">Blade Instruments</span>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+            <SidebarGroupAction aria-label="New view">
+              <PlusIcon />
+            </SidebarGroupAction>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton isActive tooltip="Home">
+                    <HomeIcon />
+                    <span>Home</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton tooltip="Inbox">
+                    <InboxIcon />
+                    <span>Inbox</span>
+                  </SidebarMenuButton>
+                  <SidebarMenuBadge>12</SidebarMenuBadge>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton tooltip="Calendar">
+                    <CalendarIcon />
+                    <span>Calendar</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton tooltip="Search">
+                    <SearchIcon />
+                    <span>Search</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        </SidebarContent>
+        <SidebarFooter>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton tooltip="Settings">
+                <SettingsIcon />
+                <span>Settings</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarFooter>
+        <SidebarRail />
+      </Sidebar>
+      <SidebarInset className="min-h-0">
+        <header className="flex h-12 shrink-0 items-center gap-2 border-b px-3">
+          <SidebarTrigger />
+          <span className="text-small font-medium">Inbox</span>
+        </header>
+        <p className="p-4 text-small text-muted-foreground">Fold the sidebar with the trigger, or click the rail at its edge.</p>
+      </SidebarInset>
+    </SidebarProvider>
+  }
+</div>
+```
+
+`variant="floating"` frames the sidebar and sets it in from the edge; `variant="inset"` frames the page instead. Sub-menus nest under an item with a rule down their left side, and a skeleton stands in for items that are loading.
+
+```tsx example
+<div className="h-96 w-full transform-gpu overflow-hidden border bg-background">
+  {
+    <SidebarProvider className="h-full min-h-0">
+      <Sidebar variant="floating">
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarGroupLabel>Projects</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton>
+                    <InboxIcon />
+                    <span>Design system</span>
+                  </SidebarMenuButton>
+                  <SidebarMenuSub>
+                    <SidebarMenuSubItem>
+                      <SidebarMenuSubButton asChild isActive>
+                        <button type="button">Foundations</button>
+                      </SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
+                    <SidebarMenuSubItem>
+                      <SidebarMenuSubButton asChild>
+                        <button type="button">Components</button>
+                      </SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
+                  </SidebarMenuSub>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuSkeleton showIcon />
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuSkeleton showIcon />
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset className="min-h-0">
+        <header className="flex h-12 shrink-0 items-center gap-2 border-b px-3">
+          <SidebarTrigger />
+          <span className="text-small font-medium">Foundations</span>
+        </header>
+      </SidebarInset>
+    </SidebarProvider>
+  }
+</div>
+```
+
+## Accessibility
+
+- The trigger is labelled "Toggle sidebar". The rail does the same with a pointer but is out of the tab order, since the trigger already covers it.
+- ⌘B (Ctrl+B) toggles the sidebar from anywhere on the page.
+- Folded to icons, a `SidebarMenuButton` with a `tooltip` shows its label on hover and focus. Give every item one when using `collapsible="icon"`.
+- On narrow screens the sidebar is a sheet, so focus moves into it and Esc closes it.
+
+## API
+
+<PropsTable
+  props={[
+    { name: 'defaultOpen', options: ['boolean'], default: 'true', description: 'Whether the sidebar starts open. On SidebarProvider.' },
+    { name: 'open', options: ['boolean'], description: 'Controls it. Pair with onOpenChange. On SidebarProvider.' },
+    { name: 'side', options: ['left', 'right'], default: 'left', description: 'Which edge it sits on. On Sidebar.' },
+    { name: 'variant', options: ['sidebar', 'floating', 'inset'], default: 'sidebar', description: 'Ruled against the page, framed and set in, or with the page framed instead. On Sidebar.' },
+    { name: 'collapsible', options: ['offcanvas', 'icon', 'none'], default: 'offcanvas', description: 'Folds off screen, down to a 48px column of icons, or not at all. On Sidebar.' },
+    { name: 'isActive', options: ['boolean'], default: 'false', description: 'Marks the current page. On SidebarMenuButton and SidebarMenuSubButton.' },
+    { name: 'tooltip', options: ['string', 'TooltipContent props'], description: 'Shown when folded to icons. On SidebarMenuButton.' },
+    { name: 'size', options: ['sm', 'default', 'lg'], default: 'default', description: '28, 32 or 48px tall. On SidebarMenuButton, which also takes variant="outline" to rule it.' },
+    { name: 'showOnHover', options: ['boolean'], default: 'false', description: 'Hides the action until its item is hovered or focused. On SidebarMenuAction.' },
+    { name: 'asChild', options: ['boolean'], default: 'false', description: 'Renders the part as its child, such as a router link.' },
+  ]}
+/>
+
+The sidebar is 256px open (288px as a sheet) and 48px folded to icons. `useSidebar()` reads and drives the state from anywhere inside the provider. Every part passes its element's props through.
