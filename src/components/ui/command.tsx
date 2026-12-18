@@ -1,30 +1,29 @@
+'use client'
+
 import * as React from 'react'
 import { Command as CommandPrimitive } from 'cmdk'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { InputGroup, InputGroupAddon } from '@/components/ui/input-group'
 import { SearchIcon, CheckIcon } from 'lucide-react'
 
+// The Blade Instruments command list: cmdk, held to the standards. The same
+// paper and rule as the site's own ⌘K search. Docs: ui.bladeinstruments.com/components/command
+
 // Inside a CommandDialog the dialog supplies the edge; standing alone on a
-// page the palette needs its own. Only the border is a variant — the radius is
-// `rounded-xl!` in both cases, which is why a caller's `rounded-lg` here was
-// silently doing nothing.
-const commandVariants = cva(
-  'flex size-full flex-col overflow-hidden rounded-xl! bg-popover p-1 text-popover-foreground',
-  {
-    variants: {
-      variant: {
-        default: '',
-        outline: 'border',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
+// page the list needs its own.
+const commandVariants = cva('flex size-full flex-col overflow-hidden bg-popover text-popover-foreground', {
+  variants: {
+    variant: {
+      default: '',
+      outline: 'border border-rule',
     },
   },
-)
+  defaultVariants: {
+    variant: 'default',
+  },
+})
 
 function Command({
   className,
@@ -42,8 +41,8 @@ function Command({
 }
 
 function CommandDialog({
-  title = 'Command Palette',
-  description = 'Search for a command to run...',
+  title = 'Command palette',
+  description = 'Search for a command to run.',
   children,
   className,
   showCloseButton = false,
@@ -56,15 +55,17 @@ function CommandDialog({
 }) {
   return (
     <Dialog {...props}>
-      <DialogHeader className="sr-only">
-        <DialogTitle>{title}</DialogTitle>
-        <DialogDescription>{description}</DialogDescription>
-      </DialogHeader>
       <DialogContent
-        className={cn('top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0', className)}
+        className={cn('top-1/5 translate-y-0 gap-0 overflow-hidden p-0', className)}
         showCloseButton={showCloseButton}
       >
-        {children}
+        {/* Inside the content, so the dialog is named by it. The children are
+            the parts of a Command, which wraps them here. */}
+        <DialogHeader className="sr-only">
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
+        </DialogHeader>
+        <Command>{children}</Command>
       </DialogContent>
     </Dialog>
   )
@@ -72,17 +73,16 @@ function CommandDialog({
 
 function CommandInput({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Input>) {
   return (
-    <div data-slot="command-input-wrapper" className="p-1 pb-0">
-      <InputGroup className="h-8! rounded-lg! border-input/30 bg-input/30 shadow-none! *:data-[slot=input-group-addon]:pl-2!">
-        <CommandPrimitive.Input
-          data-slot="command-input"
-          className={cn('w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50', className)}
-          {...props}
-        />
-        <InputGroupAddon>
-          <SearchIcon className="size-4 shrink-0 opacity-50" />
-        </InputGroupAddon>
-      </InputGroup>
+    <div data-slot="command-input-wrapper" className="flex h-12 items-center gap-2 border-b border-rule px-3">
+      <SearchIcon className="size-4 shrink-0 text-graphite" aria-hidden="true" />
+      <CommandPrimitive.Input
+        data-slot="command-input"
+        className={cn(
+          'h-full w-full min-w-0 bg-transparent text-body outline-none placeholder:text-graphite disabled:cursor-not-allowed disabled:text-graphite',
+          className,
+        )}
+        {...props}
+      />
     </div>
   )
 }
@@ -91,7 +91,7 @@ function CommandList({ className, ...props }: React.ComponentProps<typeof Comman
   return (
     <CommandPrimitive.List
       data-slot="command-list"
-      className={cn('no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none', className)}
+      className={cn('max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto p-1 outline-none', className)}
       {...props}
     />
   )
@@ -101,7 +101,7 @@ function CommandEmpty({ className, ...props }: React.ComponentProps<typeof Comma
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
-      className={cn('py-6 text-center text-sm', className)}
+      className={cn('py-6 text-center text-small text-graphite', className)}
       {...props}
     />
   )
@@ -112,7 +112,7 @@ function CommandGroup({ className, ...props }: React.ComponentProps<typeof Comma
     <CommandPrimitive.Group
       data-slot="command-group"
       className={cn(
-        'overflow-hidden p-1 text-foreground **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground',
+        'overflow-hidden text-foreground **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:pt-2 **:[[cmdk-group-heading]]:pb-1 **:[[cmdk-group-heading]]:font-pixel **:[[cmdk-group-heading]]:text-pixel-label **:[[cmdk-group-heading]]:text-graphite',
         className,
       )}
       {...props}
@@ -124,7 +124,7 @@ function CommandSeparator({ className, ...props }: React.ComponentProps<typeof C
   return (
     <CommandPrimitive.Separator
       data-slot="command-separator"
-      className={cn('-mx-1 h-px bg-border', className)}
+      className={cn('-mx-1 my-1 h-px bg-rule', className)}
       {...props}
     />
   )
@@ -135,13 +135,15 @@ function CommandItem({ className, children, ...props }: React.ComponentProps<typ
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "group/command-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:bg-muted data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-selected:*:[svg]:text-foreground",
+        'group/command-item relative flex cursor-default items-center gap-2 px-2 py-2 text-small outline-none select-none',
+        'data-[selected=true]:bg-paper-well data-[disabled=true]:pointer-events-none data-[disabled=true]:text-graphite',
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
     >
       {children}
-      <CheckIcon className="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
+      <CheckIcon className="invisible ml-auto group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:visible" />
     </CommandPrimitive.Item>
   )
 }
@@ -150,10 +152,7 @@ function CommandShortcut({ className, ...props }: React.ComponentProps<'span'>) 
   return (
     <span
       data-slot="command-shortcut"
-      className={cn(
-        'ml-auto text-xs tracking-widest text-muted-foreground group-data-selected/command-item:text-foreground',
-        className,
-      )}
+      className={cn('ml-auto pl-4 text-small text-graphite', className)}
       {...props}
     />
   )

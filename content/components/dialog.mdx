@@ -1,8 +1,94 @@
 ---
 title: "Dialog"
-description: "A modal window for a focused task. It traps focus and blocks the page, so reserve it for work that genuinely cannot continue underneath - and always give it a title, even a visually hidden one."
+description: "A modal window for a focused task. It traps focus and blocks the page, so keep it for work that can't go on underneath, and always give it a title."
 ---
 
 <Install item="dialog" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A dialog opens from a trigger and closes with its close button, Escape, a click outside, or a `DialogClose`. The footer is a paper-well band; its one filled button is the action.
+
+```tsx example
+<Dialog>
+  <DialogTrigger asChild>
+    <Button variant="outline">Edit profile</Button>
+  </DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Edit profile</DialogTitle>
+      <DialogDescription>Make changes to your profile here. Save when you're done.</DialogDescription>
+    </DialogHeader>
+    <div className="grid gap-4">
+      <div className="grid gap-2">
+        <Label htmlFor="dialog-name">Name</Label>
+        <Input id="dialog-name" defaultValue="Jane Doe" />
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="dialog-handle">Username</Label>
+        <Input id="dialog-handle" defaultValue="@jane" />
+      </div>
+    </div>
+    <DialogFooter>
+      <DialogClose asChild>
+        <Button variant="outline">Cancel</Button>
+      </DialogClose>
+      <Button>Save changes</Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+Long content scrolls in a box of its own, so the title and the footer stay put. The dialog itself never grows past the screen.
+
+```tsx example
+<Dialog>
+  <DialogTrigger asChild>
+    <Button variant="outline">Read the terms</Button>
+  </DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Terms of service</DialogTitle>
+      <DialogDescription>Last updated 1 October 2026.</DialogDescription>
+    </DialogHeader>
+    <div className="grid h-64 gap-3 overflow-y-auto pr-2 text-muted-foreground">
+      {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+        <p key={n}>{n}. You keep what you make. We keep it safe, and we only show it to the people you share it with.</p>
+      ))}
+    </div>
+    <DialogFooter>
+      <DialogClose asChild>
+        <Button>I agree</Button>
+      </DialogClose>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+## Accessibility
+
+- Focus moves into the dialog when it opens, stays there, and goes back to the trigger when it closes.
+- Every dialog needs a `DialogTitle`. To hide it, give it `className="sr-only"`; don't leave it out.
+- `DialogDescription` is read out with the title. Leave it out with `aria-describedby={undefined}` on the content if there's nothing to say.
+- The close button is labelled "Close".
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'DialogContent.showCloseButton',
+      options: ['boolean'],
+      default: 'true',
+      description: 'The ghost close button in the top-right corner.',
+    },
+    {
+      name: 'DialogFooter.showCloseButton',
+      options: ['boolean'],
+      default: 'false',
+      description: 'Adds an outline Close button at the end of the footer.',
+    },
+  ]}
+/>
+
+Each part wraps the Radix Dialog part of the same name, and its props pass through: `open`, `onOpenChange` and `modal` on `Dialog`, `onEscapeKeyDown` and `onInteractOutside` on `DialogContent`.

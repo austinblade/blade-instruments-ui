@@ -1,8 +1,83 @@
 ---
 title: "Menubar"
-description: "The desktop-application menu bar: a persistent row of menus where moving sideways with the keyboard walks between them. Use it for editor-like apps, not for websites."
+description: "A desktop-style menu bar: a row of menus where the arrow keys walk from one to the next. Use it for editor-like apps, not for websites."
 ---
 
 <Install item="menubar" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Open one menu, then move the pointer or press the left and right arrows to move along the bar. Checks in a menubar sit on the left, as they do in a desktop app.
+
+```tsx example
+<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>New file<MenubarShortcut>⌘N</MenubarShortcut></MenubarItem>
+      <MenubarItem>Open<MenubarShortcut>⌘O</MenubarShortcut></MenubarItem>
+      <MenubarSub>
+        <MenubarSubTrigger>Share</MenubarSubTrigger>
+        <MenubarSubContent>
+          <MenubarItem>Copy link</MenubarItem>
+          <MenubarItem>Email</MenubarItem>
+        </MenubarSubContent>
+      </MenubarSub>
+      <MenubarSeparator />
+      <MenubarItem variant="destructive">Delete</MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+  <MenubarMenu>
+    <MenubarTrigger>Edit</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>Undo<MenubarShortcut>⌘Z</MenubarShortcut></MenubarItem>
+      <MenubarItem disabled>Redo<MenubarShortcut>⇧⌘Z</MenubarShortcut></MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+  <MenubarMenu>
+    <MenubarTrigger>View</MenubarTrigger>
+    <MenubarContent>
+      <MenubarCheckboxItem checked>Show sidebar</MenubarCheckboxItem>
+      <MenubarCheckboxItem>Show status bar</MenubarCheckboxItem>
+      <MenubarSeparator />
+      <MenubarRadioGroup value="comfortable">
+        <MenubarRadioItem value="compact">Compact</MenubarRadioItem>
+        <MenubarRadioItem value="comfortable">Comfortable</MenubarRadioItem>
+      </MenubarRadioGroup>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```
+
+## Accessibility
+
+- The bar is one tab stop. The left and right arrows move between menus, and down opens one.
+- Triggers keep the 1px focus ring, so you can see where you are on the bar.
+- Shortcuts shown with `MenubarShortcut` are only labels. Bind the keys yourself.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'variant',
+      options: ['default', 'destructive'],
+      default: 'default',
+      description: 'On MenubarItem. destructive sets the row in vermilion.',
+    },
+    {
+      name: 'inset',
+      options: ['boolean'],
+      default: 'false',
+      description: 'On items, labels and sub-triggers: indents the text to line up with checked rows.',
+    },
+    {
+      name: 'align',
+      options: ['start', 'center', 'end'],
+      default: 'start',
+      description: 'On MenubarContent: how it lines up with the trigger. alignOffset is -4 and sideOffset 8 by default.',
+    },
+  ]}
+/>
+
+Each part wraps the Radix Menubar part of the same name, and its props pass through.

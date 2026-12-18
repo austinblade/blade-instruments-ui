@@ -1,8 +1,106 @@
 ---
 title: "Alert Dialog"
-description: "A dialog that interrupts to confirm something destructive or irreversible. It has no close button and cannot be dismissed by clicking outside - the user must choose. Name the action in the button (\u201cDelete project\u201d), never \u201cOK\u201d."
+description: "Interrupts to confirm something destructive or that can't be undone. It has no close button and ignores clicks outside, so the person has to choose."
 ---
 
 <Install item="alert-dialog" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Name the action in both places: the title asks the question, the button says what happens. Never "OK".
+
+```tsx example
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="outline">Delete project</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Delete this project?</AlertDialogTitle>
+      <AlertDialogDescription>
+        This removes the project and its 1,284 deployments. It can't be undone.
+      </AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction variant="destructive">Delete project</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+`AlertDialogMedia` puts an icon beside the text on a wide screen and above it on a narrow one.
+
+```tsx example
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="outline">Revoke key</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogMedia>
+        <TriangleAlertIcon />
+      </AlertDialogMedia>
+      <AlertDialogTitle>Revoke this API key?</AlertDialogTitle>
+      <AlertDialogDescription>Anything still using it stops working straight away.</AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Keep key</AlertDialogCancel>
+      <AlertDialogAction variant="destructive">Revoke key</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+`size="sm"` is 320px wide, centred, with the two buttons side by side.
+
+```tsx example
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="outline">Discard draft</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent size="sm">
+    <AlertDialogHeader>
+      <AlertDialogTitle>Discard this draft?</AlertDialogTitle>
+      <AlertDialogDescription>Your changes since the last save are lost.</AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Keep editing</AlertDialogCancel>
+      <AlertDialogAction variant="destructive">Discard</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+## Accessibility
+
+- It's announced as an `alertdialog`, named by its title and described by its description.
+- Focus starts on Cancel, the safe choice, so Enter can't destroy anything by accident.
+- Escape cancels. A click outside does nothing.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'AlertDialogContent.size',
+      options: ['default', 'sm'],
+      default: 'default',
+      description: 'default is up to 560px and left-aligned from sm up; sm is 320px, centred, buttons side by side.',
+    },
+    {
+      name: 'AlertDialogAction.variant',
+      options: ['default', 'outline', 'ghost', 'destructive', 'link'],
+      default: 'default',
+      description: 'The Button variant. On AlertDialogCancel it defaults to outline.',
+    },
+    {
+      name: 'AlertDialogAction.size',
+      options: ['sm', 'default', 'lg'],
+      default: 'default',
+      description: 'The Button size, on AlertDialogCancel too.',
+    },
+  ]}
+/>
+
+Each part wraps the Radix AlertDialog part of the same name, and its props pass through.

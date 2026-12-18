@@ -241,9 +241,18 @@ Porting from driver-ds. Examples coming.
 
 ## Alert Dialog
 
-A dialog that interrupts to confirm something destructive or irreversible. It has no close button and cannot be dismissed by clicking outside - the user must choose. Name the action in the button (\u201cDelete project\u201d), never \u201cOK\u201d.
+Interrupts to confirm something destructive or that can't be undone. It has no close button and ignores clicks outside, so the person has to choose.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Name the action in both places: the title asks the question, the button says what happens. Never "OK".
+
+```tsx example
+
+      </AlertDialogMedia>
+      
+
+Each part wraps the Radix AlertDialog part of the same name, and its props pass through.
 
 ## Aspect Ratio
 
@@ -525,15 +534,75 @@ Each part passes its Base UI `Combobox` part's props through. For several values
 
 ## Command
 
-A filterable command list built on cmdk. Inline it as a picker, or wrap it in `CommandDialog` to get the \u2318K palette - the pattern this explorer's own search uses.
+A filterable list of commands, built on cmdk. Put it on the page as a picker, or in a CommandDialog for a ⌘K palette.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Type to filter. The arrow keys move the highlight and Enter runs the item. `variant="outline"` gives it a rule of its own on the page.
+
+```tsx example
+
+  
+        Calendar
+      </CommandItem>
+      
+        Search emoji
+      </CommandItem>
+      
+        Billing
+      </CommandItem>
+    </CommandGroup>
+    
+    
+        Profile
+        
+        Settings
+        
+```
+
+The demo is a `CommandDialog` with `open` and `onOpenChange`, and a key listener that toggles it.
+
+## Accessibility
+
+- The input is a combobox and the list a listbox; the highlighted item is announced as you move.
+- `CommandDialog` gives the dialog a visually hidden title and description. Change them with `title` and `description`.
+- Disabled items stay in the list in graphite and can't be chosen.
+
+## API
+
+Each part wraps the cmdk part of the same name, and its props pass through: `value`, `onValueChange`, `filter` and `loop` on `Command`, `onSelect` and `keywords` on `CommandItem`.
 
 ## Context Menu
 
-The right-click menu. It is a shortcut, never the only route to an action - every item here must also be reachable from a visible control.
+The right-click menu. It's a shortcut, never the only way to an action: everything in it must also be reachable from a visible control.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Right-click the box, or long-press it on touch. The menu opens at the pointer.
+
+```tsx example
+
+      Rename
+      
+      Duplicate
+      
+    
+    
+      Delete
+    </ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+## Accessibility
+
+- It opens on right-click, a long press, or the context menu key (Shift+F10) when the trigger has focus. Make the trigger focusable if keyboard users need it.
+- Inside, it works like a dropdown menu: arrow keys, typeahead, Escape to close.
+- Nobody discovers it by looking, so never make it the only way to do something.
+
+## API
+
+The menu is 192px wide unless you set a width with `className`, and scrolls past 384px. Each part wraps the Radix ContextMenu part of the same name, and its props pass through.
 
 ## Data Table
 
@@ -543,9 +612,22 @@ Porting from driver-ds. Examples coming.
 
 ## Dialog
 
-A modal window for a focused task. It traps focus and blocks the page, so reserve it for work that genuinely cannot continue underneath - and always give it a title, even a visually hidden one.
+A modal window for a focused task. It traps focus and blocks the page, so keep it for work that can't go on underneath, and always give it a title.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A dialog opens from a trigger and closes with its close button, Escape, a click outside, or a `DialogClose`. The footer is a paper-well band; its one filled button is the action.
+
+```tsx example
+
+      </div>
+      <div className="grid gap-2">
+        
+      </div>
+    </div>
+    
+
+Each part wraps the Radix Dialog part of the same name, and its props pass through: `open`, `onOpenChange` and `modal` on `Dialog`, `onEscapeKeyDown` and `onInteractOutside` on `DialogContent`.
 
 ## Diff View
 
@@ -566,15 +648,66 @@ Tells the components inside it which way text runs. Set it once at the root of a
 
 ## Drawer
 
-A touch-first bottom sheet built on Vaul: it follows the drag, snaps and dismisses by flick. On desktop a Dialog or Sheet usually fits better - a common pattern is Drawer below `md`, Dialog above.
+A touch-first sheet built on Vaul. It follows a drag and dismisses with a flick. On a wide screen a dialog or sheet usually fits better.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A drawer comes up from the bottom with a handle to drag. A common pattern is a drawer below `md` and a dialog above.
+
+```tsx example
+
+Each part wraps the Vaul part of the same name, and its props pass through: `snapPoints`, `dismissible`, `open` and `onOpenChange` on `Drawer`.
 
 ## Dropdown Menu
 
-A menu of commands opened by a button. Items are actions, not navigation - for links that move between pages, Navigation Menu is the semantically correct choice.
+A menu of actions opened by a button. Items are actions, not links: for moving between pages, use a navigation menu.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Group related actions, keep the destructive one last, and give it `variant="destructive"`. A submenu opens to the side.
+
+```tsx example
+
+        Profile
+        
+        Billing
+      </DropdownMenuItem>
+      
+        Settings
+      </DropdownMenuItem>
+    </DropdownMenuGroup>
+    
+    
+        Invite people
+      </DropdownMenuSubTrigger>
+      
+          By email
+        </DropdownMenuItem>
+        
+    
+      Sign out
+    </DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+Checkbox and radio items hold a setting, with the check on the right.
+
+```tsx example
+
+```
+
+The demo is a `DropdownMenuRadioGroup` with `value` and `onValueChange`, and a `DropdownMenuCheckboxItem` per column with `checked` and `onCheckedChange`.
+
+`inset` lines up a row without an icon with the text of rows that have one.
+
+```tsx example
+
+      Share with a person
+    </DropdownMenuItem>
+    
+
+The menu is 192px wide unless you set a width with `className`, and scrolls past 384px. Each part wraps the Radix DropdownMenu part of the same name, and its props pass through.
 
 ## Empty
 
@@ -648,15 +781,54 @@ The parts are `FieldSet`, `FieldLegend`, `FieldGroup`, `Field`, `FieldContent`, 
 
 ## Hover Card
 
-A preview that opens on hover - profile cards, link previews. It is sighted-pointer only, so everything inside must also be reachable another way.
+A preview that opens on hover, such as a profile card or a link preview. Only a pointer can open it, so everything in it must be reachable another way.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Rest the pointer on the name. The card opens after a short delay and stays while the pointer is on it.
+
+```tsx example
+
+          Joined March 2021
+        </p>
+      </div>
+    </div>
+  </HoverCardContent>
+</HoverCard>
+```
+
+## Accessibility
+
+- It opens on hover and on keyboard focus of the trigger, but not on touch, and screen readers don't announce it.
+- Treat it as a preview of something the trigger already links to. Never put the only copy of anything in it.
+
+## API
+
+Each part wraps the Radix HoverCard part of the same name, and its props pass through.
 
 ## Info tip
 
-The explanation behind a label, meant to be read. Hover or focus peeks after a short rest and stays while the pointer is on the icon or the bubble; click or tap pins it until a second click, Escape or a click outside. Unlike a tooltip it works on touch, so it can carry what a user needs. `row` hangs the bubble across the nearest positioned ancestor; `inline` floats it beside an icon in prose.
+The explanation behind a label, meant to be read. Hover or focus peeks at it and a click or tap pins it, so unlike a tooltip it works on touch.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Over a field, the bubble hangs from the label's row, the nearest positioned ancestor, and stretches edge to edge. It floats over the input rather than pushing it down.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-2">
+  <div className="relative flex items-center gap-1">
+    
+</div>
+```
+
+`placement="inline"` is for an icon in a heading or in prose, where there's no row to hang from. The bubble floats beside the icon.
+
+```tsx example
+<p className="flex items-center gap-1 text-subhead">
+  Room to talk
+  
+
+Other `<button>` props pass through to the trigger. Its state is on `data-state`: `closed`, `peek` or `pinned`.
 
 ## Input
 
@@ -880,9 +1052,18 @@ Porting from driver-ds. Examples coming.
 
 ## Menubar
 
-The desktop-application menu bar: a persistent row of menus where moving sideways with the keyboard walks between them. Use it for editor-like apps, not for websites.
+A desktop-style menu bar: a row of menus where the arrow keys walk from one to the next. Use it for editor-like apps, not for websites.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Open one menu, then move the pointer or press the left and right arrows to move along the bar. Checks in a menubar sit on the left, as they do in a desktop app.
+
+```tsx example
+
+      
+      
+
+Each part wraps the Radix Menubar part of the same name, and its props pass through.
 
 ## Message
 
@@ -956,9 +1137,28 @@ PaginationLink, PaginationPrevious and PaginationNext are links styled with Butt
 
 ## Popover
 
-A small non-modal panel anchored to its trigger. It takes focus but leaves the page usable, which makes it right for quick edits and filters - and wrong for anything that must be acknowledged.
+A small panel anchored to its trigger. It takes focus but leaves the page usable, so it suits quick edits and filters, not anything that must be acknowledged.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A popover holds a few related controls. It's 288px wide unless you set a width.
+
+```tsx example
+
+      </div>
+      <div className="grid grid-cols-[1fr_2fr] items-center gap-2">
+        
+      </div>
+    </div>
+  </PopoverContent>
+</Popover>
+```
+
+`side` and `align` place it against the trigger. It moves to the opposite side if there's no room.
+
+```tsx example
+
+Each part wraps the Radix Popover part of the same name, and its props pass through: `modal`, `open` and `onOpenChange` on `Popover`. `PopoverHeader`, `PopoverTitle` and `PopoverDescription` are plain elements.
 
 ## Progress
 
@@ -1137,9 +1337,22 @@ Settings that depend on this one go inside it, indented under a rule. `alsoChang
 
 ## Sheet
 
-A panel that slides in from an edge. It is a Dialog with a different shape - use it when the task needs more room than a dialog but should still keep the page behind it visible.
+A dialog that slides in from an edge. Use it when the task needs more room than a dialog but the page behind should stay in view.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A sheet comes in from the right by default. Its body is yours to pad; the header and footer bring their own.
+
+```tsx example
+
+      </div>
+      <div className="grid gap-2">
+        
+      </div>
+    </div>
+    
+
+Each part wraps the Radix Dialog part of the same name, and its props pass through.
 
 ## Side panel
 
@@ -1206,9 +1419,51 @@ Radix `Slider.Root` props pass through.
 
 ## Toast
 
-Transient confirmation of something that already happened, via Sonner. Mount one `<Toaster />` near the root of the app - the explorer's canvas already does - then call `toast()` from anywhere. Anything the user must act on belongs in an Alert or Dialog instead.
+Brief confirmation of something that already happened, built on Sonner. Anything the person has to act on belongs in an alert or a dialog.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Mount one `` near the root of the app, then call `toast()` from anywhere. This page already has one.
+
+```tsx
+
+```
+
+`toast.success`, `toast.info`, `toast.warning` and `toast.error` mark the type with a filled square behind the icon: celadon, indigo, straw and vermilion.
+
+```tsx example
+
+```
+
+An action gives the person one way back, such as Undo. Keep it to one.
+
+```tsx
+toast('Project archived', { action: { label: 'Undo', onClick: () => restore() } })
+```
+
+```tsx example
+
+```
+
+`toast.promise` shows a spinner until the promise settles, then says how it went.
+
+```tsx
+toast.promise(upload(file), { loading: 'Uploading', success: 'Upload complete', error: 'Upload failed' })
+```
+
+```tsx example
+
+```
+
+## Accessibility
+
+- Toasts are announced politely through a live region, and pause while the pointer is on them or the window is out of focus.
+- They go away on their own, so never put the only copy of something important, or an action with no other route, in one.
+- Alt+T moves focus to the toasts.
+
+## API
+
+Other Sonner `Toaster` props pass through: `duration`, `visibleToasts`, `closeButton`, `expand`.
 
 ## Sparkline
 
@@ -1396,9 +1651,22 @@ ToggleGroup passes its props to the Radix Toggle Group root, and ToggleGroupItem
 
 ## Tooltip
 
-A short label for a control that cannot show one - an icon button, a truncated name. Tooltips do not appear on touch, so never put information there that is needed to use the control. Wrap your app in `TooltipProvider` once.
+A short label for a control that can't show one, like an icon button or a truncated name. Tooltips don't appear on touch, so never put anything there that's needed to use the control.
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A tooltip names an icon button. The button still needs its own `aria-label`; the tooltip is for sighted pointer users.
+
+```tsx example
+
+    </Button>
+  </TooltipTrigger>
+  
+    </Button>
+  </TooltipTrigger>
+  
+
+Each `Tooltip` brings its own provider, so it works without setup. Wrap a toolbar in one `TooltipProvider` to give its tooltips a shared delay. Radix Tooltip props pass through.
 
 ## Workbench
 

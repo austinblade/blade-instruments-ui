@@ -1,8 +1,81 @@
 ---
 title: "Toast"
-description: "Transient confirmation of something that already happened, via Sonner. Mount one `<Toaster />` near the root of the app - the explorer's canvas already does - then call `toast()` from anywhere. Anything the user must act on belongs in an Alert or Dialog instead."
+description: "Brief confirmation of something that already happened, built on Sonner. Anything the person has to act on belongs in an alert or a dialog."
 ---
 
 <Install item="sonner" />
 
-Porting from driver-ds. Examples coming.
+<Toaster />
+
+## Examples
+
+Mount one `<Toaster />` near the root of the app, then call `toast()` from anywhere. This page already has one.
+
+```tsx
+import { toast } from 'sonner'
+
+<Button variant="outline" onClick={() => toast('Changes saved', { description: 'Your workspace is up to date.' })}>
+  Save changes
+</Button>
+```
+
+```tsx example
+<ToastSaved />
+```
+
+`toast.success`, `toast.info`, `toast.warning` and `toast.error` mark the type with a filled square behind the icon: celadon, indigo, straw and vermilion.
+
+```tsx example
+<ToastTypes />
+```
+
+An action gives the person one way back, such as Undo. Keep it to one.
+
+```tsx
+toast('Project archived', { action: { label: 'Undo', onClick: () => restore() } })
+```
+
+```tsx example
+<ToastUndo />
+```
+
+`toast.promise` shows a spinner until the promise settles, then says how it went.
+
+```tsx
+toast.promise(upload(file), { loading: 'Uploading', success: 'Upload complete', error: 'Upload failed' })
+```
+
+```tsx example
+<ToastPromise />
+```
+
+## Accessibility
+
+- Toasts are announced politely through a live region, and pause while the pointer is on them or the window is out of focus.
+- They go away on their own, so never put the only copy of something important, or an action with no other route, in one.
+- Alt+T moves focus to the toasts.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'position',
+      options: ['top-left', 'top-center', 'top-right', 'bottom-left', 'bottom-center', 'bottom-right'],
+      default: 'bottom-right',
+      description: 'On Toaster: where toasts stack.',
+    },
+    {
+      name: 'theme',
+      options: ['light', 'dark', 'system'],
+      description: 'On Toaster. Follows the dark class on <html> unless you set it.',
+    },
+    {
+      name: 'toastOptions',
+      options: ['ToastOptions'],
+      description: 'On Toaster. Your classNames merge over the standard ones; unstyled is always on.',
+    },
+  ]}
+/>
+
+Other Sonner `Toaster` props pass through: `duration`, `visibleToasts`, `closeButton`, `expand`.

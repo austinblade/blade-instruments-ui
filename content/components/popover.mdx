@@ -1,8 +1,83 @@
 ---
 title: "Popover"
-description: "A small non-modal panel anchored to its trigger. It takes focus but leaves the page usable, which makes it right for quick edits and filters - and wrong for anything that must be acknowledged."
+description: "A small panel anchored to its trigger. It takes focus but leaves the page usable, so it suits quick edits and filters, not anything that must be acknowledged."
 ---
 
 <Install item="popover" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A popover holds a few related controls. It's 288px wide unless you set a width.
+
+```tsx example
+<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="outline">Dimensions</Button>
+  </PopoverTrigger>
+  <PopoverContent>
+    <PopoverHeader>
+      <PopoverTitle>Dimensions</PopoverTitle>
+      <PopoverDescription>Set the size of the exported frame.</PopoverDescription>
+    </PopoverHeader>
+    <div className="grid gap-2">
+      <div className="grid grid-cols-[1fr_2fr] items-center gap-2">
+        <Label htmlFor="popover-width">Width</Label>
+        <Input id="popover-width" defaultValue="100%" />
+      </div>
+      <div className="grid grid-cols-[1fr_2fr] items-center gap-2">
+        <Label htmlFor="popover-height">Height</Label>
+        <Input id="popover-height" defaultValue="100%" />
+      </div>
+    </div>
+  </PopoverContent>
+</Popover>
+```
+
+`side` and `align` place it against the trigger. It moves to the opposite side if there's no room.
+
+```tsx example
+<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="outline">Above, aligned to the start</Button>
+  </PopoverTrigger>
+  <PopoverContent side="top" align="start" className="w-64">
+    <PopoverHeader>
+      <PopoverTitle>Placed above</PopoverTitle>
+      <PopoverDescription>Its left edge lines up with the trigger's.</PopoverDescription>
+    </PopoverHeader>
+  </PopoverContent>
+</Popover>
+```
+
+## Accessibility
+
+- The trigger reports `aria-expanded`, and focus moves into the popover when it opens.
+- Escape or a click outside closes it, and focus goes back to the trigger.
+- It isn't modal. For something that has to be answered, use an alert dialog.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'side',
+      options: ['top', 'right', 'bottom', 'left'],
+      default: 'bottom',
+      description: 'On PopoverContent: which side of the trigger it opens on.',
+    },
+    {
+      name: 'align',
+      options: ['start', 'center', 'end'],
+      default: 'center',
+      description: 'On PopoverContent: how it lines up with the trigger.',
+    },
+    {
+      name: 'sideOffset',
+      options: ['number'],
+      default: '4',
+      description: 'On PopoverContent: the gap to the trigger, in pixels.',
+    },
+  ]}
+/>
+
+Each part wraps the Radix Popover part of the same name, and its props pass through: `modal`, `open` and `onOpenChange` on `Popover`. `PopoverHeader`, `PopoverTitle` and `PopoverDescription` are plain elements.

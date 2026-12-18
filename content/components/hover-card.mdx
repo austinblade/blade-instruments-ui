@@ -1,8 +1,71 @@
 ---
 title: "Hover Card"
-description: "A preview that opens on hover - profile cards, link previews. It is sighted-pointer only, so everything inside must also be reachable another way."
+description: "A preview that opens on hover, such as a profile card or a link preview. Only a pointer can open it, so everything in it must be reachable another way."
 ---
 
 <Install item="hover-card" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Rest the pointer on the name. The card opens after a short delay and stays while the pointer is on it.
+
+```tsx example
+<HoverCard openDelay={300} closeDelay={150}>
+  <HoverCardTrigger asChild>
+    <Button variant="link">@jane</Button>
+  </HoverCardTrigger>
+  <HoverCardContent className="w-72">
+    <div className="flex gap-3">
+      <Avatar>
+        <AvatarFallback>JD</AvatarFallback>
+      </Avatar>
+      <div className="grid gap-1">
+        <p className="font-medium">Jane Doe</p>
+        <p className="text-muted-foreground">Designer. Looks after the design system.</p>
+        <p className="flex items-center gap-1 text-muted-foreground">
+          <CalendarIcon className="size-4" />
+          Joined March 2021
+        </p>
+      </div>
+    </div>
+  </HoverCardContent>
+</HoverCard>
+```
+
+## Accessibility
+
+- It opens on hover and on keyboard focus of the trigger, but not on touch, and screen readers don't announce it.
+- Treat it as a preview of something the trigger already links to. Never put the only copy of anything in it.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'openDelay',
+      options: ['number'],
+      default: '700',
+      description: 'On HoverCard: how long the pointer rests before it opens, in milliseconds.',
+    },
+    {
+      name: 'closeDelay',
+      options: ['number'],
+      default: '300',
+      description: 'On HoverCard: how long it stays after the pointer leaves.',
+    },
+    {
+      name: 'side',
+      options: ['top', 'right', 'bottom', 'left'],
+      default: 'bottom',
+      description: 'On HoverCardContent: which side of the trigger it opens on.',
+    },
+    {
+      name: 'align',
+      options: ['start', 'center', 'end'],
+      default: 'center',
+      description: 'On HoverCardContent: how it lines up with the trigger.',
+    },
+  ]}
+/>
+
+Each part wraps the Radix HoverCard part of the same name, and its props pass through.

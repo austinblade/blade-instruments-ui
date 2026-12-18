@@ -1,8 +1,83 @@
 ---
 title: "Drawer"
-description: "A touch-first bottom sheet built on Vaul: it follows the drag, snaps and dismisses by flick. On desktop a Dialog or Sheet usually fits better - a common pattern is Drawer below `md`, Dialog above."
+description: "A touch-first sheet built on Vaul. It follows a drag and dismisses with a flick. On a wide screen a dialog or sheet usually fits better."
 ---
 
 <Install item="drawer" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A drawer comes up from the bottom with a handle to drag. A common pattern is a drawer below `md` and a dialog above.
+
+```tsx example
+<Drawer>
+  <DrawerTrigger asChild>
+    <Button variant="outline">Move to project</Button>
+  </DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Move to project</DrawerTitle>
+      <DrawerDescription>Drag the handle down to dismiss, or pick a project.</DrawerDescription>
+    </DrawerHeader>
+    <div className="grid gap-2 px-4">
+      <Button variant="ghost" className="justify-start">Design system</Button>
+      <Button variant="ghost" className="justify-start">Marketing site</Button>
+      <Button variant="ghost" className="justify-start">Internal tools</Button>
+    </div>
+    <DrawerFooter>
+      <Button>Move</Button>
+      <DrawerClose asChild>
+        <Button variant="outline">Cancel</Button>
+      </DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+```
+
+`direction` sends it in from another edge. Side drawers are three quarters of a narrow screen and 384px from `sm` up.
+
+```tsx example
+<Drawer direction="right">
+  <DrawerTrigger asChild>
+    <Button variant="outline">Open from the right</Button>
+  </DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Filters</DrawerTitle>
+      <DrawerDescription>Drag it back to the right to close.</DrawerDescription>
+    </DrawerHeader>
+    <DrawerFooter>
+      <DrawerClose asChild>
+        <Button variant="outline">Done</Button>
+      </DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+```
+
+## Accessibility
+
+- It's a dialog underneath: focus moves in and returns to the trigger, and Escape closes it.
+- Dragging isn't the only way out. Keep a close button in the footer.
+- Every drawer needs a `DrawerTitle`.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'direction',
+      options: ['bottom', 'top', 'left', 'right'],
+      default: 'bottom',
+      description: 'On Drawer: the edge it comes in from. Only bottom drawers show the handle.',
+    },
+    {
+      name: 'shouldScaleBackground',
+      options: ['boolean'],
+      default: 'false',
+      description: 'On Drawer: shrinks the page behind it. Needs a [vaul-drawer-wrapper] element round the page.',
+    },
+  ]}
+/>
+
+Each part wraps the Vaul part of the same name, and its props pass through: `snapPoints`, `dismissible`, `open` and `onOpenChange` on `Drawer`.

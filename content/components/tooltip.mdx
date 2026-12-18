@@ -1,8 +1,79 @@
 ---
 title: "Tooltip"
-description: "A short label for a control that cannot show one - an icon button, a truncated name. Tooltips do not appear on touch, so never put information there that is needed to use the control. Wrap your app in `TooltipProvider` once."
+description: "A short label for a control that can't show one, like an icon button or a truncated name. Tooltips don't appear on touch, so never put anything there that's needed to use the control."
 ---
 
 <Install item="tooltip" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A tooltip names an icon button. The button still needs its own `aria-label`; the tooltip is for sighted pointer users.
+
+```tsx example
+<Tooltip>
+  <TooltipTrigger asChild>
+    <Button variant="outline" size="icon" aria-label="Delete project">
+      <TrashIcon />
+    </Button>
+  </TooltipTrigger>
+  <TooltipContent>Delete project</TooltipContent>
+</Tooltip>
+```
+
+It can carry a keyboard shortcut, and `side` places it.
+
+```tsx example
+<Tooltip>
+  <TooltipTrigger asChild>
+    <Button variant="outline">Save</Button>
+  </TooltipTrigger>
+  <TooltipContent>
+    Save changes
+    <KbdGroup>
+      <Kbd>⌘</Kbd>
+      <Kbd>S</Kbd>
+    </KbdGroup>
+  </TooltipContent>
+</Tooltip>
+<Tooltip>
+  <TooltipTrigger asChild>
+    <Button variant="ghost" size="icon" aria-label="About seats">
+      <InfoIcon />
+    </Button>
+  </TooltipTrigger>
+  <TooltipContent side="right">Seats are billed monthly.</TooltipContent>
+</Tooltip>
+```
+
+## Accessibility
+
+- It opens on hover and on keyboard focus, closes on Escape, and is linked to the trigger with `aria-describedby`.
+- It never opens on touch. Anything a person needs to read belongs in an [info tip](/components/info-tip) or on the page.
+- Keep it to a few words. It can't hold links or buttons.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'side',
+      options: ['top', 'right', 'bottom', 'left'],
+      default: 'top',
+      description: 'On TooltipContent: which side of the trigger it opens on.',
+    },
+    {
+      name: 'align',
+      options: ['start', 'center', 'end'],
+      default: 'center',
+      description: 'On TooltipContent: how it lines up with the trigger.',
+    },
+    {
+      name: 'delayDuration',
+      options: ['number'],
+      default: '0',
+      description: 'On TooltipProvider or Tooltip: how long the pointer rests before it opens, in milliseconds.',
+    },
+  ]}
+/>
+
+Each `Tooltip` brings its own provider, so it works without setup. Wrap a toolbar in one `TooltipProvider` to give its tooltips a shared delay. Radix Tooltip props pass through.

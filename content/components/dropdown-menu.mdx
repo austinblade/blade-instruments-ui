@@ -1,8 +1,121 @@
 ---
 title: "Dropdown Menu"
-description: "A menu of commands opened by a button. Items are actions, not navigation - for links that move between pages, Navigation Menu is the semantically correct choice."
+description: "A menu of actions opened by a button. Items are actions, not links: for moving between pages, use a navigation menu."
 ---
 
 <Install item="dropdown-menu" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Group related actions, keep the destructive one last, and give it `variant="destructive"`. A submenu opens to the side.
+
+```tsx example
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <Button variant="outline">Account</Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent className="w-56">
+    <DropdownMenuLabel>My account</DropdownMenuLabel>
+    <DropdownMenuGroup>
+      <DropdownMenuItem>
+        <UserIcon />
+        Profile
+        <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
+      </DropdownMenuItem>
+      <DropdownMenuItem>
+        <CreditCardIcon />
+        Billing
+      </DropdownMenuItem>
+      <DropdownMenuItem disabled>
+        <SettingsIcon />
+        Settings
+      </DropdownMenuItem>
+    </DropdownMenuGroup>
+    <DropdownMenuSeparator />
+    <DropdownMenuSub>
+      <DropdownMenuSubTrigger>
+        <UsersIcon />
+        Invite people
+      </DropdownMenuSubTrigger>
+      <DropdownMenuSubContent>
+        <DropdownMenuItem>
+          <UserPlusIcon />
+          By email
+        </DropdownMenuItem>
+        <DropdownMenuItem>Copy invite link</DropdownMenuItem>
+      </DropdownMenuSubContent>
+    </DropdownMenuSub>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem variant="destructive">
+      <LogOutIcon />
+      Sign out
+    </DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+Checkbox and radio items hold a setting, with the check on the right.
+
+```tsx example
+<DropdownMenuViewOptions />
+```
+
+The demo is a `DropdownMenuRadioGroup` with `value` and `onValueChange`, and a `DropdownMenuCheckboxItem` per column with `checked` and `onCheckedChange`.
+
+`inset` lines up a row without an icon with the text of rows that have one.
+
+```tsx example
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <Button variant="outline">File</Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem>
+      <UserIcon />
+      Share with a person
+    </DropdownMenuItem>
+    <DropdownMenuItem inset>Duplicate</DropdownMenuItem>
+    <DropdownMenuItem inset>Rename</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+## Accessibility
+
+- The trigger opens the menu on Enter, Space or the down arrow; the arrow keys move between items, and typing jumps to an item by its first letters.
+- Escape closes it and focus goes back to the trigger.
+- Disabled items stay in the list in graphite and are skipped by the arrow keys.
+- Shortcuts shown with `DropdownMenuShortcut` are only labels. Bind the keys yourself.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'variant',
+      options: ['default', 'destructive'],
+      default: 'default',
+      description: 'On DropdownMenuItem. destructive sets the row in vermilion.',
+    },
+    {
+      name: 'inset',
+      options: ['boolean'],
+      default: 'false',
+      description: 'On items, labels and sub-triggers: indents the text to line up with rows that have an icon.',
+    },
+    {
+      name: 'align',
+      options: ['start', 'center', 'end'],
+      default: 'start',
+      description: 'On DropdownMenuContent: how it lines up with the trigger.',
+    },
+    {
+      name: 'sideOffset',
+      options: ['number'],
+      default: '4',
+      description: 'On DropdownMenuContent: the gap to the trigger, in pixels.',
+    },
+  ]}
+/>
+
+The menu is 192px wide unless you set a width with `className`, and scrolls past 384px. Each part wraps the Radix DropdownMenu part of the same name, and its props pass through.

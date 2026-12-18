@@ -1,8 +1,85 @@
 ---
 title: "Sheet"
-description: "A panel that slides in from an edge. It is a Dialog with a different shape - use it when the task needs more room than a dialog but should still keep the page behind it visible."
+description: "A dialog that slides in from an edge. Use it when the task needs more room than a dialog but the page behind should stay in view."
 ---
 
 <Install item="sheet" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+A sheet comes in from the right by default. Its body is yours to pad; the header and footer bring their own.
+
+```tsx example
+<Sheet>
+  <SheetTrigger asChild>
+    <Button variant="outline">Edit profile</Button>
+  </SheetTrigger>
+  <SheetContent>
+    <SheetHeader>
+      <SheetTitle>Edit profile</SheetTitle>
+      <SheetDescription>Changes are saved to your account straight away.</SheetDescription>
+    </SheetHeader>
+    <div className="grid gap-4 px-4">
+      <div className="grid gap-2">
+        <Label htmlFor="sheet-name">Name</Label>
+        <Input id="sheet-name" defaultValue="Jane Doe" />
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="sheet-email">Email</Label>
+        <Input id="sheet-email" defaultValue="jane@example.com" />
+      </div>
+    </div>
+    <SheetFooter>
+      <Button>Save</Button>
+      <SheetClose asChild>
+        <Button variant="outline">Cancel</Button>
+      </SheetClose>
+    </SheetFooter>
+  </SheetContent>
+</Sheet>
+```
+
+Left and right sheets are three quarters of a narrow screen and 384px from `sm` up. Top and bottom sheets are as tall as what's in them.
+
+```tsx example
+{['top', 'right', 'bottom', 'left'].map((side) => (
+  <Sheet key={side}>
+    <SheetTrigger asChild>
+      <Button variant="outline" size="sm">{side}</Button>
+    </SheetTrigger>
+    <SheetContent side={side}>
+      <SheetHeader>
+        <SheetTitle>From the {side}</SheetTitle>
+        <SheetDescription>Top and bottom sheets size to their content.</SheetDescription>
+      </SheetHeader>
+    </SheetContent>
+  </Sheet>
+))}
+```
+
+## Accessibility
+
+- It's a Radix Dialog: focus moves in, stays in, and returns to the trigger on close.
+- Every sheet needs a `SheetTitle`, even a visually hidden one.
+- The close button is labelled "Close". Escape and a click outside also close it.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'side',
+      options: ['top', 'right', 'bottom', 'left'],
+      default: 'right',
+      description: 'On SheetContent: the edge it slides in from.',
+    },
+    {
+      name: 'showCloseButton',
+      options: ['boolean'],
+      default: 'true',
+      description: 'On SheetContent: the ghost close button in the top-right corner.',
+    },
+  ]}
+/>
+
+Each part wraps the Radix Dialog part of the same name, and its props pass through.

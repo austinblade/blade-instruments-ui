@@ -1,8 +1,65 @@
 ---
 title: "Info tip"
-description: "The explanation behind a label, meant to be read. Hover or focus peeks after a short rest and stays while the pointer is on the icon or the bubble; click or tap pins it until a second click, Escape or a click outside. Unlike a tooltip it works on touch, so it can carry what a user needs. `row` hangs the bubble across the nearest positioned ancestor; `inline` floats it beside an icon in prose."
+description: "The explanation behind a label, meant to be read. Hover or focus peeks at it and a click or tap pins it, so unlike a tooltip it works on touch."
 ---
 
 <Install item="info-tip" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Over a field, the bubble hangs from the label's row, the nearest positioned ancestor, and stretches edge to edge. It floats over the input rather than pushing it down.
+
+```tsx example
+<div className="grid w-full max-w-mark gap-2">
+  <div className="relative flex items-center gap-1">
+    <Label htmlFor="info-tip-ceiling">Ceiling</Label>
+    <InfoTip label="Ceiling">
+      The token count at which the agent asks to compact. 200,000 by default: past it, answers slow and each turn costs more.
+    </InfoTip>
+  </div>
+  <Input id="info-tip-ceiling" defaultValue="200000" />
+</div>
+```
+
+`placement="inline"` is for an icon in a heading or in prose, where there's no row to hang from. The bubble floats beside the icon.
+
+```tsx example
+<p className="flex items-center gap-1 text-subhead">
+  Room to talk
+  <InfoTip label="room to talk" placement="inline">
+    What's left of the context window once the system prompt, tools and files are in.
+  </InfoTip>
+</p>
+```
+
+## Accessibility
+
+- The button is named "What … is for" from `label`, so a form with one on every row still reads clearly. Pass `aria-label` to say it another way.
+- It reports `aria-expanded` and points at the bubble with `aria-controls`. The bubble is a `note`.
+- Focus peeks, Escape closes, and a click or tap pins it open until a second click or a click outside.
+- The inline icon is 16px, which is fine inside a line of text (WCAG 2.5.8's inline exception). The row icon is a 32px button.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'label',
+      options: ['string'],
+      description: 'What is being explained. Names the button "What <label> is for".',
+    },
+    {
+      name: 'placement',
+      options: ['row', 'inline'],
+      default: 'row',
+      description: 'row hangs the bubble under the nearest positioned ancestor, full width. inline floats it beside the icon, 320px wide.',
+    },
+    {
+      name: 'children',
+      options: ['ReactNode'],
+      description: 'The explanation.',
+    },
+  ]}
+/>
+
+Other `<button>` props pass through to the trigger. Its state is on `data-state`: `closed`, `peek` or `pinned`.

@@ -1,8 +1,78 @@
 ---
 title: "Context Menu"
-description: "The right-click menu. It is a shortcut, never the only route to an action - every item here must also be reachable from a visible control."
+description: "The right-click menu. It's a shortcut, never the only way to an action: everything in it must also be reachable from a visible control."
 ---
 
 <Install item="context-menu" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Right-click the box, or long-press it on touch. The menu opens at the pointer.
+
+```tsx example
+<ContextMenu>
+  <ContextMenuTrigger asChild>
+    <div className="flex h-40 w-full max-w-mark items-center justify-center border border-dashed border-rule text-small text-muted-foreground">
+      Right-click here
+    </div>
+  </ContextMenuTrigger>
+  <ContextMenuContent className="w-52">
+    <ContextMenuItem>
+      <PencilIcon />
+      Rename
+      <ContextMenuShortcut>⌘R</ContextMenuShortcut>
+    </ContextMenuItem>
+    <ContextMenuItem>
+      <CopyIcon />
+      Duplicate
+      <ContextMenuShortcut>⌘D</ContextMenuShortcut>
+    </ContextMenuItem>
+    <ContextMenuSub>
+      <ContextMenuSubTrigger inset>Move to</ContextMenuSubTrigger>
+      <ContextMenuSubContent>
+        <ContextMenuItem>Design system</ContextMenuItem>
+        <ContextMenuItem>Archive</ContextMenuItem>
+      </ContextMenuSubContent>
+    </ContextMenuSub>
+    <ContextMenuSeparator />
+    <ContextMenuLabel>View</ContextMenuLabel>
+    <ContextMenuCheckboxItem checked>Show grid</ContextMenuCheckboxItem>
+    <ContextMenuRadioGroup value="list">
+      <ContextMenuRadioItem value="list">List</ContextMenuRadioItem>
+      <ContextMenuRadioItem value="grid">Grid</ContextMenuRadioItem>
+    </ContextMenuRadioGroup>
+    <ContextMenuSeparator />
+    <ContextMenuItem variant="destructive">
+      <TrashIcon />
+      Delete
+    </ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+## Accessibility
+
+- It opens on right-click, a long press, or the context menu key (Shift+F10) when the trigger has focus. Make the trigger focusable if keyboard users need it.
+- Inside, it works like a dropdown menu: arrow keys, typeahead, Escape to close.
+- Nobody discovers it by looking, so never make it the only way to do something.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'variant',
+      options: ['default', 'destructive'],
+      default: 'default',
+      description: 'On ContextMenuItem. destructive sets the row in vermilion.',
+    },
+    {
+      name: 'inset',
+      options: ['boolean'],
+      default: 'false',
+      description: 'On items, labels and sub-triggers: indents the text to line up with rows that have an icon.',
+    },
+  ]}
+/>
+
+The menu is 192px wide unless you set a width with `className`, and scrolls past 384px. Each part wraps the Radix ContextMenu part of the same name, and its props pass through.

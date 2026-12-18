@@ -1,8 +1,93 @@
 ---
 title: "Command"
-description: "A filterable command list built on cmdk. Inline it as a picker, or wrap it in `CommandDialog` to get the \u2318K palette - the pattern this explorer's own search uses."
+description: "A filterable list of commands, built on cmdk. Put it on the page as a picker, or in a CommandDialog for a ⌘K palette."
 ---
 
 <Install item="command" />
 
-Porting from driver-ds. Examples coming.
+## Examples
+
+Type to filter. The arrow keys move the highlight and Enter runs the item. `variant="outline"` gives it a rule of its own on the page.
+
+```tsx example
+<Command variant="outline" className="max-w-mark">
+  <CommandInput placeholder="Type a command or search" />
+  <CommandList>
+    <CommandEmpty>Nothing matches.</CommandEmpty>
+    <CommandGroup heading="Suggestions">
+      <CommandItem>
+        <CalendarIcon />
+        Calendar
+      </CommandItem>
+      <CommandItem>
+        <SmileIcon />
+        Search emoji
+      </CommandItem>
+      <CommandItem disabled>
+        <CreditCardIcon />
+        Billing
+      </CommandItem>
+    </CommandGroup>
+    <CommandSeparator />
+    <CommandGroup heading="Settings">
+      <CommandItem>
+        <UserIcon />
+        Profile
+        <CommandShortcut>⌘P</CommandShortcut>
+      </CommandItem>
+      <CommandItem>
+        <SettingsIcon />
+        Settings
+        <CommandShortcut>⌘,</CommandShortcut>
+      </CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+```
+
+`CommandDialog` puts the same list in a dialog near the top of the screen. Open it with the button or ⌘J.
+
+```tsx example
+<CommandPalette />
+```
+
+The demo is a `CommandDialog` with `open` and `onOpenChange`, and a key listener that toggles it.
+
+## Accessibility
+
+- The input is a combobox and the list a listbox; the highlighted item is announced as you move.
+- `CommandDialog` gives the dialog a visually hidden title and description. Change them with `title` and `description`.
+- Disabled items stay in the list in graphite and can't be chosen.
+
+## API
+
+<PropsTable
+  props={[
+    {
+      name: 'variant',
+      options: ['default', 'outline'],
+      default: 'default',
+      description: 'On Command. outline adds a 1px rule, for a list standing on the page.',
+    },
+    {
+      name: 'title',
+      options: ['string'],
+      default: 'Command palette',
+      description: 'On CommandDialog: the visually hidden title screen readers name the dialog by.',
+    },
+    {
+      name: 'description',
+      options: ['string'],
+      default: 'Search for a command to run.',
+      description: 'On CommandDialog: the visually hidden description.',
+    },
+    {
+      name: 'showCloseButton',
+      options: ['boolean'],
+      default: 'false',
+      description: 'On CommandDialog: the dialog close button. Escape closes it either way.',
+    },
+  ]}
+/>
+
+Each part wraps the cmdk part of the same name, and its props pass through: `value`, `onValueChange`, `filter` and `loop` on `Command`, `onSelect` and `keywords` on `CommandItem`.

@@ -13,9 +13,8 @@ const LEAVE_GRACE = 150
 
 type TipState = 'closed' | 'peek' | 'pinned'
 
-/** driver-ds's popover skin, shared by both placements. */
-const BUBBLE =
-  'rounded-lg bg-popover p-3 text-xs leading-relaxed text-popover-foreground shadow-md ring-1 ring-foreground/10'
+/** The popover's surface, shared by both placements. */
+const BUBBLE = 'border border-rule bg-popover p-3 text-small text-popover-foreground'
 
 /**
  * The explanation behind a label, answering both ways a person reaches for it.
@@ -106,7 +105,7 @@ function InfoTip({
       aria-label={`What ${label} is for`}
       aria-expanded={open}
       aria-controls={open ? id : undefined}
-      className={cn('text-muted-foreground', placement === 'inline' && 'size-4 rounded-full align-middle', className)}
+      className={cn('text-muted-foreground', placement === 'inline' && 'size-4 align-middle', className)}
       {...props}
       {...hover}
       onFocus={(e) => {
@@ -123,7 +122,7 @@ function InfoTip({
         setState((s) => (s === 'pinned' ? 'closed' : 'pinned'))
       }}
     >
-      <InfoIcon size={13} strokeWidth={1.75} aria-hidden="true" />
+      <InfoIcon strokeWidth={1.5} aria-hidden="true" />
     </Button>
   )
 

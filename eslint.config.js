@@ -16,21 +16,6 @@ export default defineConfig([
   // Each group's files leave this list as they're ported; when it's empty,
   // delete this block. Nothing here ships until then.
   globalIgnores([
-    // overlays
-    'src/components/ui/dialog.tsx',
-    'src/components/ui/alert-dialog.tsx',
-    'src/components/ui/sheet.tsx',
-    'src/components/ui/drawer.tsx',
-    'src/components/ui/popover.tsx',
-    'src/components/ui/hover-card.tsx',
-    'src/components/ui/tooltip.tsx',
-    'src/components/ui/info-tip.tsx',
-    'src/components/ui/dropdown-menu.tsx',
-    'src/components/ui/context-menu.tsx',
-    'src/components/ui/menubar.tsx',
-    'src/components/ui/command.tsx',
-    'src/components/ui/sonner.tsx',
-
     // display
     'src/components/ui/badge.tsx',
     'src/components/ui/alert.tsx',

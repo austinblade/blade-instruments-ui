@@ -285,7 +285,7 @@
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert Dialog",
-      "description": "A dialog that interrupts to confirm something destructive or irreversible. It has no close button and cannot be dismissed by clicking outside - the user must choose. Name the action in the button (“Delete project”), never “OK”.",
+      "description": "Interrupts to confirm something destructive or that can't be undone. It has no close button and ignores clicks outside, so the person has to choose.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/alert-dialog",
       "dependencies": [
         "radix-ui@1.9.1"
@@ -608,7 +608,7 @@
       "name": "command",
       "type": "registry:ui",
       "title": "Command",
-      "description": "A filterable command list built on cmdk. Inline it as a picker, or wrap it in `CommandDialog` to get the ⌘K palette - the pattern this explorer's own search uses.",
+      "description": "A filterable list of commands, built on cmdk. Put it on the page as a picker, or in a CommandDialog for a ⌘K palette.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/command",
       "dependencies": [
         "class-variance-authority@0.7.1",
@@ -617,8 +617,7 @@
       ],
       "registryDependencies": [
         "https://ui.bladeinstruments.com/r/standards.json",
-        "https://ui.bladeinstruments.com/r/dialog.json",
-        "https://ui.bladeinstruments.com/r/input-group.json"
+        "https://ui.bladeinstruments.com/r/dialog.json"
       ],
       "files": [
         {
@@ -631,7 +630,7 @@
       "name": "context-menu",
       "type": "registry:ui",
       "title": "Context Menu",
-      "description": "The right-click menu. It is a shortcut, never the only route to an action - every item here must also be reachable from a visible control.",
+      "description": "The right-click menu. It's a shortcut, never the only way to an action: everything in it must also be reachable from a visible control.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/context-menu",
       "dependencies": [
         "lucide-react@1.54.0",
@@ -677,7 +676,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "A modal window for a focused task. It traps focus and blocks the page, so reserve it for work that genuinely cannot continue underneath - and always give it a title, even a visually hidden one.",
+      "description": "A modal window for a focused task. It traps focus and blocks the page, so keep it for work that can't go on underneath, and always give it a title.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/dialog",
       "dependencies": [
         "lucide-react@1.54.0",
@@ -756,7 +755,7 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
-      "description": "A touch-first bottom sheet built on Vaul: it follows the drag, snaps and dismisses by flick. On desktop a Dialog or Sheet usually fits better - a common pattern is Drawer below `md`, Dialog above.",
+      "description": "A touch-first sheet built on Vaul. It follows a drag and dismisses with a flick. On a wide screen a dialog or sheet usually fits better.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/drawer",
       "dependencies": [
         "vaul@1.1.2"
@@ -775,7 +774,7 @@
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown Menu",
-      "description": "A menu of commands opened by a button. Items are actions, not navigation - for links that move between pages, Navigation Menu is the semantically correct choice.",
+      "description": "A menu of actions opened by a button. Items are actions, not links: for moving between pages, use a navigation menu.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/dropdown-menu",
       "dependencies": [
         "lucide-react@1.54.0",
@@ -835,7 +834,7 @@
       "name": "hover-card",
       "type": "registry:ui",
       "title": "Hover Card",
-      "description": "A preview that opens on hover - profile cards, link previews. It is sighted-pointer only, so everything inside must also be reachable another way.",
+      "description": "A preview that opens on hover, such as a profile card or a link preview. Only a pointer can open it, so everything in it must be reachable another way.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/hover-card",
       "dependencies": [
         "radix-ui@1.9.1"
@@ -854,7 +853,7 @@
       "name": "info-tip",
       "type": "registry:ui",
       "title": "Info tip",
-      "description": "The explanation behind a label, meant to be read. Hover or focus peeks after a short rest and stays while the pointer is on the icon or the bubble; click or tap pins it until a second click, Escape or a click outside. Unlike a tooltip it works on touch, so it can carry what a user needs. `row` hangs the bubble across the nearest positioned ancestor; `inline` floats it beside an icon in prose.",
+      "description": "The explanation behind a label, meant to be read. Hover or focus peeks at it and a click or tap pins it, so unlike a tooltip it works on touch.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/info-tip",
       "dependencies": [
         "lucide-react@1.54.0",
@@ -1012,7 +1011,7 @@
       "name": "menubar",
       "type": "registry:ui",
       "title": "Menubar",
-      "description": "The desktop-application menu bar: a persistent row of menus where moving sideways with the keyboard walks between them. Use it for editor-like apps, not for websites.",
+      "description": "A desktop-style menu bar: a row of menus where the arrow keys walk from one to the next. Use it for editor-like apps, not for websites.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/menubar",
       "dependencies": [
         "lucide-react@1.54.0",
@@ -1131,7 +1130,7 @@
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
-      "description": "A small non-modal panel anchored to its trigger. It takes focus but leaves the page usable, which makes it right for quick edits and filters - and wrong for anything that must be acknowledged.",
+      "description": "A small panel anchored to its trigger. It takes focus but leaves the page usable, so it suits quick edits and filters, not anything that must be acknowledged.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/popover",
       "dependencies": [
         "radix-ui@1.9.1"
@@ -1309,7 +1308,7 @@
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "A panel that slides in from an edge. It is a Dialog with a different shape - use it when the task needs more room than a dialog but should still keep the page behind it visible.",
+      "description": "A dialog that slides in from an edge. Use it when the task needs more room than a dialog but the page behind should stay in view.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/sheet",
       "dependencies": [
         "lucide-react@1.54.0",
@@ -1415,11 +1414,10 @@
       "name": "sonner",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "Transient confirmation of something that already happened, via Sonner. Mount one `<Toaster />` near the root of the app - the explorer's canvas already does - then call `toast()` from anywhere. Anything the user must act on belongs in an Alert or Dialog instead.",
+      "description": "Brief confirmation of something that already happened, built on Sonner. Anything the person has to act on belongs in an alert or a dialog.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/sonner",
       "dependencies": [
         "lucide-react@1.54.0",
-        "next-themes@0.4.6",
         "sonner@2.0.8"
       ],
       "registryDependencies": [
@@ -1592,7 +1590,7 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "A short label for a control that cannot show one - an icon button, a truncated name. Tooltips do not appear on touch, so never put information there that is needed to use the control. Wrap your app in `TooltipProvider` once.",
+      "description": "A short label for a control that can't show one, like an icon button or a truncated name. Tooltips don't appear on touch, so never put anything there that's needed to use the control.",
       "docs": "Usage, states and rules: https://ui.bladeinstruments.com/components/tooltip",
       "dependencies": [
         "radix-ui@1.9.1"
