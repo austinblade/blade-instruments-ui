@@ -70,7 +70,7 @@ export const bladeInstruments = [
         {
           message:
             '"{{className}}" is not in the Blade Instruments theme. Spacing is 0, px, 1, 2, 3, 4, 6, 8, 12, 16, 24 ' +
-            '(4 to 96px), so use the nearest step. Widths and heights are 1 to 96; frames are max-w-page, ' +
+            '(4 to 96px), so use the nearest step. Widths and heights, and their min- and max- limits, are 1 to 96; frames are max-w-page, ' +
             'max-w-measure, max-w-column, max-w-lede, max-w-dialog, max-w-mark. Breakpoints are sm: md: lg: xl:. Type is the text-* styles ' +
             '(src/styles/blade-instruments/tokens.css), weights font-normal and font-medium, corners square, no shadows.',
         },

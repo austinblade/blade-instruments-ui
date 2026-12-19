@@ -29,7 +29,7 @@ const tabsListVariants = cva(
         line: 'gap-4 group-data-[orientation=horizontal]/tabs:border-b group-data-[orientation=vertical]/tabs:gap-0 group-data-[orientation=vertical]/tabs:border-r',
         // Views over one list: no track, the active tab a well. A row too long
         // for its space scrolls sideways rather than wrapping.
-        pill: 'w-auto max-w-full justify-start gap-1 overflow-x-auto',
+        pill: 'w-auto max-w-full justify-start gap-1 overflow-x-auto scrollbar-none',
       },
     },
     defaultVariants: {
@@ -60,7 +60,7 @@ function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPr
       className={cn(
         'relative inline-flex h-8 flex-1 items-center justify-center gap-2 px-3 text-small font-medium whitespace-nowrap text-graphite',
         'outline-offset-2 hover:text-ink focus-visible:outline focus-visible:outline-ring',
-        'disabled:cursor-not-allowed disabled:hover:text-graphite data-[state=active]:text-ink',
+        'disabled:cursor-not-allowed disabled:text-faint disabled:hover:text-faint data-[state=active]:text-ink',
         'group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start',
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         // default: the active tab is paper in the well.

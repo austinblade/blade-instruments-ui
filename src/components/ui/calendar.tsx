@@ -28,6 +28,9 @@ const calendarVariants = cva(
   },
 )
 
+const noop = () => () => {}
+const NO_DAY = new Date(0)
+
 function Calendar({
   className,
   classNames,
@@ -38,15 +41,25 @@ function Calendar({
   formatters,
   components,
   variant = 'default',
+  today: todayProp,
+  defaultMonth: defaultMonthProp,
   ...props
 }: React.ComponentProps<typeof DayPicker> &
   VariantProps<typeof calendarVariants> & {
     buttonVariant?: React.ComponentProps<typeof Button>['variant']
   }) {
   const defaultClassNames = getDefaultClassNames()
+  // Today is the browser's. A server render may sit in another time zone (UTC
+  // on Workers) and mark a different day, which breaks hydration. So until the
+  // calendar is on the client, no day is today; it opens on the server's month.
+  const onClient = React.useSyncExternalStore(noop, () => true, () => false)
+  const today = todayProp ?? (onClient ? undefined : NO_DAY)
+  const defaultMonth = defaultMonthProp ?? (props.month || onClient ? undefined : new Date())
 
   return (
     <DayPicker
+      today={today}
+      defaultMonth={defaultMonth}
       showOutsideDays={showOutsideDays}
       className={cn(
         calendarVariants({ variant }),

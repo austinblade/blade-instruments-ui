@@ -141,8 +141,8 @@ export function DataScale() {
 }
 
 export function ContrastTable() {
-  const rows = ['ink', 'graphite', 'vermilion', 'indigo', 'celadon', 'straw', 'rose']
-  const textOk = new Set(['ink', 'graphite', 'vermilion', 'indigo'])
+  const rows = ['ink', 'graphite', 'vermilion', 'indigo', 'ochre', 'faint', 'celadon', 'straw', 'rose']
+  const textOk = new Set(['ink', 'graphite', 'vermilion', 'indigo', 'ochre'])
   return (
     <table className="!mt-6">
       <thead>
@@ -163,7 +163,11 @@ export function ContrastTable() {
               <td className="font-medium">{n}</td>
               <td className="font-mono">{l.toFixed(1)}:1</td>
               <td className="font-mono">{d.toFixed(1)}:1</td>
-              <td className="text-graphite">{textOk.has(n) ? 'Yes, both themes' : 'Dark mode only. Fill in light.'}</td>
+              <td className="text-graphite">{textOk.has(n)
+                  ? 'Yes, both themes'
+                  : n === 'faint'
+                    ? 'Disabled text only'
+                    : 'Dark mode only. Fill in light.'}</td>
             </tr>
           )
         })}
@@ -181,7 +185,7 @@ const shadcnRows: [string, string][] = [
   ['border, input', 'rule'],
   ['destructive, signal', 'vermilion'],
   ['ring', 'indigo'],
-  ['chart-1 … chart-5', 'celadon, straw, vermilion, indigo, rose'],
+  ['chart-1 … chart-5', 'celadon, ochre, vermilion, indigo, rose'],
   ['radius', '0'],
 ]
 

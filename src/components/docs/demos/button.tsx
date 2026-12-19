@@ -180,9 +180,9 @@ export function ButtonApi() {
       props={[
         {
           name: 'variant',
-          options: ['default', 'outline', 'ghost', 'destructive', 'link', 'secondary'],
+          options: ['default', 'outline', 'ghost', 'destructive', 'link'],
           default: 'default',
-          description: 'How much the action asks for. secondary is outline, kept so ported shadcn components compile.',
+          description: 'How much the action asks for.',
         },
         {
           name: 'size',

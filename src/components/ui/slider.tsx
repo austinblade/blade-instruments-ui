@@ -29,7 +29,7 @@ function Slider({
       max={max}
       className={cn(
         'group/slider relative flex w-full touch-none items-center select-none data-disabled:cursor-not-allowed',
-        'data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col',
+        'data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-40 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col',
         className,
       )}
       {...props}

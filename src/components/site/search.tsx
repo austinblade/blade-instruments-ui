@@ -52,7 +52,7 @@ export function Search({
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/20 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-backdrop data-[state=open]:animate-in data-[state=open]:fade-in-0" />
         <Dialog.Content className="fixed inset-x-4 top-1/5 z-50 mx-auto max-w-dialog border border-rule bg-paper">
           <Dialog.Title className="sr-only">{title}</Dialog.Title>
           <Command label="Search" loop>

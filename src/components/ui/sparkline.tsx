@@ -5,7 +5,7 @@ const latestVariants = cva('', {
   variants: {
     tone: {
       success: 'bg-celadon',
-      warning: 'bg-straw',
+      warning: 'bg-ochre',
       info: 'bg-indigo',
       destructive: 'bg-destructive',
     },

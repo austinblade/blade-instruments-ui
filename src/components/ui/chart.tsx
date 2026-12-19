@@ -35,9 +35,9 @@ function useChart() {
 }
 
 // The series colours, in order: a series with no color or theme of its own
-// takes the next one. Ink first, then the brand colours that hold up as lines
-// and fills on paper in both themes.
-const SERIES = ['var(--ink)', 'var(--indigo)', 'var(--celadon)', 'var(--vermilion)', 'var(--graphite)'] as const
+// takes the next one. They are the theme's chart roles (--chart-1 to 5), so a
+// project that maps them differently gets its own palette.
+const SERIES = [1, 2, 3, 4, 5].map((n) => `var(--chart-${n})`)
 
 // Each series' colour as a [--color-<key>, value] pair. A theme pair becomes
 // light-dark(), which follows the color-scheme the theme sets, so one value

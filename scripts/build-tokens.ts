@@ -57,7 +57,8 @@ const shadcnMap: Record<string, string> = {
   input: 'rule',
   ring: 'indigo',
   'chart-1': 'celadon',
-  'chart-2': 'straw',
+  // Ochre, not straw: a chart's lines and dots are marks, and straw is a fill.
+  'chart-2': 'ochre',
   'chart-3': 'vermilion',
   'chart-4': 'indigo',
   'chart-5': 'rose',
@@ -129,11 +130,14 @@ const step = (px: string) => {
 themeLines.push('  --spacing-0: 0px;', '  --spacing-px: 1px;')
 for (const t of tokens.spacing.tokens) themeLines.push(`  --spacing-${step(t.value)}: ${t.value};`)
 
-// Sizes: any whole step of the 4px grid, kept in their own namespaces so they
-// never widen the spacing scale.
+// Sizes and their limits: any whole step of the 4px grid, kept in their own
+// namespaces so they never widen the spacing scale.
 for (let n = 1; n <= tokens.layout.maxSize; n++) {
   const px = `${n * unit}px`
-  themeLines.push(`  --width-${n}: ${px}; --height-${n}: ${px}; --size-${n}: ${px};`)
+  themeLines.push(
+    `  --width-${n}: ${px}; --height-${n}: ${px}; --size-${n}: ${px};` +
+      ` --min-width-${n}: ${px}; --min-height-${n}: ${px}; --max-width-${n}: ${px}; --max-height-${n}: ${px};`,
+  )
 }
 // Bars: fixed chrome whose height other things offset from (h-header, top-header).
 for (const b of tokens.layout.bars) themeLines.push(`  --height-${b.name}: ${b.value}; --inset-${b.name}: ${b.value};`)
@@ -246,7 +250,9 @@ const standardsItem = {
     "In your main CSS, after `@import 'tailwindcss';`, add `@import './blade-instruments/index.css';`. " +
     "In eslint.config.js, spread `bladeInstruments` from './eslint.blade-instruments.js' into the config. " +
     'Reinstall this item to update; never edit the files it writes.',
-  dependencies: [...new Set(tokens.type.fonts.map((f) => f.package)), 'clsx', 'tailwind-merge'].map(version),
+  dependencies: [...new Set(tokens.type.fonts.map((f) => f.package)), 'clsx', 'tailwind-merge', 'tw-animate-css'].map(
+    version,
+  ),
   devDependencies: ['eslint', '@shadcn/lint', '@typescript-eslint/parser'].map(version),
   files: [
     'src/lib/utils.ts',
@@ -281,7 +287,7 @@ const siteItem = {
   docs:
     'Install the standards item first. Render <Header label="…" search={entries} /> in the root route, inline `themeScript` ' +
     '(from components/site/theme-toggle) in <head>, and wrap documentation pages in <DocsPage>. Reinstall to update.',
-  dependencies: ['@tanstack/react-router', 'cmdk', 'radix-ui', 'tw-animate-css'].map(version),
+  dependencies: ['@tanstack/react-router', 'cmdk', 'radix-ui'].map(version),
   files: siteFiles.map((path) => ({ path, type: 'registry:file', target: `~/${path}` })),
 }
 

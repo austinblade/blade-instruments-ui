@@ -1113,7 +1113,7 @@ function WorkbenchTabStrip({ side, actions }: { side: WorkbenchSide; actions?: R
                   onAuxClick={(event) => {
                     if (event.button === 1) closeTab(id)
                   }}
-                  className="group/tab relative flex shrink-0 items-center text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-primary after:opacity-0 hover:text-foreground data-dragging:opacity-40 data-[state=active]:text-foreground data-[state=active]:after:opacity-100"
+                  className="group/tab relative flex max-w-48 shrink-0 items-center text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-primary after:opacity-0 hover:text-foreground data-dragging:opacity-40 data-[state=active]:text-foreground data-[state=active]:after:opacity-100"
                 >
                   <button
                     type="button"

@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
 @import './blade-instruments/index.css';
 
 /* This site only: component pages draw every state at once, so a specimen can

@@ -9,8 +9,8 @@ import { CheckIcon, ChevronRightIcon } from 'lucide-react'
 // a 1px rule, square, no shadow; the focused row takes the paper-well fill.
 // Docs: ui.bladeinstruments.com/components/menubar
 
-// The panel, for the menu and its submenus. 192px unless the caller sets a
-// width; it scrolls past 384px.
+// The panel, for the menu and its submenus. 192px, or its trigger's width if
+// that is wider, unless the caller sets a width; it scrolls past 384px.
 const panel =
   'z-50 max-h-96 w-48 overflow-x-hidden overflow-y-auto border border-rule bg-popover p-1 text-popover-foreground duration-100 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0'
 // A row. Disabled is graphite text, never opacity. Inset lines a row up with
@@ -64,7 +64,8 @@ function MenubarContent({
         align={align}
         alignOffset={alignOffset}
         sideOffset={sideOffset}
-        className={cn(panel, className)}
+        // The menu is at least as wide as its trigger; a submenu isn't.
+        className={cn(panel, 'min-w-anchor', className)}
         {...props}
       />
     </MenubarPrimitive.Portal>

@@ -28,12 +28,10 @@ Two values make a range. Show the numbers beside it when they matter.
 </div>
 ```
 
-Vertical fills the height of its container, so give the container one.
+Vertical fills the height of its container, and is at least 160px tall.
 
 ```tsx example
-<div className="h-40">
-  <Slider defaultValue={[60]} max={100} orientation="vertical" aria-label="Level" />
-</div>
+<Slider defaultValue={[60]} max={100} orientation="vertical" aria-label="Level" />
 ```
 
 ## Accessibility
@@ -52,7 +50,7 @@ Vertical fills the height of its container, so give the container one.
     { name: 'min', options: ['number'], default: '0', description: 'The low end.' },
     { name: 'max', options: ['number'], default: '100', description: 'The high end.' },
     { name: 'step', options: ['number'], default: '1', description: 'What the value snaps to.' },
-    { name: 'orientation', options: ['horizontal', 'vertical'], default: 'horizontal', description: 'Vertical fills its container’s height.' },
+    { name: 'orientation', options: ['horizontal', 'vertical'], default: 'horizontal', description: 'Vertical fills its container’s height, at least 160px.' },
   ]}
 />
 

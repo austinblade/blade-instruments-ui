@@ -72,8 +72,8 @@ function InputGroupAddon({
   )
 }
 
-// Sized to sit inside the 40px group. icon-round is kept so ported code
-// compiles; corners are square here, so it is icon-sm.
+// Sized to sit inside the 40px group, so smaller than Button's own scale:
+// 24px (xs) and 32px (sm).
 const inputGroupButtonVariants = cva('flex items-center gap-2 text-small', {
   variants: {
     size: {
@@ -81,7 +81,6 @@ const inputGroupButtonVariants = cva('flex items-center gap-2 text-small', {
       sm: 'h-8 px-3',
       'icon-xs': 'size-6 p-0',
       'icon-sm': 'size-8 p-0',
-      'icon-round': 'size-8 p-0',
     },
   },
   defaultVariants: {

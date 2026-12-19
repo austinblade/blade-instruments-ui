@@ -6,9 +6,6 @@ import { cn } from '@/lib/utils'
 // The Blade Instruments button: shadcn's, held to the standards. Filled means
 // primary: default and destructive are the only filled variants, both carry the
 // notch, and a view has one. Docs: ui.bladeinstruments.com/components/button
-const outline =
-  'border-graphite text-ink hover:border-ink hover:bg-paper-well disabled:border-rule disabled:bg-transparent aria-disabled:border-rule aria-disabled:bg-transparent'
-
 const buttonVariants = cva(
   [
     'relative inline-flex shrink-0 items-center justify-center gap-2 border border-transparent font-medium whitespace-nowrap select-none',
@@ -28,9 +25,8 @@ const buttonVariants = cva(
           'notch bg-primary text-primary-foreground hover:bg-graphite disabled:bg-paper-well aria-disabled:bg-paper-well',
         destructive:
           'notch bg-destructive text-paper hover:bg-ink disabled:bg-paper-well aria-disabled:bg-paper-well',
-        outline,
-        // Not a look of its own: an alias of outline, so ported shadcn components keep compiling.
-        secondary: outline,
+        outline:
+          'border-graphite text-ink hover:border-ink hover:bg-paper-well disabled:border-rule disabled:bg-transparent aria-disabled:border-rule aria-disabled:bg-transparent',
         ghost: 'text-ink hover:bg-paper-well disabled:bg-transparent aria-disabled:bg-transparent',
         link: 'text-indigo underline decoration-1 underline-offset-4 hover:underline-offset-2',
       },

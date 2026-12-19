@@ -93,13 +93,16 @@ The interface is nearly monochrome. A small shared set of calm accents, in the s
 
 - **Dark mode** uses graphite paper with a faint green cast and cream ink. Accents are lifted to hold up on the dark ground.
 - **Vermilion is the loudest color, so it stays rare.** At most one action per view, plus the maker's pixel and real errors.
-- **Text colors are ink, graphite, vermilion and indigo.** In light mode, celadon, straw and rose are fills and marks only, never text on paper.
+- **Text colors are ink, graphite, vermilion, indigo and ochre.** In light mode, celadon, straw and rose are fills and marks only, never text on paper.
+- **Straw is the caution fill; ochre is caution as a mark.** Straw behind ink for a warning badge; ochre for a warning icon, status dot or chart line, where straw would vanish on paper.
+- **Faint is for disabled text only**, where graphite already means inactive: a disabled tab beside graphite ones.
+- **Behind a dialog, sheet or drawer, the page sits under the backdrop**, which darkens it in both themes.
 - **Links are indigo with a 1px underline**, so they never depend on color alone.
 - **Data runs celadon → straw → vermilion** for good → caution → bad. They also differ in lightness, so the scale still reads without color.
 
 ## Contrast
 
-Every text pair passes WCAG AA (4.5:1) in both themes. Ratios are measured against paper and are calculated live from the tokens.
+Every text pair passes WCAG AA (4.5:1) in both themes. Faint is the exception: it is only for disabled text, which WCAG exempts. Ratios are measured against paper and are calculated live from the tokens.
 
 ## With shadcn
 
@@ -134,7 +137,7 @@ The unit is 4px, and it is also one art pixel at 1×. Spacing, type, layout and 
 
 Padding, margin, gap and offsets use only this scale. In Tailwind the step is the value divided by 4, as usual: `p-4` is 16px and `gap-12` is 48px. Steps that aren't on the scale, such as `p-5` or `gap-10`, don't exist in this theme, and lint fails on them.
 
-Widths and heights can be any whole step of the grid, from `h-1` to `h-96`. Wider frames use named measures: `max-w-page`, `max-w-measure` and the rest in `tokens/tokens.json`.
+Widths and heights can be any whole step of the grid, from `h-1` to `h-96`, and so can their limits: `min-w-6`, `max-h-96`. Wider frames use named measures: `max-w-page`, `max-w-measure` and the rest in `tokens/tokens.json`. A popup that sizes from the control that opened it uses `min-w-anchor` and `max-h-popup`.
 
 ## Breakpoints
 
@@ -646,7 +649,7 @@ A thin themed layer over Recharts. The config names each series and gives it a c
 
 ## Examples
 
-The config maps each data key to a label and, optionally, a colour. `ChartContainer` sets each series' colour as `--color-<key>`, so the Recharts parts take `fill="var(--color-desktop)"`. A series with no colour of its own takes the next in the system's order: ink, indigo, celadon, vermilion, graphite.
+The config maps each data key to a label and, optionally, a colour. `ChartContainer` sets each series' colour as `--color-<key>`, so the Recharts parts take `fill="var(--color-desktop)"`. A series with no colour of its own takes the next of the theme's chart colours, `--chart-1` to `--chart-5`: celadon, ochre, vermilion, indigo and rose.
 
 ```tsx example
 
@@ -1047,7 +1050,7 @@ The demo is a `DropdownMenuRadioGroup` with `value` and `onValueChange`, and a `
     </DropdownMenuItem>
     
 
-The menu is 192px wide unless you set a width with `className`, and scrolls past 384px. Each part wraps the Radix DropdownMenu part of the same name, and its props pass through.
+The menu is 192px wide, or as wide as its trigger if that is wider, unless you set a width with `className`. It scrolls past 384px. Each part wraps the Radix DropdownMenu part of the same name, and its props pass through.
 
 ## Empty
 
@@ -2070,12 +2073,10 @@ Two values make a range. Show the numbers beside it when they matter.
 </div>
 ```
 
-Vertical fills the height of its container, so give the container one.
+Vertical fills the height of its container, and is at least 160px tall.
 
 ```tsx example
-<div className="h-40">
-  
-</div>
+
 ```
 
 ## Accessibility
