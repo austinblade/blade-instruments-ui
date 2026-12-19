@@ -1,5 +1,5 @@
 // Cast sprites on a 12×12 grid.
-// k outline · p paper · v vermilion · c celadon · y straw · . empty
+// k outline · p paper · v vermilion · c celadon · y straw (the art's pale straw) · . empty
 export type CastMember = { name: string; job: string; line: string; sprite: string[] }
 
 export const cast: CastMember[] = [

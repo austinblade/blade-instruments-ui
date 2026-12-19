@@ -63,7 +63,7 @@ const avatarBadgeVariants = cva(
         default: 'bg-primary text-primary-foreground',
         online: 'bg-celadon text-background',
         busy: 'bg-vermilion text-background',
-        away: 'bg-ochre text-background',
+        away: 'bg-straw text-background',
       },
     },
     defaultVariants: {

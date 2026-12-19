@@ -19,7 +19,7 @@ const badgeVariants = cva(
         secondary: 'bg-secondary text-secondary-foreground [a]:hover:bg-rule',
         destructive: 'bg-destructive text-paper [a]:hover:bg-ink',
         success: 'bg-celadon text-ink dark:text-paper [a]:hover:bg-ink [a]:hover:text-paper',
-        warning: 'bg-straw text-ink dark:text-paper [a]:hover:bg-ink [a]:hover:text-paper',
+        warning: 'bg-straw text-paper [a]:hover:bg-ink [a]:hover:text-paper',
         info: 'bg-indigo text-paper [a]:hover:bg-ink',
         outline: 'border-graphite text-foreground [a]:hover:border-ink [a]:hover:bg-paper-well',
         ghost: 'text-foreground hover:bg-paper-well',

@@ -9,7 +9,7 @@ const spinnerVariants = cva('ticker size-4 items-center', {
   variants: {
     tone: {
       success: 'text-celadon',
-      warning: 'text-ochre',
+      warning: 'text-straw',
       info: 'text-indigo',
       destructive: 'text-destructive',
     },

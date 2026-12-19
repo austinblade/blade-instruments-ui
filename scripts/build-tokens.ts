@@ -57,8 +57,7 @@ const shadcnMap: Record<string, string> = {
   input: 'rule',
   ring: 'indigo',
   'chart-1': 'celadon',
-  // Ochre, not straw: a chart's lines and dots are marks, and straw is a fill.
-  'chart-2': 'ochre',
+  'chart-2': 'straw',
   'chart-3': 'vermilion',
   'chart-4': 'indigo',
   'chart-5': 'rose',

@@ -141,8 +141,8 @@ export function DataScale() {
 }
 
 export function ContrastTable() {
-  const rows = ['ink', 'graphite', 'vermilion', 'indigo', 'ochre', 'faint', 'celadon', 'straw', 'rose']
-  const textOk = new Set(['ink', 'graphite', 'vermilion', 'indigo', 'ochre'])
+  const rows = ['ink', 'graphite', 'vermilion', 'indigo', 'straw', 'faint', 'celadon', 'rose']
+  const textOk = new Set(['ink', 'graphite', 'vermilion', 'indigo', 'straw'])
   return (
     <table className="!mt-6">
       <thead>
@@ -185,7 +185,7 @@ const shadcnRows: [string, string][] = [
   ['border, input', 'rule'],
   ['destructive, signal', 'vermilion'],
   ['ring', 'indigo'],
-  ['chart-1 … chart-5', 'celadon, ochre, vermilion, indigo, rose'],
+  ['chart-1 … chart-5', 'celadon, straw, vermilion, indigo, rose'],
   ['radius', '0'],
 ]
 

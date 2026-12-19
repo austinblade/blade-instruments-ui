@@ -50,7 +50,7 @@ const Toaster = ({ theme, toastOptions, ...props }: ToasterProps) => {
           success: '[&_[data-icon]]:bg-celadon [&_[data-icon]]:text-paper',
           error: '[&_[data-icon]]:bg-vermilion [&_[data-icon]]:text-paper',
           info: '[&_[data-icon]]:bg-indigo [&_[data-icon]]:text-paper',
-          warning: '[&_[data-icon]]:bg-straw [&_[data-icon]]:text-ink',
+          warning: '[&_[data-icon]]:bg-straw [&_[data-icon]]:text-paper',
           actionButton:
             'notch ml-auto inline-flex h-8 shrink-0 items-center bg-primary px-3 text-small font-medium text-primary-foreground hover:bg-graphite',
           cancelButton:

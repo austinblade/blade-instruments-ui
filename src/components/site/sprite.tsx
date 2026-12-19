@@ -1,14 +1,16 @@
 import { colorByName } from '@/lib/tokens'
 
 // Sprite fills are fixed brand values (light), except the outline, which follows
-// the theme via --pixel-outline so silhouettes hold on dark paper.
+// the theme via --pixel-outline so silhouettes hold on dark paper. Bodies keep
+// the pale straw the art was drawn in, which highlight still holds; the straw
+// token itself darkened to work as a mark and as text.
 const light = (name: string) => colorByName[name].value.light
 const fill: Record<string, string> = {
   k: 'var(--pixel-outline)',
   p: light('paper'),
   v: light('vermilion'),
   c: light('celadon'),
-  y: light('straw'),
+  y: light('highlight'),
 }
 
 export function Sprite({ rows, scale = 4, label }: { rows: string[]; scale?: number; label?: string }) {

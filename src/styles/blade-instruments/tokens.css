@@ -199,7 +199,6 @@
   --color-vermilion: var(--vermilion);
   --color-celadon: var(--celadon);
   --color-straw: var(--straw);
-  --color-ochre: var(--ochre);
   --color-faint: var(--faint);
   --color-backdrop: var(--backdrop);
   --color-highlight: var(--highlight);
@@ -250,8 +249,7 @@
   --rule: #DCD5C5;
   --vermilion: #AD4137;
   --celadon: #6F9A8D;
-  --straw: #E9CF95;
-  --ochre: #83661D;
+  --straw: #8B6518;
   --faint: #96938F;
   --backdrop: #2A2B3833;
   --highlight: #E9CF95;
@@ -279,7 +277,7 @@
   --input: var(--rule);
   --ring: var(--indigo);
   --chart-1: var(--celadon);
-  --chart-2: var(--ochre);
+  --chart-2: var(--straw);
   --chart-3: var(--vermilion);
   --chart-4: var(--indigo);
   --chart-5: var(--rose);
@@ -316,7 +314,6 @@
   --vermilion: #E06A5C;
   --celadon: #9CC2B6;
   --straw: #C9A85A;
-  --ochre: #C9A85A;
   --faint: #66665E;
   --backdrop: #0F100E99;
   --highlight: #5E5238;
@@ -344,7 +341,7 @@
   --input: var(--rule);
   --ring: var(--indigo);
   --chart-1: var(--celadon);
-  --chart-2: var(--ochre);
+  --chart-2: var(--straw);
   --chart-3: var(--vermilion);
   --chart-4: var(--indigo);
   --chart-5: var(--rose);
