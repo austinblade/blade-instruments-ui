@@ -226,6 +226,25 @@
       ]
     },
     {
+      "name": "design-review",
+      "type": "registry:item",
+      "title": "Blade Instruments design review skill",
+      "description": "Agent skill for reviewing and finishing UI against the Blade Instruments system: composition, restraint, UI copy, states, accessibility, 320px reflow and theme parity.",
+      "docs": "Installs the skill at .agents/skills/blade-design-review/ (discovered by Pi, Claude Code, Codex and Cursor). Reinstall this item after design system updates to refresh references/system.md.",
+      "files": [
+        {
+          "path": ".agents/skills/blade-design-review/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/blade-design-review/SKILL.md"
+        },
+        {
+          "path": ".agents/skills/blade-design-review/references/system.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/blade-design-review/references/system.md"
+        }
+      ]
+    },
+    {
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",

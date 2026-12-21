@@ -18,7 +18,7 @@ pnpm dev
 - **Pages are MDX** in `content/<section>/<slug>.mdx`, in the order `content/sections.json` gives. One route, `src/routes/$section/$slug.tsx`, serves them all. What MDX can use without importing is in `src/components/docs/mdx-provider.tsx`: the foundations' specimens (`src/components/foundations/specimens.tsx`), the spec-sheet parts for component pages (`src/components/docs/spec-sheet.tsx`), every component and each component's demos.
 - **Live examples** are a ` ```tsx example ` fence: `scripts/remark-example.ts` renders it as a Preview/Code pair from the one source.
 - **The nav, search and `/llms.txt`** are generated from the MDX by `scripts/build-content-index.ts`.
-- **The registry** has `theme` (colours, fonts and radius for any shadcn project), `standards` (the locked theme, base styles, `cn()`, Fontsource fonts and lint rules), `site` (the shared header, search, docs layout and brand) and one item per component.
+- **The registry** has `theme` (colours, fonts and radius for any shadcn project), `standards` (the locked theme, base styles, `cn()`, Fontsource fonts and lint rules), `site` (the shared header, search, docs layout and brand), `design-review` (the agent skill for reviewing and finishing UI against the system) and one item per component.
 
 ## Use the theme
 
@@ -32,6 +32,12 @@ For the whole system in a Tailwind 4 project, with the fonts and the lint rules 
 
 ```sh
 npx shadcn@latest add https://ui.bladeinstruments.com/r/standards.json
+```
+
+For the agent design-review skill (installed to `.agents/skills/blade-design-review/`):
+
+```sh
+npx shadcn@latest add https://ui.bladeinstruments.com/r/design-review.json
 ```
 
 ## Deploy

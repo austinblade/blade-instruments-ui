@@ -290,6 +290,25 @@ const siteItem = {
   files: siteFiles.map((path) => ({ path, type: 'registry:file', target: `~/${path}` })),
 }
 
+// ---------- registry design-review item ----------
+// An agent skill for reviewing and finishing UI against the Blade Instruments
+// system. references/system.md is generated from tokens/tokens.json and
+// content/foundations/*.mdx during pnpm tokens so it stays in sync.
+const designReviewItem = {
+  name: 'design-review',
+  type: 'registry:item',
+  title: 'Blade Instruments design review skill',
+  description:
+    'Agent skill for reviewing and finishing UI against the Blade Instruments system: composition, restraint, UI copy, states, accessibility, 320px reflow and theme parity.',
+  docs:
+    'Installs the skill at .agents/skills/blade-design-review/ (discovered by Pi, Claude Code, Codex and Cursor). ' +
+    'Reinstall this item after design system updates to refresh references/system.md.',
+  files: [
+    '.agents/skills/blade-design-review/SKILL.md',
+    '.agents/skills/blade-design-review/references/system.md',
+  ].map((path) => ({ path, type: 'registry:file', target: `~/${path}` })),
+}
+
 // ---------- registry component items ----------
 // One per file in src/components/ui, documented at /components/<name>. The
 // title and description come from the page's frontmatter
@@ -354,7 +373,7 @@ const componentItems = components.map((name) => {
 
 // Every item is generated, so a removed component leaves the registry; shadcn
 // build (next in pnpm tokens) rewrites public/r from scratch.
-registry.items = [themeItem, standardsItem, siteItem, ...componentItems]
+registry.items = [themeItem, standardsItem, siteItem, designReviewItem, ...componentItems]
 rmSync('public/r', { recursive: true, force: true })
 writeFileSync(registryPath, JSON.stringify(registry, null, 2) + '\n')
 
