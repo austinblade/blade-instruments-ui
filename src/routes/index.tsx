@@ -86,7 +86,9 @@ function Home() {
           <Command className="mt-4">{`npx shadcn@latest add ${SITE_URL}/r/theme.json`}</Command>
           <p className="mt-4 text-small text-graphite">
             For the whole system, with the locked theme and the lint rules that enforce it, add{' '}
-            <code className="font-mono text-code">standards</code> instead. For AI tools, the whole system is at{' '}
+            <code className="font-mono text-code">standards</code> instead. For an agent skill that reviews and finishes
+            UI against these rules, add <code className="font-mono text-code">design-review</code>. For AI tools, the
+            whole system is at{' '}
             <a href="/llms.txt" className="text-indigo underline underline-offset-2">
               /llms.txt
             </a>
