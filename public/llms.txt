@@ -964,6 +964,8 @@ A new or deleted file has nothing to put beside it, so it's unified whatever `vi
 </div>
 ```
 
+A patch knows only part of a file. Give each hunk's texts with `startLine`, the numbers its first old and new lines have, and the gutter counts from there. A hunk that starts at line 12 on both sides takes `old: 12` and `new: 12`.
+
 Highlighting uses [shiki](https://shiki.style) with the same `--code-*` colours as every code block here, so it follows light and dark. Each language loads the first time a view needs it.
 
 ## Accessibility
